@@ -1,0 +1,28 @@
+# Web «¿Qué hace Ciberseguridad?» en atlas: nginx estático, solo lectura.
+name: web-ciberseguridad
+services:
+  web:
+    image: nginx:1.30-alpine
+    container_name: web-ciber
+    restart: unless-stopped
+    ports:
+      - "${PUERTO}:80"
+    volumes:
+      - /opt/web-ciberseguridad/sitio:/usr/share/nginx/html:ro
+      - /opt/web-ciberseguridad/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID, NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 60s
+      timeout: 5s
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.231.1.0/24   # fuera de 172.16/12 (red de la empresa)

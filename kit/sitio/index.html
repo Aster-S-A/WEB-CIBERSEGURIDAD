@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Qué hace Ciberseguridad? (y qué no) · ASTER</title>
+<meta name="description" content="Hasta dónde llega el trabajo del equipo de Ciberseguridad y a quién pedir cada cosa.">
+<link rel="stylesheet" href="estilo.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 4 7v8c0 7.5 5.1 13.4 12 15 6.9-1.6 12-7.5 12-15V7z' fill='%231f5f8b'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<nav class="menu" aria-label="Secciones">
+  <a href="#hacemos">Qué hacemos</a>
+  <a href="#quien">¿A quién se lo pido?</a>
+  <a href="#juntos">Trabajo compartido</a>
+  <a href="#mitos">Mitos</a>
+  <a href="#avisar" class="menu-urgente">Avisar de un incidente</a>
+</nav>
+
+<header class="cabecera">
+  <div class="portada">
+    <p class="etiqueta">Equipo de Ciberseguridad · ASTER</p>
+    <h1>¿Qué hace Ciberseguridad?<br><span>(y qué no)</span></h1>
+    <p class="entradilla">Protegemos la información de la empresa: <strong>vigilamos</strong>, <strong>prevenimos</strong> y <strong>respondemos</strong> cuando algo pasa. No reparamos equipos ni administramos los sistemas, pero nos aseguramos de que se haga de forma segura.</p>
+    <div class="analogia">
+      <span class="analogia-icono" aria-hidden="true">🏢</span>
+      <p>Piénsalo como la seguridad de un edificio: el equipo de seguridad <strong>no es el electricista ni el conserje</strong>, pero revisa que las puertas cierren, decide quién tiene llave, vigila las cámaras y actúa si alguien intenta entrar.</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="hacemos" class="seccion">
+  <h2>Lo que sí hacemos</h2>
+  <p class="intro">Nuestro trabajo es que la información de la empresa (datos de clientes, operaciones, contraseñas, sistemas) no se pierda, no se filtre y no la manipule quien no debe.</p>
+  <div class="tarjetas">
+    <article class="tarjeta">
+      <span class="icono" aria-hidden="true">👁️</span>
+      <h3>Vigilar la red</h3>
+      <p>Analizamos el tráfico y los registros de los equipos para detectar comportamientos raros: virus, intrusiones, fugas de datos.</p>
+      <p class="ejemplo">Ej.: un equipo que de pronto se conecta a servidores extraños de madrugada.</p>
+    </article>
+    <article class="tarjeta">
+      <span class="icono" aria-hidden="true">🚨</span>
+      <h3>Responder a incidentes</h3>
+      <p>Cuando algo pasa, coordinamos la respuesta: contener el daño, investigar qué ocurrió y evitar que se repita.</p>
+      <p class="ejemplo">Ej.: alguien abrió un adjunto malicioso y el equipo empezó a cifrar archivos.</p>
+    </article>
+    <article class="tarjeta">
+      <span class="icono" aria-hidden="true">🔍</span>
+      <h3>Buscar debilidades</h3>
+      <p>Revisamos sistemas y equipos en busca de fallos de seguridad antes de que los encuentre un atacante, y pedimos que se corrijan.</p>
+      <p class="ejemplo">Ej.: un servidor con una versión de software con fallos conocidos.</p>
+    </article>
+    <article class="tarjeta">
+      <span class="icono" aria-hidden="true">📋</span>
+      <h3>Definir las reglas</h3>
+      <p>Proponemos las políticas de seguridad: cómo deben ser las contraseñas, qué se puede instalar, cómo se dan y quitan accesos.</p>
+      <p class="ejemplo">Ej.: «las cuentas de quien deja la empresa se desactivan el mismo día».</p>
+    </article>
+    <article class="tarjeta">
+      <span class="icono" aria-hidden="true">🔑</span>
+      <h3>Controlar los accesos</h3>
+      <p>Revisamos que cada persona tenga acceso solo a lo que necesita y que las cuentas privilegiadas estén protegidas.</p>
+      <p class="ejemplo">Ej.: detectar una cuenta de administrador que nadie usa desde hace meses.</p>
+    </article>
+    <article class="tarjeta">
+      <span class="icono" aria-hidden="true">🧭</span>
+      <h3>Asesorar</h3>
+      <p>Antes de montar un sistema nuevo, contratar un servicio o publicar una aplicación, revisamos que cumpla lo mínimo en seguridad.</p>
+      <p class="ejemplo">Ej.: comprobar que una aplicación nueva no guarda contraseñas en claro.</p>
+    </article>
+    <article class="tarjeta">
+      <span class="icono" aria-hidden="true">🎓</span>
+      <h3>Concienciar</h3>
+      <p>La mayoría de los ataques empiezan engañando a una persona. Formamos y avisamos sobre engaños que están circulando.</p>
+      <p class="ejemplo">Ej.: aviso de una campaña de correos falsos que imitan al banco.</p>
+    </article>
+  </div>
+</section>
+
+<section id="quien" class="seccion seccion-alterna">
+  <h2>¿A quién se lo pido?</h2>
+  <p class="intro">Muchas cosas «de informática» no son de Ciberseguridad. Aquí tienes a quién dirigirte y cuál es nuestro papel en cada caso.</p>
+
+  <label class="buscador">
+    <span>Busca tu problema</span>
+    <input id="buscar" type="search" placeholder="Ej.: impresora, contraseña, internet, programa…" autocomplete="off">
+  </label>
+
+  <div class="tabla-envoltorio">
+  <table class="tabla" id="tabla-quien">
+    <thead>
+      <tr><th scope="col">Si necesitas…</th><th scope="col">Pídeselo a</th><th scope="col">El papel de Ciberseguridad</th></tr>
+    </thead>
+    <tbody>
+      <tr data-claves="pc ordenador computadora no enciende lenta pantalla teclado raton mouse hardware reparar">
+        <td>Que te reparen el PC, la pantalla, el teclado o el ratón</td>
+        <td><span class="area area-hw">Hardware y Redes</span></td>
+        <td>Ninguno, salvo que sospeches de un virus.</td>
+      </tr>
+      <tr data-claves="impresora imprimir escaner escanear">
+        <td>Que funcione la impresora o el escáner</td>
+        <td><span class="area area-hw">Hardware y Redes</span></td>
+        <td>Ninguno.</td>
+      </tr>
+      <tr data-claves="cable red wifi conexion punto de red switch no tengo red">
+        <td>Un punto de red, wifi o cable que no funciona</td>
+        <td><span class="area area-hw">Hardware y Redes</span></td>
+        <td>Revisamos que la red esté bien separada y que no se conecten equipos desconocidos.</td>
+      </tr>
+      <tr data-claves="instalar programa software aplicacion office licencia">
+        <td>Instalar un programa</td>
+        <td><span class="area area-hw">Hardware y Redes</span></td>
+        <td>Decimos qué programas están permitidos y cuáles no por riesgo.</td>
+      </tr>
+      <tr data-claves="internet navegar pagina bloqueada web acceso a internet proxy">
+        <td>Acceso a Internet o desbloquear una página</td>
+        <td><span class="area area-net">Grupo de Internet</span></td>
+        <td>Definimos qué tipos de páginas se bloquean por ser peligrosas.</td>
+      </tr>
+      <tr data-claves="correo email buzon zimbra lleno no llega">
+        <td>Problemas con el correo (no llega, buzón lleno…)</td>
+        <td><span class="area area-infra">Gestión Infra</span></td>
+        <td>Revisamos correos sospechosos y filtros contra engaños. <strong>Si un correo te parece raro, avísanos.</strong></td>
+      </tr>
+      <tr data-claves="contraseña olvidada password clave bloqueada cuenta usuario nuevo alta baja">
+        <td>Recuperar una contraseña, crear o dar de baja una cuenta</td>
+        <td><span class="area area-infra">Gestión Infra</span></td>
+        <td>Definimos las reglas de contraseñas y revisamos que las bajas se hagan a tiempo.</td>
+      </tr>
+      <tr data-claves="servidor sistema caido no funciona aplicacion lenta caida">
+        <td>Un sistema o servidor caído</td>
+        <td><span class="area area-infra">Gestión Infra</span></td>
+        <td>Solo intervenimos si la caída puede deberse a un ataque.</td>
+      </tr>
+      <tr data-claves="copia de seguridad backup recuperar archivo borrado restaurar">
+        <td>Recuperar un archivo borrado (copias de seguridad)</td>
+        <td><span class="area area-infra">Gestión Infra</span></td>
+        <td>Comprobamos que las copias existen y que se pueden restaurar.</td>
+      </tr>
+      <tr data-claves="programar desarrollo aplicacion nueva funcionalidad error en la app api">
+        <td>Una aplicación nueva o un cambio en una existente</td>
+        <td><span class="area area-dev">Desarrollo</span></td>
+        <td>Revisamos la seguridad antes de publicarla.</td>
+      </tr>
+      <tr data-claves="virus antivirus kaspersky alerta amenaza">
+        <td>El antivirus muestra una alerta</td>
+        <td><span class="area area-ciber">Ciberseguridad</span></td>
+        <td><strong>Sí es nuestro.</strong> No la ignores: avísanos.</td>
+      </tr>
+      <tr data-claves="correo sospechoso phishing enlace raro adjunto estafa engaño">
+        <td>Recibiste un correo, mensaje o llamada sospechosa</td>
+        <td><span class="area area-ciber">Ciberseguridad</span></td>
+        <td><strong>Sí es nuestro.</strong> No abras enlaces ni adjuntos; reenvíanoslo.</td>
+      </tr>
+      <tr data-claves="hackeo hackeado robo cuenta comprometida acceso raro sesion desconocida">
+        <td>Crees que alguien entró en tu cuenta o tu equipo</td>
+        <td><span class="area area-ciber">Ciberseguridad</span></td>
+        <td><strong>Sí es nuestro.</strong> Avísanos de inmediato.</td>
+      </tr>
+      <tr data-claves="perdi robo portatil usb memoria telefono movil extravio">
+        <td>Perdiste un portátil, móvil o memoria USB con datos de la empresa</td>
+        <td><span class="area area-ciber">Ciberseguridad</span></td>
+        <td><strong>Sí es nuestro.</strong> Avísanos aunque creas que no tenía nada importante.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p id="sin-resultados" class="sin-resultados" hidden>No encontramos nada parecido. Si no sabes a quién pedírselo, <a href="#avisar">escríbenos</a> y te orientamos.</p>
+</section>
+
+<section id="juntos" class="seccion">
+  <h2>Trabajo compartido: quién hace qué</h2>
+  <p class="intro">Muchas tareas de seguridad se hacen entre varias áreas. Ciberseguridad casi nunca es quien «aprieta el botón»: normalmente <strong>decide o exige</strong> y después <strong>verifica</strong>.</p>
+
+  <ul class="leyenda" aria-label="Leyenda">
+    <li><span class="rol rol-d">Decide</span> fija qué hay que hacer</li>
+    <li><span class="rol rol-e">Ejecuta</span> lo lleva a cabo</li>
+    <li><span class="rol rol-v">Verifica</span> comprueba que se hizo bien</li>
+    <li><span class="rol rol-i">Informado</span> se le avisa</li>
+  </ul>
+
+  <div class="tabla-envoltorio">
+  <table class="tabla matriz">
+    <thead>
+      <tr><th scope="col">Tarea</th><th scope="col">Ciberseguridad</th><th scope="col">Gestión Infra</th><th scope="col">Hardware y Redes</th><th scope="col">Jefe del área</th></tr>
+    </thead>
+    <tbody>
+      <tr><th scope="row">Instalar actualizaciones de seguridad</th>
+        <td><span class="rol rol-d">Decide</span> <span class="rol rol-v">Verifica</span></td><td><span class="rol rol-e">Ejecuta</span></td><td><span class="rol rol-e">Ejecuta</span> <span class="nota">(PCs)</span></td><td><span class="rol rol-i">Informado</span></td></tr>
+      <tr><th scope="row">Dar acceso a un sistema</th>
+        <td><span class="rol rol-v">Verifica</span></td><td><span class="rol rol-e">Ejecuta</span></td><td>—</td><td><span class="rol rol-d">Decide</span></td></tr>
+      <tr><th scope="row">Quitar accesos cuando alguien se va</th>
+        <td><span class="rol rol-v">Verifica</span></td><td><span class="rol rol-e">Ejecuta</span></td><td><span class="rol rol-e">Ejecuta</span> <span class="nota">(equipo)</span></td><td><span class="rol rol-d">Avisa</span></td></tr>
+      <tr><th scope="row">Reglas del cortafuegos</th>
+        <td><span class="rol rol-d">Decide</span> <span class="rol rol-v">Verifica</span></td><td>—</td><td><span class="rol rol-e">Ejecuta</span></td><td>—</td></tr>
+      <tr><th scope="row">Copias de seguridad</th>
+        <td><span class="rol rol-v">Verifica</span></td><td><span class="rol rol-d">Decide</span> <span class="rol rol-e">Ejecuta</span></td><td>—</td><td><span class="rol rol-i">Informado</span></td></tr>
+      <tr><th scope="row">Poner en marcha un sistema nuevo</th>
+        <td><span class="rol rol-v">Revisa antes</span></td><td><span class="rol rol-e">Ejecuta</span></td><td><span class="rol rol-e">Ejecuta</span> <span class="nota">(red)</span></td><td><span class="rol rol-d">Decide</span></td></tr>
+      <tr><th scope="row">Atender un incidente de seguridad</th>
+        <td><span class="rol rol-d">Dirige</span></td><td><span class="rol rol-e">Apoya</span></td><td><span class="rol rol-e">Apoya</span></td><td><span class="rol rol-i">Informado</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="aclaracion">¿Por qué no lo hacemos todo nosotros? Porque quien vigila no debe ser el mismo que administra: si una sola persona hace y revisa, nadie detecta sus errores. Separar funciones es en sí una medida de seguridad.</p>
+</section>
+
+<section id="mitos" class="seccion seccion-alterna">
+  <h2>Mitos frecuentes</h2>
+  <div class="mitos">
+    <details>
+      <summary>«La seguridad es cosa de Ciberseguridad»</summary>
+      <p>La seguridad es de todos. Nosotros ponemos reglas y vigilamos, pero una contraseña compartida o un enlace abierto sin pensar puede saltarse cualquier protección. Tú eres la primera línea.</p>
+    </details>
+    <details>
+      <summary>«Ciberseguridad lee mi correo y ve lo que hago»</summary>
+      <p>No. Vigilamos comportamientos anómalos (conexiones, alertas, patrones de ataque), no el contenido de tu trabajo. Solo se revisa información concreta cuando hay un incidente que lo justifica y con la autorización correspondiente.</p>
+    </details>
+    <details>
+      <summary>«Si me equivoco y aviso, me van a regañar»</summary>
+      <p>Al contrario: avisar pronto es lo que más ayuda. Un clic en un enlace malo se arregla en minutos si nos enteramos enseguida; si se oculta, puede afectar a toda la empresa. No buscamos culpables, buscamos contener el daño.</p>
+    </details>
+    <details>
+      <summary>«Ciberseguridad puede recuperar lo que borré»</summary>
+      <p>Las copias de seguridad las gestiona Gestión Infra. Nosotros comprobamos que existan y funcionen, pero la restauración se la pides a ellos.</p>
+    </details>
+    <details>
+      <summary>«Ciberseguridad solo pone trabas»</summary>
+      <p>Buscamos el equilibrio entre trabajar cómodo y trabajar seguro. Si una regla te impide hacer tu trabajo, cuéntanoslo: casi siempre hay una forma segura de hacerlo.</p>
+    </details>
+    <details>
+      <summary>«Tengo antivirus, así que estoy protegido»</summary>
+      <p>El antivirus ayuda, pero no detiene engaños: si entregas tu contraseña en una página falsa, ningún antivirus lo impide. Desconfía de las prisas, de los premios y de quien te pida claves.</p>
+    </details>
+  </div>
+</section>
+
+<section id="avisar" class="seccion seccion-urgente">
+  <h2>¿Cuándo y cómo avisarnos?</h2>
+  <div class="columnas">
+    <div>
+      <h3>Avísanos si…</h3>
+      <ul class="lista-check">
+        <li>Recibiste un correo o mensaje sospechoso, o ya abriste un enlace o adjunto raro.</li>
+        <li>Tu equipo hace cosas extrañas: ventanas que se abren solas, archivos con nombres raros, mucha lentitud repentina.</li>
+        <li>Aparece un mensaje pidiendo un pago para recuperar tus archivos.</li>
+        <li>Diste tu contraseña a alguien o la escribiste en una página dudosa.</li>
+        <li>Perdiste un equipo, móvil o memoria USB con información de la empresa.</li>
+        <li>El antivirus te mostró una alerta.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Mientras tanto</h3>
+      <ol class="pasos">
+        <li><strong>No apagues el equipo.</strong> Desconecta el cable de red o el wifi.</li>
+        <li><strong>No borres nada</strong> ni intentes arreglarlo por tu cuenta.</li>
+        <li><strong>Anota</strong> qué hiciste, qué viste y a qué hora.</li>
+        <li><strong>Avísanos</strong> por la vía más rápida.</li>
+      </ol>
+      <div class="contacto">
+        <h3>Contacto</h3>
+        <p><span class="contacto-tipo">Correo</span> <a href="mailto:@@CORREO@@">@@CORREO@@</a></p>
+        <p><span class="contacto-tipo">Teléfono</span> @@TELEFONO@@</p>
+        <p class="nota">Para urgencias, llama. Para dudas, escribe.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <p>Equipo de Ciberseguridad · ASTER · Actualizado: @@FECHA@@</p>
+</footer>
+
+<script src="buscar.js"></script>
+</body>
+</html>
