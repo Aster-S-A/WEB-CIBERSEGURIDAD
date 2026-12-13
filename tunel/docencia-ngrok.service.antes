@@ -1,0 +1,12 @@
+[Unit]
+Description=Túnel ngrok para la app de docencia (:5077)
+After=network-online.target
+
+[Service]
+UnsetEnvironment=HTTPS_PROXY HTTP_PROXY https_proxy http_proxy
+ExecStart=%h/.local/bin/ngrok http 5077 --log=stdout
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target

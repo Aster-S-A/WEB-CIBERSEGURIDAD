@@ -1,0 +1,14 @@
+[Unit]
+Description=Túnel ngrok: docencia (/) y web de Ciberseguridad (/ciber/) vía proxy :8090
+After=network-online.target docker.socket
+
+[Service]
+UnsetEnvironment=HTTPS_PROXY HTTP_PROXY https_proxy http_proxy
+# Arranca el proxy y la web (docker va por socket: este comando lo despierta). Si falla, sigue igual.
+ExecStartPre=-/usr/bin/docker start ciber-proxy web-ciber-borrador
+ExecStart=%h/.local/bin/ngrok http 8090 --log=stdout
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target
