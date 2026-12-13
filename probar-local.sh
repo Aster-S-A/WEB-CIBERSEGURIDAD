@@ -10,7 +10,6 @@ rm -rf "$B"; mkdir -p "$B"
 cp kit/sitio/estilo.css kit/sitio/buscar.js "$B/"
 C="(correo por definir)" T="(teléfono por definir)" F="$(date +%d/%m/%Y) · BORRADOR" awk '
   { gsub("@@CORREO@@", ENVIRON["C"]); gsub("@@TELEFONO@@", ENVIRON["T"]); gsub("@@FECHA@@", ENVIRON["F"]); print }
-  /^<body>$/ { print "<div class=\"aviso-borrador\">BORRADOR para debatir en el equipo: el contenido y el reparto de tareas aún no están confirmados.</div>" }
 ' kit/sitio/index.html > "$B/index.html"
 chmod -R a+rX "$B"
 docker rm -f "$N" >/dev/null 2>&1 || true
