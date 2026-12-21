@@ -11,16 +11,20 @@
 <body>
 
 <nav class="menu" aria-label="Secciones">
-  <a href="#hacemos">Qué hacemos</a>
+  <a href="#vision">Visión y alcance</a>
+  <a href="#hacemos">Servicios</a>
   <a href="#quien">¿A quién se lo pido?</a>
   <a href="#juntos">Trabajo compartido</a>
   <a href="#mitos">Mitos</a>
-  <a href="#avisar" class="menu-urgente">Avisar de un incidente</a>
+  <a href="#avisar" class="menu-urgente">Escenarios y contacto</a>
 </nav>
 
 <header class="cabecera">
   <div class="portada">
-    <p class="etiqueta">Equipo de Ciberseguridad · ASTER</p>
+    <div class="marca">
+      <span class="marca-logo"><img src="logo-aster.png" width="215" height="76" alt="ASTER S.A. Aplicaciones, soluciones tecnológicas y de redes"></span>
+      <p class="marca-nombre">Equipo de Ciberseguridad<span>de ASTER S.A.</span></p>
+    </div>
     <h1>¿Qué hace Ciberseguridad?<br><span>(y qué no)</span></h1>
     <p class="entradilla">Protegemos la información de la empresa: <strong>vigilamos</strong>, <strong>prevenimos</strong> y <strong>respondemos</strong> cuando algo pasa. No reparamos equipos ni administramos los sistemas, pero nos aseguramos de que se haga de forma segura.</p>
     <div class="analogia">
@@ -32,8 +36,26 @@
 
 <main>
 
-<section id="hacemos" class="seccion">
-  <h2>Lo que sí hacemos</h2>
+<section id="vision" class="seccion">
+  <h2>Visión y alcance</h2>
+  <p class="intro">Qué buscamos como equipo y hasta dónde llega nuestro trabajo.</p>
+  <div class="dos-columnas">
+    <article class="tarjeta">
+      <span class="icono" aria-hidden="true">🎯</span>
+      <h3>Visión</h3>
+      <p>Que la información y los servicios de ASTER S.A. y de todas sus entidades estén protegidos, y que cada persona de la empresa sepa qué hacer para contribuir a ello.</p>
+    </article>
+    <article class="tarjeta">
+      <span class="icono" aria-hidden="true">🧭</span>
+      <h3>Alcance</h3>
+      <p>Cubrimos las redes, los sistemas, los equipos y los usuarios de ASTER S.A. y de sus sucursales y entidades: <strong>vigilancia, respuesta a incidentes, prevención y asesoría</strong>.</p>
+      <p>No es nuestro el soporte técnico ni la administración de los sistemas: en la sección <a href="#quien">¿A quién se lo pido?</a> está quién se encarga de cada cosa.</p>
+    </article>
+  </div>
+</section>
+
+<section id="hacemos" class="seccion seccion-alterna">
+  <h2>Servicios que prestamos</h2>
   <p class="intro">Nuestro trabajo es que la información de la empresa (datos de clientes, operaciones, contraseñas, sistemas) no se pierda, no se filtre y no la manipule quien no debe.</p>
   <div class="tarjetas">
     <article class="tarjeta">
@@ -81,7 +103,7 @@
   </div>
 </section>
 
-<section id="quien" class="seccion seccion-alterna">
+<section id="quien" class="seccion">
   <h2>¿A quién se lo pido?</h2>
   <p class="intro">Muchas cosas «de informática» no son de Ciberseguridad. Aquí tienes a quién dirigirte y cuál es nuestro papel en cada caso.</p>
 
@@ -172,7 +194,7 @@
   <p id="sin-resultados" class="sin-resultados" hidden>No encontramos nada parecido. Si no sabes a quién pedírselo, <a href="#avisar">escríbenos</a> y te orientamos.</p>
 </section>
 
-<section id="juntos" class="seccion">
+<section id="juntos" class="seccion seccion-alterna">
   <h2>Trabajo compartido: quién hace qué</h2>
   <p class="intro">Muchas tareas de seguridad se hacen entre varias áreas. Ciberseguridad casi nunca es quien «aprieta el botón»: normalmente <strong>decide o exige</strong> y después <strong>verifica</strong>.</p>
 
@@ -209,7 +231,7 @@
   <p class="aclaracion">¿Por qué no lo hacemos todo nosotros? Porque quien vigila no debe ser el mismo que administra: si una sola persona hace y revisa, nadie detecta sus errores. Separar funciones es en sí una medida de seguridad.</p>
 </section>
 
-<section id="mitos" class="seccion seccion-alterna">
+<section id="mitos" class="seccion">
   <h2>Mitos frecuentes</h2>
   <div class="mitos">
     <details>
@@ -240,10 +262,11 @@
 </section>
 
 <section id="avisar" class="seccion seccion-urgente">
-  <h2>¿Cuándo y cómo avisarnos?</h2>
+  <h2>Posibles escenarios de incidente</h2>
+  <p class="intro">Situaciones en las que debe comunicarse con el equipo de Ciberseguridad, y qué hacer mientras se atiende.</p>
   <div class="columnas">
     <div>
-      <h3>Avísanos si…</h3>
+      <h3>Escenarios que deben reportarse</h3>
       <ul class="lista-check">
         <li>Recibiste un correo o mensaje sospechoso, o ya abriste un enlace o adjunto raro.</li>
         <li>Tu equipo hace cosas extrañas: ventanas que se abren solas, archivos con nombres raros, mucha lentitud repentina.</li>
@@ -254,7 +277,8 @@
       </ul>
     </div>
     <div>
-      <h3>Mientras tanto</h3>
+      <h3>La seguridad comienza por ti</h3>
+      <p class="lema">Antes de que intervenga el equipo, lo que hagas en los primeros minutos reduce el daño. Estas son las cuatro acciones:</p>
       <ol class="pasos">
         <li><strong>No apagues el equipo.</strong> Desconecta el cable de red o el wifi.</li>
         <li><strong>No borres nada</strong> ni intentes arreglarlo por tu cuenta.</li>
