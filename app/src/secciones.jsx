@@ -163,7 +163,7 @@ export function Directorio({ consulta, setConsulta }) {
       id="quien"
       ancha
       titulo="¿A quién se lo pido?"
-      intro="Muchas cosas «de informática» no son de Ciberseguridad. Aquí tienes a quién dirigirte y cuál es nuestro papel en cada caso."
+      intro="Muchas cosas de informática no son de Ciberseguridad. Aquí tienes a quién dirigirte y cuál es nuestro papel en cada caso."
     >
       <label className="buscador">
         <span>Busca tu problema</span>
@@ -206,7 +206,7 @@ export function Matriz() {
       id="juntos"
       ancha
       titulo="Trabajo compartido: quién hace qué"
-      intro={<>Muchas tareas de seguridad se hacen entre varias áreas. Ciberseguridad casi nunca es quien «aprieta el botón»: normalmente <strong>decide o exige</strong> y después <strong>verifica</strong>.</>}
+      intro={<>Muchas tareas de seguridad se hacen entre varias áreas. Ciberseguridad casi nunca es quien aprieta el botón: normalmente <strong>decide o exige</strong> y después <strong>verifica</strong>.</>}
     >
       <ul className="leyenda" aria-label="Leyenda">
         {LEYENDA.map(([r, nombre, texto]) => (

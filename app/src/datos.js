@@ -67,7 +67,7 @@ export const SERVICIOS = [
   {
     nombre: 'Definir las reglas',
     texto: 'Proponemos las políticas de seguridad: cómo deben ser las contraseñas, qué se puede instalar, cómo se dan y quitan accesos.',
-    ejemplo: '«Las cuentas de quien deja la empresa se desactivan el mismo día».',
+    ejemplo: 'Las cuentas de quien deja la empresa se desactivan el mismo día.',
   },
   {
     nombre: 'Controlar los accesos',

@@ -3,7 +3,7 @@ import { useEffect, useRef } from 'react'
 // Campo de caracteres de fondo (binario y hexadecimal). Se ilumina de cian cerca del puntero.
 // Como en el virus Cascade (1987): cada tanto una letra se suelta de su sitio, cae acelerando
 // y se amontona abajo; los montones se van deshaciendo solos.
-// Es solo decoración: aria-hidden, sin movimiento si se pide «reducir movimiento»
+// Es solo decoración: aria-hidden, sin movimiento si se pide reducir movimiento
 // y también en equipos con pocos núcleos.
 const GLIFOS = '0101010101ABCDEF<>/{}#$%'.split('')
 

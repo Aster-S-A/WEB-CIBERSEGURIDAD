@@ -4,7 +4,7 @@ import { COSTAS, ISLAS } from './costas.js'
 
 // Globo de red animado (decoración de la portada): puntos con forma de continentes, conexiones entre
 // nodos, rutas de datos que se encienden y anillos con satélites. Dibujo propio en canvas 2D.
-// Quieto si se pide «reducir movimiento» o el equipo tiene pocos núcleos.
+// Quieto si se pide reducir movimiento o el equipo tiene pocos núcleos.
 
 const CIAN = [0, 195, 215]
 const VIOLETA = [150, 110, 255]

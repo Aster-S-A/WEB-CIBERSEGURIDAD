@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { AREAS, MENU } from './datos.js'
 
-// «**negrita**» dentro de un texto plano.
+// **negrita** dentro de un texto plano.
 export function Texto({ children }) {
   return children.split('**').map((t, i) => (i % 2 ? <strong key={i}>{t}</strong> : <Fragment key={i}>{t}</Fragment>))
 }
@@ -15,7 +15,7 @@ export function Placa({ area, texto }) {
 export function Seccion({ id, titulo, intro, ancha, aparte, children }) {
   const cab = useRef(null)
   // El título entra con un fundido corto la primera vez que se ve. Sin JS o con
-  // «reducir movimiento» el texto está siempre visible.
+  // reducir movimiento el texto está siempre visible.
   useEffect(() => {
     const el = cab.current
     if (!el || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -84,7 +84,7 @@ export function Pie({ fecha }) {
       <p className="fuentes">
         Referencias:{' '}
         <a href="https://www.cisco.com/site/us/en/learn/topics/security/what-is-cybersecurity.html" rel="noopener noreferrer" target="_blank">Cisco</a> y{' '}
-        <a href="https://www.ufinet.com/que-es-ciberseguridad/" rel="noopener noreferrer" target="_blank">Ufinet</a>, «¿Qué es la ciberseguridad?».
+        <a href="https://www.ufinet.com/que-es-ciberseguridad/" rel="noopener noreferrer" target="_blank">Ufinet</a>, ¿Qué es la ciberseguridad?.
       </p>
     </footer>
   )
