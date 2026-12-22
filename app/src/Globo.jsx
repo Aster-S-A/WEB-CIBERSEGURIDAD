@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { ALTO, ANCHO, MASCARA } from './mascara.js'
+import { COSTAS, ISLAS } from './costas.js'
 
 // Globo de red animado (decoración de la portada): puntos con forma de continentes, conexiones entre
 // nodos, rutas de datos que se encienden y anillos con satélites. Dibujo propio en canvas 2D.
@@ -26,9 +27,23 @@ function esTierra(lat, lon) { // grados
 // lon 0 mira al observador (z), el este queda a la derecha (x)
 const aVector = (lat, lon) => [Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD), Math.cos(lat * RAD) * Math.cos(lon * RAD)]
 
+// Lista de [lat, lon] a partir de pares int16 (lon, lat) en centésimas de grado.
+function decodificar(b64, salto = 1) {
+  const bin = atob(b64)
+  const buf = new Uint8Array(bin.length)
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i)
+  const dv = new DataView(buf.buffer)
+  const out = []
+  for (let i = 0, n = 0; i < buf.length; i += 4, n++) {
+    if (n % salto) continue
+    out.push(aVector(dv.getInt16(i + 2, true) / 100, dv.getInt16(i, true) / 100))
+  }
+  return out
+}
+
 function crearEscena(movil) {
   const total = movil ? 9000 : 22000
-  const tierraPts = [], costa = [], mar = []
+  const tierraPts = [], mar = []
   const fi = Math.PI * (3 - Math.sqrt(5))
   for (let i = 0; i < total; i++) {
     const y = 1 - (2 * (i + 0.5)) / total
@@ -36,11 +51,12 @@ function crearEscena(movil) {
     const th = fi * i
     const x = Math.sin(th) * r, z = Math.cos(th) * r
     const lat = Math.asin(y) / RAD, lon = Math.atan2(x, z) / RAD
-    if (esTierra(lat, lon)) {
-      const borde = [[1.4, 0], [-1.4, 0], [0, 1.4], [0, -1.4]].some(([dl, dn]) => !esTierra(lat + dl, lon + dn / Math.max(0.2, Math.cos(lat * RAD))))
-      ;(borde ? costa : tierraPts).push([x, y, z])
-    } else if (i % 7 === 0) mar.push([x, y, z])
+    if (esTierra(lat, lon)) tierraPts.push([x, y, z])
+    else if (i % 7 === 0) mar.push([x, y, z])
   }
+  // contornos reales de continentes e islas, y el centro de las islas más pequeñas
+  const costa = decodificar(COSTAS, movil ? 2 : 1)
+  const islas = decodificar(ISLAS)
   // nodos: un subconjunto de la tierra (sin la Antártida)
   const nodos = tierraPts.filter((p, i) => i % (movil ? 30 : 45) === 0 && p[1] > -0.8)
   const aristas = []
@@ -62,7 +78,7 @@ function crearEscena(movil) {
     { r: 1.48, rx: 0.6, rz: -0.8, vel: -0.25, sat: 2.1 },
     { r: 1.2, rx: 1.45, rz: 1.1, vel: 0.5, sat: 4.2 },
   ]
-  return { tierraPts, costa, mar, nodos, aristas, rutas, anillos }
+  return { tierraPts, costa, islas, mar, nodos, aristas, rutas, anillos }
 }
 
 export default function Globo() {
@@ -94,12 +110,13 @@ export default function Globo() {
         g2.beginPath(); g2.arc(m, m, radio + 0.6, 0, 6.2832); g2.fill()
         return { c, m }
       }
-      const out = { mar: [], tierra: [], costa: [] }
+      const out = { mar: [], tierra: [], costa: [], isla: [] }
       for (let n = 0; n < NIV; n++) {
         const k = n / (NIV - 1)
         out.mar.push(hacer(0.85, VIOLETA, 0.18 + 0.3 * k))
         out.tierra.push(hacer(1.25, mezcla(VIOLETA, CIAN, k), 0.3 + 0.6 * k))
-        out.costa.push(hacer(1.55, mezcla(CIAN, [190, 245, 255], k), 0.45 + 0.55 * k))
+        out.costa.push(hacer(0.95, mezcla(CIAN, [190, 245, 255], k), 0.4 + 0.55 * k))
+        out.isla.push(hacer(1.5, mezcla(CIAN, [210, 250, 255], k), 0.55 + 0.45 * k))
       }
       return out
     }
@@ -194,6 +211,10 @@ export default function Globo() {
       for (const p of escena.costa) {
         const s = girar(p)
         if (s[2] >= -0.05) punto('costa', s)
+      }
+      for (const p of escena.islas) {
+        const s = girar(p)
+        if (s[2] >= -0.05) punto('isla', s)
       }
 
       // conexiones entre nodos
