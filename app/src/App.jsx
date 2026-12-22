@@ -4,7 +4,7 @@ import { Menu, Pie, useDescifrar } from './componentes.jsx'
 import { Portada, QueEs, Vision, Servicios, Directorio, Matriz, GranFrase, Mitos, Practicas, Incidentes } from './secciones.jsx'
 
 export default function App({ contacto }) {
-  // El buscador de la portada y el de la tabla comparten la misma consulta.
+  // Consulta del buscador del directorio.
   const [consulta, setConsulta] = useState('')
   useDescifrar()
   return (
@@ -12,7 +12,7 @@ export default function App({ contacto }) {
       <a className="saltar" href="#inicio">Saltar al contenido</a>
       <Fondo />
       <Menu />
-      <Portada consulta={consulta} setConsulta={setConsulta} />
+      <Portada />
       <main>
         <QueEs />
         <Vision />

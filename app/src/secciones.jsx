@@ -22,9 +22,7 @@ function useResultados(consulta) {
   }, [consulta, textos])
 }
 
-export function Portada({ consulta, setConsulta }) {
-  const resultados = useResultados(consulta)
-  const buscando = consulta.trim() !== ''
+export function Portada() {
   return (
     <header className="portada" id="inicio" tabIndex={-1}>
       <div className="portada-interior">
@@ -38,39 +36,6 @@ export function Portada({ consulta, setConsulta }) {
           algo pasa. No reparamos equipos ni administramos los sistemas, pero nos aseguramos de que se haga de forma segura.
         </p>
 
-        <div className="portada-buscar" role="search">
-          <label htmlFor="buscar-portada"><span className="prompt" aria-hidden="true">&gt;</span> Necesito ayuda con</label>
-          <input
-            id="buscar-portada"
-            type="search"
-            value={consulta}
-            onChange={(e) => setConsulta(e.target.value)}
-            placeholder="mi impresora, la contraseña…"
-            autoComplete="off"
-          />
-          {buscando && (
-            <div className="portada-resultados" aria-live="polite">
-              {resultados.length === 0 ? (
-                <p>No encontramos nada parecido. <a href="#avisar">Escríbenos</a> y te orientamos.</p>
-              ) : (
-                <>
-                  <ul>
-                    {resultados.slice(0, 3).map((f) => (
-                      <li key={f.quiero}>
-                        <strong className="r-pide">{f.quiero}</strong>
-                        <span className="r-flujo"><span>Pídeselo a</span> <Placa area={f.area} /></span>
-                        <span className="r-papel"><span>Nuestro papel:</span> <Texto>{f.papel}</Texto></span>
-                      </li>
-                    ))}
-                  </ul>
-                  <a className="portada-ver" href="#quien">
-                    {resultados.length > 3 ? `Ver las ${resultados.length} respuestas` : 'Ver el papel de Ciberseguridad en cada caso'}
-                  </a>
-                </>
-              )}
-            </div>
-          )}
-        </div>
         <p className="portada-aviso"><a href="#avisar"><strong>¿Incidente o algo sospechoso?</strong> Avísanos ahora</a></p>
       </div>
     </header>
