@@ -1,4 +1,3 @@
-import logo from './assets/logo-aster.webp'
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { AREAS, MENU } from './datos.js'
 
@@ -94,9 +93,6 @@ export function Menu() {
   }, [])
   return (
     <nav className="menu" aria-label="Secciones">
-      <a className="menu-marca" href="#inicio" aria-label="Inicio: ASTER S.A.">
-        <img src={logo} width="860" height="304" alt="" />
-      </a>
       <div className="menu-enlaces" ref={lista}>
       {MENU.map(([id, texto]) => (
         <a key={id} href={`#${id}`} aria-current={activa === id ? 'true' : undefined} className={id === 'avisar' ? 'menu-contacto' : undefined}>
