@@ -428,8 +428,3 @@ main > .seccion:first-child { border-top: 0; }
   .modo-portada { display: none !important; }
   .modo-menu { display: inline-flex; margin-left: auto; }
 }
-
-/* Títulos en cascada: cada letra cae y aparece (la pone useDescifrar) */
-.palabra { display: inline-block; white-space: nowrap; }
-.letra { display: inline-block; opacity: 0; animation: cae .38s var(--ease-out) forwards; }
-@keyframes cae { from { opacity: 0; transform: translateY(-.7em); } to { opacity: 1; transform: none; } }

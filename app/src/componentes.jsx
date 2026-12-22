@@ -17,9 +17,6 @@ export function Placa({ area, texto }) {
 // (~0,4 s). El texto real queda en aria-label mientras dura. Se omiten los
 // títulos con elementos dentro, los que ya están a la vista al cargar y todo
 // si el sistema pide reducir movimiento.
-// Efecto de los títulos: 'cascada' (letras que caen) o 'descifrar' (caracteres al azar que se fijan).
-const EFECTO = 'cascada'
-
 export function useDescifrar(idioma) {
   useEffect(() => {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -30,30 +27,10 @@ export function useDescifrar(idioma) {
         const t = e.target, st = estado.get(t)
         if (!e.isIntersecting) continue
         if (st.primera) { st.primera = false; continue }
-        clearInterval(st.timer); clearTimeout(st.timer)
+        clearInterval(st.timer)
         const final = st.final
-        t.setAttribute('aria-label', final)
-        if (EFECTO === 'cascada') {
-          // cada letra cae desde arriba y aparece, una tras otra de izquierda a derecha
-          t.textContent = ''
-          let n = 0
-          final.split(' ').forEach((palabra, w, todas) => {
-            const p = document.createElement('span')
-            p.className = 'palabra'
-            for (const c of palabra) {
-              const l = document.createElement('span')
-              l.className = 'letra'
-              l.textContent = c
-              l.style.animationDelay = `${n++ * 28}ms`
-              p.append(l)
-            }
-            t.append(p)
-            if (w < todas.length - 1) { t.append(' '); n++ }
-          })
-          st.timer = setTimeout(() => { t.textContent = final; t.removeAttribute('aria-label') }, n * 28 + 450)
-          continue
-        }
         let fijas = 0
+        t.setAttribute('aria-label', final)
         st.timer = setInterval(() => {
           fijas += 2
           if (fijas >= final.length) {
@@ -75,7 +52,7 @@ export function useDescifrar(idioma) {
     }
     return () => {
       io.disconnect()
-      for (const [t, st] of estado) { clearInterval(st.timer); clearTimeout(st.timer); t.textContent = st.final; t.removeAttribute('aria-label') }
+      for (const [t, st] of estado) { clearInterval(st.timer); t.textContent = st.final; t.removeAttribute('aria-label') }
     }
   }, [idioma])
 }
