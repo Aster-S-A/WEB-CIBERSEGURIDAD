@@ -130,7 +130,7 @@ export function Directorio({ consulta, setConsulta }) {
       id="quien"
       ancha
       titulo="¿A quién se lo pido?"
-      intro="Muchas cosas de informática no son de Ciberseguridad. Aquí tienes a quién dirigirte y cuál es nuestro papel en cada caso."
+      intro="Muchas cosas de informática no son del COS. Aquí tienes a quién dirigirte y cuál es nuestro papel en cada caso."
     >
       <label className="buscador">
         <span>Busca tu problema</span>
@@ -156,14 +156,14 @@ export function Directorio({ consulta, setConsulta }) {
       <div className="tabla-envoltorio">
         <table className="tabla directorio">
           <thead>
-            <tr><th scope="col">Si necesitas…</th><th scope="col">Pídeselo a</th><th scope="col">El papel de Ciberseguridad</th></tr>
+            <tr><th scope="col">Si necesitas…</th><th scope="col">Pídeselo a</th><th scope="col">El papel del COS</th></tr>
           </thead>
           <tbody>
             {resultados.map((f) => (
               <tr key={f.quiero}>
                 <td data-et="Si necesitas…">{f.quiero}</td>
                 <td data-et="Pídeselo a"><Placa area={f.area} /></td>
-                <td data-et="El papel de Ciberseguridad"><Texto>{f.papel}</Texto></td>
+                <td data-et="El papel del COS"><Texto>{f.papel}</Texto></td>
               </tr>
             ))}
           </tbody>
@@ -280,7 +280,7 @@ export function Incidentes({ correo, telefono }) {
     <section id="avisar" className="seccion seccion-urgente" aria-labelledby="avisar-t">
       <div className="seccion-cab">
         <h2 id="avisar-t">Posibles escenarios de incidente</h2>
-        <p className="intro">Situaciones en las que debe comunicarse con el equipo de Ciberseguridad, y qué hacer mientras se atiende.</p>
+        <p className="intro">Situaciones en las que debe comunicarse con el COS, y qué hacer mientras se atiende.</p>
       </div>
       <div className="seccion-cuerpo">
         <div className="dos">
