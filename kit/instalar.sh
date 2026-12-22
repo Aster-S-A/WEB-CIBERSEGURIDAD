@@ -1,5 +1,5 @@
 #!/bin/bash
-# Instala o actualiza la web «¿Qué hacemos en el equipo de Ciberseguridad?» en atlas (como root).
+# Instala o actualiza la web del COS (Centro de Operaciones y Seguridad) en atlas (como root).
 #   ./instalar.sh                 instala/actualiza con los datos de .env
 #   ./instalar.sh --solo-verificar
 set -uo pipefail
@@ -40,12 +40,13 @@ echo "== Verificacion"
 [ "$(docker inspect -f '{{.State.Status}}' web-ciber 2>/dev/null)" = running ] && ok "web-ciber en marcha" || bad "web-ciber no esta en marcha"
 U="http://127.0.0.1:$PUERTO"
 c=$(curl -s -o /dev/null -w '%{http_code}' "$U/"); [ "$c" = 200 ] && ok "pagina responde (200)" || bad "$U/: $c"
-curl -s "$U/" | grep -q 'Qué hacemos en el equipo de Ciberseguridad' && ok "contenido correcto" || bad "el contenido no es el esperado"
+curl -s "$U/" | grep -q '<title>Centro de Operaciones y Seguridad (COS)' && ok "contenido correcto" || bad "el contenido no es el esperado"
 curl -s "$U/" | grep -q '@@' && bad "quedan marcas @@ en la pagina" || ok "sin marcas por rellenar"
 for f in $(curl -s "$U/" | grep -oE '(assets/[^"]+\.(js|css))' | sort -u) video/que-es-la-ciberseguridad.mp4; do c=$(curl -s -o /dev/null -w '%{http_code}' "$U/$f"); [ "$c" = 200 ] && ok "$f (200)" || bad "$f: $c"; done
 curl -sI "$U/" | grep -qi '^content-security-policy:' && ok "cabeceras de seguridad" || bad "falta Content-Security-Policy"
 c=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$U/"); [ "$c" = 403 ] && ok "solo lectura (POST 403)" || bad "POST: $c"
 c=$(curl -s -o /dev/null -w '%{http_code}' "$U/.env"); [ "$c" = 404 ] && ok "no expone ficheros del kit" || bad "/.env: $c"
+c=$(curl -s -o /dev/null -w '%{http_code}' "$U/no-existe"); [ "$c" = 404 ] && curl -s "$U/no-existe" | grep -q 'No encontramos esa página' && ok "pagina 404 propia (404)" || bad "pagina 404 propia: $c"
 echo
 IP=$(ip -4 -o addr show scope global | awk '{print $4}' | cut -d/ -f1 | grep '^172\.' | head -1)
 [ "$FAILS" = 0 ] && echo "TODO OK  ->  http://${IP:-IP-de-atlas}:$PUERTO/" || echo "$FAILS comprobaciones fallidas"

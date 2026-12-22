@@ -1,4 +1,4 @@
-# Web «¿Qué hace Ciberseguridad?» en atlas: nginx estático, solo lectura.
+# Web del COS (Centro de Operaciones y Seguridad) en atlas: nginx estático, solo lectura.
 name: web-ciberseguridad
 services:
   web:
