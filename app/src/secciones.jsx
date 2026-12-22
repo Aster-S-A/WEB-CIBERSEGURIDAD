@@ -40,18 +40,15 @@ export function Portada({ consulta, setConsulta }) {
         </p>
 
         <div className="portada-buscar" role="search">
-          <div className="frase">
-            <label htmlFor="buscar-portada">Necesito ayuda con</label>
-            <input
-              id="buscar-portada"
-              type="search"
-              value={consulta}
-              onChange={(e) => setConsulta(e.target.value)}
-              placeholder="mi impresora, internet…"
-              autoComplete="off"
-            />
-          </div>
-          <p className="frase-ayuda">Escribe y te decimos a quién pedírselo.</p>
+          <label htmlFor="buscar-portada"><span className="prompt" aria-hidden="true">&gt;</span> ¿Qué necesitas? Te decimos a quién pedírselo.</label>
+          <input
+            id="buscar-portada"
+            type="search"
+            value={consulta}
+            onChange={(e) => setConsulta(e.target.value)}
+            placeholder="Ej.: impresora, contraseña…"
+            autoComplete="off"
+          />
           {buscando && (
             <div className="portada-resultados" aria-live="polite">
               {resultados.length === 0 ? (
