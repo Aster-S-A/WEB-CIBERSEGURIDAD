@@ -2,3 +2,11 @@
 borrador/
 app/node_modules/
 app/dist/
+
+# Herramientas de agentes (impeccable): locales, no forman parte de la web
+.agent/
+.agents/
+.claude/
+.gemini/
+.opencode/
+.impeccable/
