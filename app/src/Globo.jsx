@@ -42,7 +42,7 @@ function decodificar(b64, salto = 1) {
 }
 
 function crearEscena(movil) {
-  const total = movil ? 9000 : 22000
+  const total = movil ? 7000 : 15000
   const tierraPts = [], mar = []
   const fi = Math.PI * (3 - Math.sqrt(5))
   for (let i = 0; i < total; i++) {
@@ -108,7 +108,7 @@ export default function Globo() {
         gr.addColorStop(0, rgba(color, alfa)); gr.addColorStop(0.7, rgba(color, alfa)); gr.addColorStop(1, rgba(color, 0))
         g2.fillStyle = gr
         g2.beginPath(); g2.arc(m, m, radio + 0.6, 0, 6.2832); g2.fill()
-        return { c, m }
+        return { c, m, w: c.width / dpr }
       }
       const out = { mar: [], tierra: [], costa: [], isla: [] }
       for (let n = 0; n < NIV; n++) {
@@ -121,11 +121,6 @@ export default function Globo() {
       return out
     }
     const nivel = (z) => Math.min(NIV - 1, Math.max(0, Math.floor(((z + 0.05) / 1.05) * NIV)))
-    const punto = (tipo, s) => {
-      const sp = sprites[tipo][nivel(s[2])]
-      const w = sp.c.width / dpr_
-      ctx.drawImage(sp.c, s[0] - sp.m, s[1] - sp.m, w, w)
-    }
     let dpr_ = 1
 
     function medir() {
@@ -200,22 +195,22 @@ export default function Globo() {
       trazarAnillos(false)
 
       // mar (puntos tenues) y tierra
-      for (const p of escena.mar) {
-        const s = girar(p)
-        if (s[2] >= -0.05) punto('mar', s)
+      // puntos: rotación en línea, sin crear arrays, descartando antes lo que queda detrás
+      const pintar = (lista, tipo) => {
+        const sp = sprites[tipo]
+        for (let i = 0; i < lista.length; i++) {
+          const p = lista[i]
+          const z1 = -p[0] * sy_ + p[2] * cy_
+          const z2 = p[1] * st + z1 * ct
+          if (z2 < -0.05) continue
+          const spr = sp[nivel(z2)]
+          ctx.drawImage(spr.c, cx + R * (p[0] * cy_ + p[2] * sy_) - spr.m, cy - R * (p[1] * ct - z1 * st) - spr.m, spr.w, spr.w)
+        }
       }
-      for (const p of escena.tierraPts) {
-        const s = girar(p)
-        if (s[2] >= -0.05) punto('tierra', s)
-      }
-      for (const p of escena.costa) {
-        const s = girar(p)
-        if (s[2] >= -0.05) punto('costa', s)
-      }
-      for (const p of escena.islas) {
-        const s = girar(p)
-        if (s[2] >= -0.05) punto('isla', s)
-      }
+      pintar(escena.mar, 'mar')
+      pintar(escena.tierraPts, 'tierra')
+      pintar(escena.costa, 'costa')
+      pintar(escena.islas, 'isla')
 
       // conexiones entre nodos
       const nodosPant = escena.nodos.map((p) => girar(p, 1.002))
