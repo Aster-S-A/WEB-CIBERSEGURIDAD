@@ -9,6 +9,7 @@
 @font-face { font-family: "Ubuntu Mono"; font-style: normal; font-weight: 700; font-display: swap; src: url("./assets/ubuntumono-700.woff2") format("woff2"); }
 
 :root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   color-scheme: dark;
   --vacio: #060b12;
   --panel: #0c1520;
@@ -58,7 +59,8 @@ a { color: var(--cian); text-underline-offset: .18em; }
 h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
 h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
 h3 { font-size: 1.15rem; letter-spacing: 0; }
-p { margin: 0 0 1em; max-width: 64ch; }
+p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
 ul, ol, dl { margin: 0; padding: 0; }
 ::selection { background: color-mix(in srgb, var(--cian) 35%, transparent); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
@@ -81,9 +83,9 @@ ul, ol, dl { margin: 0; padding: 0; }
 .menu-marca { margin-right: auto; font-family: var(--mono); font-weight: 700; color: var(--texto); text-decoration: none; white-space: nowrap; }
 .menu-marca i { font-style: normal; color: var(--cian); margin-left: .1em; animation: parpadeo 1.2s steps(1) infinite; }
 .menu-enlaces { display: flex; gap: .2rem 1.3rem; flex-wrap: wrap; justify-content: flex-end; }
-.menu-enlaces a { position: relative; padding: 1.05rem 0; color: var(--suave); text-decoration: none; transition: color .2s; }
-.menu-enlaces a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--cian); transform: scaleX(0); transition: transform .25s; }
-.menu-enlaces a:hover { color: var(--texto); }
+.menu-enlaces a { position: relative; padding: 1.05rem 0; color: var(--suave); text-decoration: none; transition: color .2s var(--ease-out); }
+.menu-enlaces a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--cian); transform: scaleX(0); transition: transform .25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .menu-enlaces a:hover { color: var(--texto); } }
 .menu-enlaces a[aria-current="true"] { color: var(--texto); }
 .menu-enlaces a[aria-current="true"]::after { transform: scaleX(1); }
 .menu-enlaces .menu-contacto { color: var(--cian); font-weight: 700; }
@@ -232,6 +234,9 @@ main > .seccion:first-child { border-top: 0; }
 .mitos details { border-top: 1px dashed var(--linea); }
 .mitos details:last-child { border-bottom: 1px dashed var(--linea); }
 .mitos summary { cursor: pointer; font-weight: 700; padding: 1rem 2rem 1rem 0; list-style: none; position: relative; }
+.mitos summary { transition: color .2s var(--ease-out), transform .16s var(--ease-out); }
+.mitos summary:active { transform: scale(.99); }
+@media (hover: hover) and (pointer: fine) { .mitos summary:hover { color: var(--cian); } }
 .mitos summary::-webkit-details-marker { display: none; }
 .mitos summary::after { content: "+"; position: absolute; right: .3rem; top: .7rem; font-family: var(--mono); font-size: 1.5rem; font-weight: 400; color: var(--cian); line-height: 1; }
 .mitos details[open] summary::after { content: "−"; }
@@ -299,7 +304,8 @@ main > .seccion:first-child { border-top: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .menu-marca i { animation: none; }
-  .menu-enlaces a, .menu-enlaces a::after { transition: none; }
+  .menu-enlaces a, .menu-enlaces a::after, .mitos summary { transition: none; }
+  .mitos summary:active { transform: none; }
 }
 
 @media print {
