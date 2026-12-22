@@ -83,14 +83,15 @@ ul, ol, dl { margin: 0; padding: 0; }
 .menu {
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: center; gap: 1.5rem;
-  padding: 0 1.25rem; min-height: 3.4rem;
+  padding: 0 calc(max(0px, (100% - max(72rem, min(92vw, 112rem))) / 2) + 1.25rem); min-height: 3.4rem; /* alineado con el contenido de la portada */
   background: color-mix(in srgb, var(--vacio) 84%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--linea);
   font-size: .92rem;
 }
-.menu-marca { margin-right: auto; font-family: var(--mono); font-weight: 700; color: var(--texto); text-decoration: none; white-space: nowrap; }
-.menu-marca i { font-style: normal; color: var(--cian); margin-left: .1em; animation: parpadeo 1.2s steps(1) infinite; }
+.menu-marca { margin-right: auto; display: flex; align-items: center; gap: .8rem; padding: .5rem 0; color: var(--texto); text-decoration: none; white-space: nowrap; font-size: .95rem; font-weight: 700; line-height: 1.25; }
+.menu-marca img { display: block; height: 2.6rem; width: auto; }
+.menu-marca span span { display: block; font-weight: 400; color: var(--suave); }
 .menu-enlaces { display: flex; gap: .2rem 1.3rem; flex-wrap: wrap; justify-content: flex-end; }
 .menu-enlaces a { position: relative; padding: 1.05rem 0; color: var(--suave); text-decoration: none; transition: color .2s var(--ease-out); }
 .menu-enlaces a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--cian); transform: scaleX(0); transition: transform .25s var(--ease-out); }
@@ -100,6 +101,7 @@ ul, ol, dl { margin: 0; padding: 0; }
 .menu-enlaces .menu-contacto { color: var(--cian); font-weight: 700; }
 @keyframes parpadeo { 50% { opacity: 0; } }
 
+@media (min-width: 70.01rem) { .portada .marca { display: none; } }
 @media (max-width: 70rem) { .menu-marca { display: none; } .menu-enlaces { flex: 1; justify-content: center; } }
 
 /* ---------- Portada ---------- */
@@ -380,7 +382,6 @@ main > .seccion:first-child { border-top: 0; }
 @keyframes aviso { from { box-shadow: 0 0 0 0 rgba(255, 107, 87, .55); } to { box-shadow: 0 0 0 9px rgba(255, 107, 87, 0); } }
 
 @media (prefers-reduced-motion: reduce) {
-  .menu-marca i { animation: none; }
   .menu-enlaces a, .menu-enlaces a::after, .mitos summary { transition: none; }
   .mitos summary:active { transform: none; }
 }
