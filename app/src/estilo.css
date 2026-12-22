@@ -70,6 +70,11 @@ ul, ol, dl { margin: 0; padding: 0; }
 .fondo { position: fixed; inset: 0; width: 100vw; height: 100lvh; z-index: 0; pointer-events: none; }
 .portada, main, .pie { position: relative; z-index: 1; }
 
+/* ---------- Enlace de salto (solo visible con el foco del teclado) ---------- */
+.saltar { position: fixed; z-index: 20; left: 1rem; top: -4rem; padding: .6rem 1rem; background: var(--cian); color: var(--vacio); font-weight: 700; border-radius: 0 0 4px 4px; text-decoration: none; transition: top .15s var(--ease-out); }
+.saltar:focus-visible { top: 0; outline-offset: 2px; }
+.portada:focus { outline: 0; }
+
 /* ---------- Menú ---------- */
 .menu {
   position: sticky; top: 0; z-index: 10;
@@ -156,7 +161,12 @@ main > .seccion:first-child { border-top: 0; }
 .video { margin: 0; justify-self: start; padding: .6rem; background: var(--esquinas), var(--panel); border: 1px dashed var(--marco); border-radius: 4px; }
 .video video { display: block; width: 14.5rem; max-width: 100%; height: auto; aspect-ratio: 9 / 16; background: #000; border-radius: 2px; }
 .video figcaption { max-width: 14.5rem; margin-top: .5rem; font-family: var(--mono); font-size: .85rem; color: var(--suave); }
-@media (min-width: 40rem) { .que-es { grid-template-columns: minmax(0, 46rem) auto; justify-content: start; column-gap: 4rem; align-items: start; } }
+@media (min-width: 40rem) {
+  .que-es { grid-template-columns: minmax(0, 46rem) auto; grid-template-areas: "texto video" "pilares video"; justify-content: start; column-gap: 4rem; align-items: start; }
+  .que-es-texto { grid-area: texto; }
+  .que-es .video { grid-area: video; }
+  .que-es .pilares { grid-area: pilares; }
+}
 
 .pilares { list-style: none; }
 .pilares li { display: grid; gap: .2rem 2rem; padding: 1.1rem 0; border-top: 1px dashed var(--linea); }
@@ -164,7 +174,7 @@ main > .seccion:first-child { border-top: 0; }
 .pilares h3, .pilares p { margin: 0; }
 .pilares p:not(.enaster) { color: #c2d1dd; }
 .enaster { font-family: var(--mono); font-size: .95rem; color: var(--suave); }
-@media (min-width: 48rem) { .pilares li { grid-template-columns: 13rem minmax(0, 1fr) 14rem; align-items: baseline; } }
+@media (min-width: 48rem) { .pilares li { grid-template-columns: 12rem minmax(0, 1fr); align-items: baseline; } .pilares .enaster { grid-column: 2; } }
 
 /* ---------- Visión / dos columnas ---------- */
 .dos { display: grid; gap: 2rem 3rem; }
@@ -256,7 +266,7 @@ main > .seccion:first-child { border-top: 0; }
 /* ---------- Incidentes ---------- */
 .seccion-urgente {
   max-width: none; margin-top: 1rem;
-  padding: 4rem max(1.25rem, calc((100% - 74rem) / 2 + 1.25rem));
+  padding: 4rem 1.25rem;
   background: color-mix(in srgb, var(--alerta-fondo) 92%, transparent);
   border-top: 1px solid color-mix(in srgb, var(--alerta) 40%, transparent);
 }
@@ -285,7 +295,7 @@ main > .seccion:first-child { border-top: 0; }
 @media (max-width: 45rem) {
   .menu { gap: 0; padding: 0 0 0 1rem; }
   .menu-marca { display: none; }
-  .menu-enlaces { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-right: 1rem; }
+  .menu-enlaces { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-right: 2.5rem; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); }
   .globo { width: 120vw; right: -45vw; top: 36%; opacity: .45; }
   .portada-interior { padding-top: 2rem; }
   .seccion { padding: 3rem 0; }

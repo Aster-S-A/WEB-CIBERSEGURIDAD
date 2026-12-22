@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import { AREAS, MENU } from './datos.js'
 
 // «**negrita**» dentro de un texto plano.
@@ -27,6 +27,15 @@ export function Seccion({ id, titulo, intro, ancha, children }) {
 
 export function Menu() {
   const [activa, setActiva] = useState('')
+  const lista = useRef(null)
+  // en móvil la fila se desplaza: mantiene a la vista el enlace de la sección activa
+  useEffect(() => {
+    const c = lista.current
+    const a = c?.querySelector('[aria-current="true"]')
+    if (!a || c.scrollWidth <= c.clientWidth) return
+    const x = a.getBoundingClientRect().left - c.getBoundingClientRect().left + c.scrollLeft
+    c.scrollTo({ left: x - (c.clientWidth - a.offsetWidth) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }, [activa])
   useEffect(() => {
     const obs = new IntersectionObserver(
       (es) => es.forEach((e) => e.isIntersecting && setActiva(e.target.id)),
@@ -41,7 +50,7 @@ export function Menu() {
   return (
     <nav className="menu" aria-label="Secciones">
       <a className="menu-marca" href="#inicio" aria-label="Inicio">ciberseguridad<i aria-hidden="true">_</i></a>
-      <div className="menu-enlaces">
+      <div className="menu-enlaces" ref={lista}>
       {MENU.map(([id, texto]) => (
         <a key={id} href={`#${id}`} aria-current={activa === id ? 'true' : undefined} className={id === 'avisar' ? 'menu-contacto' : undefined}>
           {texto}

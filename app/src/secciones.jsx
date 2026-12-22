@@ -26,7 +26,7 @@ export function Portada({ consulta, setConsulta }) {
   const resultados = useResultados(consulta)
   const buscando = consulta.trim() !== ''
   return (
-    <header className="portada" id="inicio">
+    <header className="portada" id="inicio" tabIndex={-1}>
       <div className="portada-interior">
         <Globo />
         <div className="marca">
@@ -100,21 +100,21 @@ export function QueEs() {
           </video>
           <figcaption>Vídeo · 1 minuto</figcaption>
         </figure>
+        <ul className="pilares">
+          {PILARES.map((p) => (
+            <li key={p.nombre}>
+              <h3>{p.nombre}</h3>
+              <p>{p.texto}</p>
+              <p className="enaster">
+                En ASTER:{' '}
+                {p.servicios.map((s, i) => (
+                  <span key={s}>{i > 0 && ' y '}<a href="#hacemos">{s}</a></span>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
-      <ul className="pilares">
-        {PILARES.map((p) => (
-          <li key={p.nombre}>
-            <h3>{p.nombre}</h3>
-            <p>{p.texto}</p>
-            <p className="enaster">
-              En ASTER:{' '}
-              {p.servicios.map((s, i) => (
-                <span key={s}>{i > 0 && ' y '}<a href="#hacemos">{s}</a></span>
-              ))}
-            </p>
-          </li>
-        ))}
-      </ul>
     </Seccion>
   )
 }

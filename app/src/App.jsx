@@ -8,6 +8,7 @@ export default function App({ contacto }) {
   const [consulta, setConsulta] = useState('')
   return (
     <>
+      <a className="saltar" href="#inicio">Saltar al contenido</a>
       <Fondo />
       <Menu />
       <Portada consulta={consulta} setConsulta={setConsulta} />
