@@ -364,6 +364,17 @@ main > .seccion:first-child { border-top: 0; }
     .mitos details[open] p { animation: despliega .2s var(--ease-out); }
   }
 }
+/* Al pasar el ratón: solo con ratón de verdad, nunca en pantallas táctiles */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .placa { transition: transform .2s var(--ease-out), filter .2s var(--ease-out); }
+  .placa:hover { transform: translateY(-2px); filter: brightness(1.12); }
+  .puerta:hover { opacity: 1; transform: translateY(-2px); }
+  .pasos li, .contacto { transition: border-color .2s var(--ease-out), transform .2s var(--ease-out); }
+  .pasos li:hover { border-color: var(--alerta); transform: translateY(-2px); }
+  .contacto:hover { border-color: var(--cian); }
+  .lista-filas .fila, .directorio tbody tr { transition: background-color .2s var(--ease-out); }
+  .lista-filas .fila:hover, .directorio tbody tr:hover { background-color: color-mix(in srgb, var(--cian) 6%, transparent); }
+}
 @keyframes despliega { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
 @keyframes aviso { from { box-shadow: 0 0 0 0 rgba(255, 107, 87, .55); } to { box-shadow: 0 0 0 9px rgba(255, 107, 87, 0); } }
 

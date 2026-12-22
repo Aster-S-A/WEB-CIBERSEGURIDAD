@@ -15,18 +15,16 @@ export function Placa({ area, texto }) {
 export function Seccion({ id, titulo, intro, ancha, aparte, children }) {
   const cab = useRef(null)
   // Al verse por primera vez, el título se "descifra": caracteres al azar que se
-  // fijan de izquierda a derecha (unos 0,5 s). El texto real está en el DOM desde
+  // fijan de izquierda a derecha (unos 0,4 s). El texto real está en el DOM desde
   // el principio para lectores de pantalla (aria-label). Sin JS o con reducir
   // movimiento se ve siempre el texto final.
   const h2 = useRef(null)
   useEffect(() => {
     const el = cab.current, t = h2.current
     if (!el || !t || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    if (el.getBoundingClientRect().top < window.innerHeight) return
-    let temporizador
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return
-      io.disconnect()
+    let temporizador, primera = el.getBoundingClientRect().top < window.innerHeight
+    const descifra = () => {
+      clearInterval(temporizador)
       const final = titulo, rampa = '.:;-=+*#%&@'
       let fijas = 0
       t.setAttribute('aria-label', final)
@@ -40,9 +38,16 @@ export function Seccion({ id, titulo, intro, ancha, aparte, children }) {
         }
         t.textContent = final.slice(0, fijas) + [...final.slice(fijas)].map((c) => (c === ' ' ? ' ' : rampa[(Math.random() * rampa.length) | 0])).join('')
       }, 40)
+    }
+    // Cada vez que el título entra en pantalla (al bajar o al subir) se descifra;
+    // al cargar la página, el que ya está a la vista no se anima.
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      if (primera) { primera = false; return }
+      descifra()
     }, { rootMargin: '0px 0px -12% 0px' })
     io.observe(el)
-    return () => { io.disconnect(); clearInterval(temporizador); t.textContent = titulo }
+    return () => { io.disconnect(); clearInterval(temporizador); t.textContent = titulo; t.removeAttribute('aria-label') }
   }, [titulo])
   return (
     <section id={id} className={`seccion${ancha ? ' seccion-ancha' : ''}`} aria-labelledby={`${id}-t`}>
