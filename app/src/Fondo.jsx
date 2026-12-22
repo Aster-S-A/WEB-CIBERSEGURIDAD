@@ -14,7 +14,7 @@ export default function Fondo() {
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.hardwareConcurrency || 4) <= 2
     const puntero = { x: -999, y: -999 }
     const NIV = 14
-    let celda, cols, filas, glifo, fase, atlas, raf, ultimo = 0, t0 = performance.now()
+    let celda, cols, filas, glifo, nivel, iluminadas = [], atlas, raf, ultimo = 0, t0 = performance.now()
 
     // Cada carácter se dibuja una sola vez por color y nivel de brillo; luego solo se copia.
     function crearAtlas(dpr) {
@@ -43,6 +43,14 @@ export default function Fondo() {
       return g
     }
 
+    function pintarCelda(i, j, color, n) {
+      const k = j * cols + i
+      ctx.clearRect(i * celda, j * celda, celda, celda)
+      ctx.drawImage(atlas[color][n][glifo[k]], i * celda, j * celda, celda, celda)
+    }
+
+    // Se dibuja entero una sola vez. Después solo se repintan las celdas que cambian
+    // (unas pocas parpadean al azar y las que rodean al puntero), no la pantalla completa.
     function medir() {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       const ancho = window.innerWidth
@@ -55,40 +63,46 @@ export default function Fondo() {
       cols = Math.ceil(ancho / celda)
       filas = Math.ceil(alto / celda)
       glifo = Uint8Array.from({ length: cols * filas }, () => (Math.random() * GLIFOS.length) | 0)
-      fase = Float32Array.from({ length: cols * filas }, () => Math.random() * 6.28)
+      nivel = Uint8Array.from({ length: cols * filas }, () => 1 + ((Math.random() * 5) | 0))
+      iluminadas = []
       atlas = crearAtlas(dpr)
-      dibujar(performance.now())
+      for (let j = 0; j < filas; j++) for (let i = 0; i < cols; i++) pintarCelda(i, j, 0, nivel[j * cols + i])
     }
 
-    function dibujar(ahora) {
-      const t = quieto ? 0 : (ahora - t0) / 1000
-      ctx.clearRect(0, 0, canvas.width, canvas.height)
-      const lado = celda
-      for (let j = 0; j < filas; j++) {
-        const y = j * lado
-        for (let i = 0; i < cols; i++) {
-          const k = j * cols + i
-          if (!quieto && Math.random() < 0.0015) glifo[k] = (Math.random() * GLIFOS.length) | 0
-          const x = i * lado
-          const base = 0.5 + 0.5 * Math.sin(t * 0.7 + i * 0.17 + j * 0.11 + fase[k])
-          const dx = x - puntero.x, dy = y - puntero.y
+    function actualizar() {
+      // 1) parpadeo: unas pocas celdas cambian de carácter y de brillo
+      const n = Math.max(12, (cols * filas * 0.01) | 0)
+      for (let q = 0; q < n; q++) {
+        const k = (Math.random() * cols * filas) | 0
+        glifo[k] = (Math.random() * GLIFOS.length) | 0
+        nivel[k] = 1 + ((Math.random() * 5) | 0)
+        pintarCelda(k % cols, (k / cols) | 0, 0, nivel[k])
+      }
+      // 2) resplandor del puntero: apaga el anterior y enciende el nuevo
+      for (const k of iluminadas) pintarCelda(k % cols, (k / cols) | 0, 0, nivel[k])
+      iluminadas = []
+      if (puntero.x < -100) return
+      const r = 150
+      const i0 = Math.max(0, Math.floor((puntero.x - r) / celda)), i1 = Math.min(cols - 1, Math.ceil((puntero.x + r) / celda))
+      const j0 = Math.max(0, Math.floor((puntero.y - r) / celda)), j1 = Math.min(filas - 1, Math.ceil((puntero.y + r) / celda))
+      for (let j = j0; j <= j1; j++) {
+        for (let i = i0; i <= i1; i++) {
+          const dx = i * celda - puntero.x, dy = j * celda - puntero.y
           const d2 = dx * dx + dy * dy
-          let color = 0, n = Math.round(base * (NIV - 1))
-          if (d2 < 22500) {
-            const f = 1 - Math.sqrt(d2) / 150
-            color = 1
-            n = Math.min(NIV - 1, Math.round((0.15 * base + 0.85 * f * f) * (NIV - 1)))
-          }
-          ctx.drawImage(atlas[color][n][glifo[k]], x, y, lado, lado)
+          if (d2 >= r * r) continue
+          const f = 1 - Math.sqrt(d2) / r
+          const k = j * cols + i
+          pintarCelda(i, j, 1, Math.min(NIV - 1, Math.round((0.1 + 0.9 * f * f) * (NIV - 1))))
+          iluminadas.push(k)
         }
       }
     }
 
     function bucle(ahora) {
       raf = requestAnimationFrame(bucle)
-      if (ahora - ultimo < 40) return // ~25 fotogramas por segundo
+      if (ahora - ultimo < 50) return // ~20 fotogramas por segundo
       ultimo = ahora
-      dibujar(ahora)
+      actualizar()
     }
     function arrancar() { if (!quieto && !raf) raf = requestAnimationFrame(bucle) }
     function parar() { cancelAnimationFrame(raf); raf = 0 }

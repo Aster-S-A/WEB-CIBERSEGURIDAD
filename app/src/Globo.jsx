@@ -88,7 +88,8 @@ export default function Globo() {
     const canvas = ref.current
     const ctx = canvas.getContext('2d')
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.hardwareConcurrency || 4) <= 2
-    const escena = crearEscena(window.innerWidth < 700)
+    let escena = crearEscena(window.innerWidth < 700)
+    let reducida = window.innerWidth < 700, media = 0, intervalo = 33
     const puntero = { y: 0.5 }
     let lado = 0, raf = 0, ultimo = 0
     const t0 = performance.now()
@@ -280,9 +281,17 @@ export default function Globo() {
 
     function bucle(ahora) {
       raf = requestAnimationFrame(bucle)
-      if (ahora - ultimo < 33) return // ~30 fotogramas por segundo
+      if (ahora - ultimo < intervalo) return // ~30 fotogramas por segundo
       ultimo = ahora
+      const t0f = performance.now()
       dibujar(ahora)
+      // se adapta al equipo: si cada fotograma tarda demasiado, primero usa la mitad de
+      // puntos y, si aun así no llega, baja a ~20 fotogramas por segundo
+      media = media ? media * 0.9 + (performance.now() - t0f) * 0.1 : performance.now() - t0f
+      if (media > 22) {
+        if (!reducida) { escena = crearEscena(true); reducida = true } else intervalo = 50
+        media = 0
+      }
     }
     const arrancar = () => { if (!quieto && !raf) raf = requestAnimationFrame(bucle) }
     const parar = () => { cancelAnimationFrame(raf); raf = 0 }
