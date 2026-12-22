@@ -1,0 +1,62 @@
+import { Fragment, useEffect, useState } from 'react'
+import { AREAS, MENU } from './datos.js'
+
+// «**negrita**» dentro de un texto plano.
+export function Texto({ children }) {
+  return children.split('**').map((t, i) => (i % 2 ? <strong key={i}>{t}</strong> : <Fragment key={i}>{t}</Fragment>))
+}
+
+// Rótulo de área: cada área tiene siempre el mismo color, como una placa de puerta.
+export function Placa({ area, texto }) {
+  return <span className={`placa placa-${area}`}>{texto ?? AREAS[area]}</span>
+}
+
+// Rótulo de sección: título a la izquierda, contenido a la derecha (en pantallas anchas).
+export function Seccion({ id, titulo, intro, ancha, children }) {
+  return (
+    <section id={id} className={`seccion${ancha ? ' seccion-ancha' : ''}`} aria-labelledby={`${id}-t`}>
+      <div className="seccion-cab">
+        <h2 id={`${id}-t`}>{titulo}</h2>
+        {intro && <p className="intro">{intro}</p>}
+      </div>
+      <div className="seccion-cuerpo">{children}</div>
+    </section>
+  )
+}
+
+export function Menu() {
+  const [activa, setActiva] = useState('')
+  useEffect(() => {
+    const obs = new IntersectionObserver(
+      (es) => es.forEach((e) => e.isIntersecting && setActiva(e.target.id)),
+      { rootMargin: '-35% 0px -60% 0px' },
+    )
+    MENU.forEach(([id]) => {
+      const el = document.getElementById(id)
+      if (el) obs.observe(el)
+    })
+    return () => obs.disconnect()
+  }, [])
+  return (
+    <nav className="menu" aria-label="Secciones">
+      {MENU.map(([id, texto]) => (
+        <a key={id} href={`#${id}`} aria-current={activa === id ? 'true' : undefined} className={id === 'avisar' ? 'menu-contacto' : undefined}>
+          {texto}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+export function Pie({ fecha }) {
+  return (
+    <footer className="pie">
+      <p>Equipo de Ciberseguridad · ASTER · Actualizado: {fecha}</p>
+      <p className="fuentes">
+        Referencias:{' '}
+        <a href="https://www.cisco.com/site/us/en/learn/topics/security/what-is-cybersecurity.html" rel="noopener noreferrer" target="_blank">Cisco</a> y{' '}
+        <a href="https://www.ufinet.com/que-es-ciberseguridad/" rel="noopener noreferrer" target="_blank">Ufinet</a>, «¿Qué es la ciberseguridad?».
+      </p>
+    </footer>
+  )
+}

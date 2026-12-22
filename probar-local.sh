@@ -1,14 +1,14 @@
 #!/bin/bash
 # Sirve un BORRADOR de la web en este PC (puerto 8081) para revisarla con el equipo.
-#   ./probar-local.sh          genera borrador/ desde kit/sitio y (re)arranca el contenedor
+#   ./probar-local.sh          construye la app (app/ -> kit/sitio), genera borrador/ y (re)arranca el contenedor
 #   ./probar-local.sh --parar  lo quita
 set -euo pipefail
 cd "$(dirname "$0")"
 P=${PUERTO:-8081}; N=web-ciber-borrador; B="$PWD/borrador"
 if [ "${1:-}" = "--parar" ]; then docker rm -f "$N" >/dev/null 2>&1 && echo "parado"; exit 0; fi
+[ "${1:-}" = "--sin-construir" ] || ./construir.sh
 rm -rf "$B"; mkdir -p "$B"
-cp kit/sitio/estilo.css kit/sitio/buscar.js kit/sitio/logo-aster.png "$B/"
-cp -r kit/sitio/fuentes kit/sitio/img kit/sitio/video "$B/"
+cp -r kit/sitio/. "$B/"
 C="(correo por definir)" T="(teléfono por definir)" F="$(date +%d/%m/%Y)" awk '
   { gsub("@@CORREO@@", ENVIRON["C"]); gsub("@@TELEFONO@@", ENVIRON["T"]); gsub("@@FECHA@@", ENVIRON["F"]); print }
 ' kit/sitio/index.html > "$B/index.html"
