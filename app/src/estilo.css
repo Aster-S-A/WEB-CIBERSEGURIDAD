@@ -13,14 +13,14 @@
   color-scheme: dark;
   --vacio: #060b12;
   --panel: #0c1520;
-  --linea: #1b2b3c;
+  --linea: #25394d;
   --texto: #dbe7f0;
   --suave: #a3b6c7;
   --cian: #00c3d7;            /* cian del logo de ASTER */
-  --indigo: #6f7bff;
   --alerta: #ff6b57;
   --alerta-fondo: #1a0f12;
   --marco: color-mix(in srgb, var(--cian) 32%, transparent);
+  --borde-campo: color-mix(in srgb, var(--cian) 55%, var(--vacio)); /* campos de texto: ≥3:1 */
   --esquina: color-mix(in srgb, var(--cian) 85%, transparent);
   --esquinas:
     linear-gradient(var(--esquina), var(--esquina)) left top / 12px 1px no-repeat,
@@ -33,10 +33,13 @@
     linear-gradient(var(--esquina), var(--esquina)) right bottom / 1px 12px no-repeat;
   --mono: "Ubuntu Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  --p-hw: #4a63e0;
-  --p-net: #9a52d0;
-  --p-infra: #a35f00;
-  --p-dev: #2a7d43;
+  /* Áreas: mismo croma, claridad repartida (oscuro, medio, claro) para distinguirlas también sin ver el color */
+  --p-hw: #224ac0;
+  --p-net: #c781cb;
+  --p-net-texto: #1a0d20;
+  --p-infra: #f6b84d;
+  --p-infra-texto: #2a1a00;
+  --p-dev: #137738;
   --p-ciber: #00c3d7;
   --p-ciber-texto: #04202a;
 }
@@ -65,7 +68,7 @@ ul, ol, dl { margin: 0; padding: 0; }
 ::selection { background: color-mix(in srgb, var(--cian) 35%, transparent); }
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: var(--vacio); }
-::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--cian), var(--indigo)); border-radius: 999px; border: 2px solid var(--vacio); }
+::-webkit-scrollbar-thumb { background: var(--cian); border-radius: 999px; border: 2px solid var(--vacio); }
 
 .fondo { position: fixed; inset: 0; width: 100vw; height: 100lvh; z-index: 0; pointer-events: none; }
 .portada, main, .pie { position: relative; z-index: 1; }
@@ -123,7 +126,7 @@ ul, ol, dl { margin: 0; padding: 0; }
 .portada-buscar input {
   width: 100%; padding: 1rem 1.1rem; font: inherit; font-family: var(--mono); font-size: 1.15rem;
   color: var(--texto); background: rgba(6, 11, 18, .85); caret-color: var(--cian);
-  border: 1px solid var(--marco); border-radius: 4px;
+  border: 1px solid var(--borde-campo); border-radius: 4px;
 }
 .portada-buscar input::placeholder { color: var(--suave); }
 .portada-buscar input:focus-visible { outline: 0; border-color: var(--cian); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cian) 25%, transparent); }
@@ -202,8 +205,8 @@ main > .seccion:first-child { border-top: 0; }
 /* ---------- Placas de área ---------- */
 .placa { display: inline-block; padding: .2rem .65rem; border-radius: 3px; font-weight: 700; font-size: .9rem; line-height: 1.35; color: #fff; white-space: nowrap; }
 .placa-hw { background: var(--p-hw); }
-.placa-net { background: var(--p-net); }
-.placa-infra { background: var(--p-infra); }
+.placa-net { background: var(--p-net); color: var(--p-net-texto); }
+.placa-infra { background: var(--p-infra); color: var(--p-infra-texto); }
 .placa-dev { background: var(--p-dev); }
 .placa-ciber { background: var(--p-ciber); color: var(--p-ciber-texto); }
 
@@ -212,7 +215,7 @@ main > .seccion:first-child { border-top: 0; }
 .buscador span { display: block; font-family: var(--mono); color: var(--cian); margin-bottom: .35rem; }
 .buscador input {
   width: 100%; max-width: 30rem; padding: .7rem .9rem; font: inherit; font-family: var(--mono); color: var(--texto);
-  background: var(--panel); border: 1px dashed var(--marco); border-radius: 3px; caret-color: var(--cian);
+  background: var(--panel); border: 1px dashed var(--borde-campo); border-radius: 3px; caret-color: var(--cian);
 }
 .buscador input:focus-visible { outline: 0; border-style: solid; border-color: var(--cian); }
 .tabla-envoltorio { overflow-x: auto; padding: .6rem; background: var(--esquinas), var(--panel); border: 1px dashed var(--marco); border-radius: 4px; }
@@ -227,7 +230,8 @@ main > .seccion:first-child { border-top: 0; }
 .matriz th[scope="row"] { font-weight: 700; min-width: 13rem; }
 .matriz thead th[class^="col-"] { color: #fff; font-family: inherit; font-weight: 700; border-bottom: 0; }
 .matriz thead th.col-ciber { background: var(--p-ciber); color: var(--p-ciber-texto); }
-.matriz .col-infra { background: var(--p-infra); }
+.matriz thead th.col-infra { color: var(--p-infra-texto); }
+.matriz .col-infra { background: var(--p-infra); color: var(--p-infra-texto); }
 .matriz .col-hw { background: var(--p-hw); }
 .matriz .col-jefe { background: #3a4d60; }
 .matriz td { white-space: nowrap; }
@@ -235,10 +239,10 @@ main > .seccion:first-child { border-top: 0; }
 
 .leyenda { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 0 0 1.25rem; color: var(--suave); font-size: .95rem; }
 .rol { display: inline-block; padding: .1rem .5rem; border-radius: 3px; font-family: var(--mono); font-size: .9rem; font-weight: 700; margin: .1rem 0; }
-.rol-d { background: var(--cian); color: var(--p-ciber-texto); }
-.rol-e { background: #3b4fd8; color: #fff; }
-.rol-v { padding: 0; background: none; font-weight: 400; color: var(--cian); }
-.rol-i { background: var(--linea); color: var(--suave); }
+.rol-d { background: var(--texto); color: var(--vacio); }                       /* decide: relleno claro */
+.rol-e { box-shadow: inset 0 0 0 1px var(--suave); color: var(--texto); }       /* ejecuta: solo contorno */
+.rol-v { padding: 0; background: none; font-weight: 400; color: var(--suave); }  /* comprueba: texto llano */
+.rol-i { background: var(--linea); color: var(--suave); }                        /* informado: apagado */
 .aclaracion { margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--cian); color: #c2d1dd; font-size: 1.08rem; }
 
 /* ---------- Mitos ---------- */
