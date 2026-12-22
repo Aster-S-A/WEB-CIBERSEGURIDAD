@@ -11,48 +11,55 @@ export function Placa({ area, texto }) {
   return <span className={`placa placa-${area}`}>{texto ?? AREAS[area]}</span>
 }
 
+// Todos los títulos (h1, h2, h3) se "descifran" cada vez que entran en pantalla,
+// al bajar o al subir: caracteres al azar que se fijan de izquierda a derecha
+// (~0,4 s). El texto real queda en aria-label mientras dura. Se omiten los
+// títulos con elementos dentro, los que ya están a la vista al cargar y todo
+// si el sistema pide reducir movimiento.
+export function useDescifrar() {
+  useEffect(() => {
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const rampa = '.:;-=+*#%&@'
+    const estado = new Map()
+    const io = new IntersectionObserver((es) => {
+      for (const e of es) {
+        const t = e.target, st = estado.get(t)
+        if (!e.isIntersecting) continue
+        if (st.primera) { st.primera = false; continue }
+        clearInterval(st.timer)
+        const final = st.final
+        let fijas = 0
+        t.setAttribute('aria-label', final)
+        st.timer = setInterval(() => {
+          fijas += 2
+          if (fijas >= final.length) {
+            clearInterval(st.timer)
+            t.textContent = final
+            t.removeAttribute('aria-label')
+            return
+          }
+          t.textContent = final.slice(0, fijas) + [...final.slice(fijas)].map((c) => (c === ' ' ? ' ' : rampa[(Math.random() * rampa.length) | 0])).join('')
+        }, 40)
+      }
+    }, { rootMargin: '0px 0px -12% 0px' })
+    for (const t of document.querySelectorAll('h1, h2, h3')) {
+      if (![...t.childNodes].every((n) => n.nodeType === 3)) continue
+      estado.set(t, { final: t.textContent, primera: t.getBoundingClientRect().top < window.innerHeight })
+      io.observe(t)
+    }
+    return () => {
+      io.disconnect()
+      for (const [t, st] of estado) { clearInterval(st.timer); t.textContent = st.final; t.removeAttribute('aria-label') }
+    }
+  }, [])
+}
+
 // Rótulo de sección: título a la izquierda, contenido a la derecha (en pantallas anchas).
 export function Seccion({ id, titulo, intro, ancha, aparte, children }) {
-  const cab = useRef(null)
-  // Al verse por primera vez, el título se "descifra": caracteres al azar que se
-  // fijan de izquierda a derecha (unos 0,4 s). El texto real está en el DOM desde
-  // el principio para lectores de pantalla (aria-label). Sin JS o con reducir
-  // movimiento se ve siempre el texto final.
-  const h2 = useRef(null)
-  useEffect(() => {
-    const el = cab.current, t = h2.current
-    if (!el || !t || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    let temporizador, primera = el.getBoundingClientRect().top < window.innerHeight
-    const descifra = () => {
-      clearInterval(temporizador)
-      const final = titulo, rampa = '.:;-=+*#%&@'
-      let fijas = 0
-      t.setAttribute('aria-label', final)
-      temporizador = setInterval(() => {
-        fijas += 2
-        if (fijas >= final.length) {
-          clearInterval(temporizador)
-          t.textContent = final
-          t.removeAttribute('aria-label')
-          return
-        }
-        t.textContent = final.slice(0, fijas) + [...final.slice(fijas)].map((c) => (c === ' ' ? ' ' : rampa[(Math.random() * rampa.length) | 0])).join('')
-      }, 40)
-    }
-    // Cada vez que el título entra en pantalla (al bajar o al subir) se descifra;
-    // al cargar la página, el que ya está a la vista no se anima.
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return
-      if (primera) { primera = false; return }
-      descifra()
-    }, { rootMargin: '0px 0px -12% 0px' })
-    io.observe(el)
-    return () => { io.disconnect(); clearInterval(temporizador); t.textContent = titulo; t.removeAttribute('aria-label') }
-  }, [titulo])
   return (
     <section id={id} className={`seccion${ancha ? ' seccion-ancha' : ''}`} aria-labelledby={`${id}-t`}>
-      <div className="seccion-cab" ref={cab}>
-        <h2 id={`${id}-t`} ref={h2}>{titulo}</h2>
+      <div className="seccion-cab">
+        <h2 id={`${id}-t`}>{titulo}</h2>
         {intro && <p className="intro">{intro}</p>}
         {aparte}
       </div>
