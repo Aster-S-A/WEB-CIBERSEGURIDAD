@@ -186,6 +186,13 @@ main > .seccion:first-child { border-top: 0; }
 .video figcaption { margin-top: .6rem; text-align: center; font-family: var(--mono); font-size: .95rem; color: var(--suave); }
 .que-es .video { order: 1; }
 .que-es .pilares { order: 2; }
+/* en pantallas anchas: texto y pilares a la izquierda, vídeo grande a la derecha */
+@media (min-width: 64rem) {
+  .que-es { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "texto video" "pilares video"; column-gap: 4rem; align-items: start; }
+  .que-es-texto { grid-area: texto; }
+  .que-es .video { grid-area: video; order: 0; justify-self: end; margin: 0; }
+  .que-es .pilares { grid-area: pilares; order: 0; }
+}
 
 .pilares { list-style: none; }
 .pilares li { display: grid; gap: .2rem 2rem; padding: 1.1rem 0; border-top: 1px dashed var(--linea); }
