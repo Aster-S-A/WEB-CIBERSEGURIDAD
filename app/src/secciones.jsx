@@ -1,74 +1,70 @@
 import { useMemo, useRef, useState } from 'react'
-import { BotonModo, Placa, Seccion, Texto } from './componentes.jsx'
+import { Acciones, Placa, Seccion, Texto } from './componentes.jsx'
 import Globo from './Globo.jsx'
-import {
-  AREAS, DIRECTORIO, MITOS, PASOS, PILARES, PRACTICAS, REPORTAR, SERVICIOS,
-} from './datos.js'
+import { useT } from './idioma.js'
 import logo from './assets/logo-aster.svg'
 
 const normal = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
 // Filas del directorio que contienen todas las palabras escritas (sin tildes ni mayúsculas).
 function useResultados(consulta) {
+  const T = useT()
+  const filas = T.directorio.filas
   const textos = useMemo(
-    () => DIRECTORIO.map((f) => normal(`${f.quiero} ${AREAS[f.area]} ${f.papel} ${f.claves}`)),
-    [],
+    () => filas.map((f) => normal(`${f.quiero} ${T.areas[f.area]} ${f.papel} ${f.claves}`)),
+    [filas, T],
   )
   return useMemo(() => {
     const palabras = normal(consulta).split(/\s+/).filter(Boolean)
-    return DIRECTORIO.filter((_, i) => palabras.every((p) => textos[i].includes(p)))
-  }, [consulta, textos])
+    return filas.filter((_, i) => palabras.every((p) => textos[i].includes(p)))
+  }, [consulta, textos, filas])
 }
 
-export function Portada({ dia, alternar }) {
+export function Portada({ dia, alternar, idioma, cambiarIdioma }) {
+  const T = useT(), P = T.portada
   return (
     <header className="portada" id="inicio" tabIndex={-1}>
       <div className="portada-interior">
         <Globo dia={dia} />
         <div className="marca">
-          <img className="marca-logo" src={logo} width="860" height="304" alt="ASTER S.A. Aplicaciones, soluciones tecnológicas y de redes" />
+          <img className="marca-logo" src={logo} width="860" height="304" alt={P.logoAlt} />
         </div>
-        <h1>Centro de Operaciones y Seguridad (COS)</h1>
-        <p className="entradilla">
-          Protegemos la información de la empresa: <strong>vigilamos</strong>, <strong>prevenimos</strong> y <strong>respondemos</strong> cuando
-          algo pasa. No reparamos equipos ni administramos los sistemas, pero nos aseguramos de que se haga de forma segura.
-        </p>
+        <h1>{P.h1}</h1>
+        <p className="entradilla"><Texto>{P.entradilla}</Texto></p>
 
-        <BotonModo dia={dia} alternar={alternar} clase="modo-portada" />
-        <p className="portada-aviso"><a href="#avisar"><strong>¿Incidente o algo sospechoso?</strong> Avísanos ahora</a></p>
+        <Acciones dia={dia} alternar={alternar} idioma={idioma} cambiarIdioma={cambiarIdioma} clase="modo-portada" />
+        <p className="portada-aviso"><a href="#avisar"><strong>{P.aviso[0]}</strong> {P.aviso[1]}</a></p>
       </div>
     </header>
   )
 }
 
 export function QueEs() {
+  const T = useT(), Q = T.queEs
   return (
-    <Seccion id="que-es" titulo="Ciberseguridad en un minuto" intro="Lo esencial para entender el resto de la página: qué protegemos y en qué se apoya.">
+    <Seccion id="que-es" titulo={Q.titulo} intro={Q.intro}>
       <div className="que-es">
         <div className="que-es-texto">
-          <p className="destacado">
-            La ciberseguridad es el conjunto de medidas que protegen los sistemas, las redes y los programas de ataques digitales. Esos ataques suelen buscar{' '}
-            <strong>acceder a información sensible, alterarla o destruirla</strong>, pedir dinero a cambio de devolverla o paralizar el trabajo de la empresa.
-          </p>
-          <h3>Se sostiene sobre cinco pilares</h3>
-          <p>Ninguna herramienta basta por sí sola: los pilares se complementan y, si uno falla, los otros reducen el daño.</p>
+          <p className="destacado"><Texto>{Q.destacado}</Texto></p>
+          <h3>{Q.pilaresTitulo}</h3>
+          <p>{Q.pilaresTexto}</p>
         </div>
         <figure className="video">
           <video controls preload="none" playsInline poster="video/que-es-la-ciberseguridad.webp" width="540" height="960">
             <source src="video/que-es-la-ciberseguridad.mp4" type="video/mp4" />
-            Tu navegador no puede reproducir el vídeo.
+            {Q.noVideo}
           </video>
-          <figcaption>Vídeo · 1 minuto</figcaption>
+          <figcaption>{Q.video}</figcaption>
         </figure>
         <ul className="pilares">
-          {PILARES.map((p) => (
+          {T.pilares.map((p) => (
             <li key={p.nombre}>
               <h3>{p.nombre}</h3>
               <p>{p.texto}</p>
               <p className="enaster">
-                En ASTER:{' '}
+                {Q.enAster}{' '}
                 {p.servicios.map((s, i) => (
-                  <span key={s}>{i > 0 && ' y '}<a href="#hacemos">{s}</a></span>
+                  <span key={s}>{i > 0 && Q.y}<a href="#hacemos">{s}</a></span>
                 ))}
               </p>
             </li>
@@ -80,17 +76,18 @@ export function QueEs() {
 }
 
 export function Vision() {
+  const V = useT().vision
   return (
-    <Seccion id="vision" titulo="Visión y alcance" intro="Qué buscamos como equipo y hasta dónde llega nuestro trabajo.">
+    <Seccion id="vision" titulo={V.titulo} intro={V.intro}>
       <div className="dos">
         <div>
-          <h3>Visión</h3>
-          <p>Que la información y los servicios de ASTER S.A. y de todas sus entidades estén protegidos, y que cada persona de la empresa sepa qué hacer para contribuir a ello.</p>
+          <h3>{V.vTitulo}</h3>
+          <p>{V.vTexto}</p>
         </div>
         <div>
-          <h3>Alcance</h3>
-          <p>Redes, sistemas, equipos y usuarios de ASTER S.A. y de sus sucursales y entidades.</p>
-          <p>Lo que hacemos está en <a href="#hacemos">Servicios que prestamos</a>; lo que no nos toca, en <a href="#quien">¿A quién se lo pido?</a>.</p>
+          <h3>{V.aTitulo}</h3>
+          <p>{V.aTexto}</p>
+          <p>{V.aEnlaces[0]}<a href="#hacemos">{V.aEnlaces[1]}</a>{V.aEnlaces[2]}<a href="#quien">{V.aEnlaces[3]}</a>{V.aEnlaces[4]}</p>
         </div>
       </div>
     </Seccion>
@@ -98,19 +95,16 @@ export function Vision() {
 }
 
 export function Servicios() {
+  const S = useT().servicios
   return (
-    <Seccion
-      id="hacemos"
-      titulo="Servicios que prestamos"
-      intro="Así aplicamos los pilares en el día a día: que la información de la empresa (datos de clientes, operaciones, contraseñas, sistemas) no se pierda, no se filtre y no la manipule quien no debe."
-    >
+    <Seccion id="hacemos" titulo={S.titulo} intro={S.intro}>
       <dl className="lista-filas">
-        {SERVICIOS.map((s) => (
+        {S.lista.map((s) => (
           <div key={s.nombre} className="fila">
             <dt>{s.nombre}</dt>
             <dd>
               <p>{s.texto}</p>
-              <p className="ejemplo">Ej.: {s.ejemplo}</p>
+              <p className="ejemplo">{S.ej} {s.ejemplo}</p>
             </dd>
           </div>
         ))}
@@ -120,27 +114,23 @@ export function Servicios() {
 }
 
 export function Directorio({ consulta, setConsulta }) {
+  const T = useT(), D = T.directorio
   const [area, setArea] = useState('')
   const resultados = useResultados(consulta).filter((f) => !area || f.area === area)
   return (
-    <Seccion
-      id="quien"
-      ancha
-      titulo="¿A quién se lo pido?"
-      intro="Muchas cosas de informática no son del COS. Aquí tienes a quién dirigirte y cuál es nuestro papel en cada caso."
-    >
+    <Seccion id="quien" ancha titulo={D.titulo} intro={D.intro}>
       <label className="buscador">
-        <span>Busca tu problema</span>
+        <span>{D.busca}</span>
         <input
           type="search"
           value={consulta}
           onChange={(e) => setConsulta(e.target.value)}
-          placeholder="Ej.: impresora, internet…"
+          placeholder={D.placeholder}
           autoComplete="off"
         />
       </label>
-      <div className="puertas" role="group" aria-label="Filtrar por área">
-        {[['', 'Todas'], ...Object.entries(AREAS)].map(([clave, nombre]) => (
+      <div className="puertas" role="group" aria-label={D.filtrar}>
+        {[['', D.todas], ...Object.entries(T.areas)].map(([clave, nombre]) => (
           <button
             key={clave || 'todas'}
             type="button"
@@ -153,14 +143,14 @@ export function Directorio({ consulta, setConsulta }) {
       <div className="tabla-envoltorio">
         <table className="tabla directorio">
           <thead>
-            <tr><th scope="col">Si necesitas…</th><th scope="col">Pídeselo a</th><th scope="col">El papel del COS</th></tr>
+            <tr>{D.cols.map((c) => <th key={c} scope="col">{c}</th>)}</tr>
           </thead>
           <tbody>
             {resultados.map((f) => (
               <tr key={f.quiero}>
-                <td data-et="Si necesitas…">{f.quiero}</td>
-                <td data-et="Pídeselo a"><Placa area={f.area} /></td>
-                <td data-et="El papel del COS"><Texto>{f.papel}</Texto></td>
+                <td data-et={D.cols[0]}>{f.quiero}</td>
+                <td data-et={D.cols[1]}><Placa area={f.area} /></td>
+                <td data-et={D.cols[2]}><Texto>{f.papel}</Texto></td>
               </tr>
             ))}
           </tbody>
@@ -168,7 +158,7 @@ export function Directorio({ consulta, setConsulta }) {
       </div>
       {resultados.length === 0 && (
         <p className="sin-resultados" role="status">
-          No encontramos nada parecido. Si no sabes a quién pedírselo, <a href="#avisar">escríbenos</a> y te orientamos.
+          {D.vacio[0]}<a href="#avisar">{D.vacio[1]}</a>{D.vacio[2]}
         </p>
       )}
     </Seccion>
@@ -177,19 +167,21 @@ export function Directorio({ consulta, setConsulta }) {
 
 // Una sola frase a gran escala entre dos bloques densos: cambia el ritmo de la página.
 export function GranFrase() {
+  const [a, b] = useT().granFrase
   return (
     <div className="gran-frase">
-      <p className="gran-frase-titulo">La seguridad es de todos.</p>
-      <p className="gran-frase-texto">Nosotros ponemos las reglas y vigilamos.</p>
+      <p className="gran-frase-titulo">{a}</p>
+      <p className="gran-frase-texto">{b}</p>
     </div>
   )
 }
 
 export function Mitos() {
+  const M = useT().mitos
   return (
-    <Seccion id="mitos" titulo="Mitos frecuentes">
+    <Seccion id="mitos" titulo={M.titulo}>
       <div className="mitos">
-        {MITOS.map(([pregunta, respuesta]) => (
+        {M.lista.map(([pregunta, respuesta]) => (
           <details key={pregunta}>
             <summary>{pregunta}</summary>
             <p>{respuesta}</p>
@@ -201,50 +193,43 @@ export function Mitos() {
 }
 
 // Antes y después: el mismo correo falso, sin revisar y con las señales de alerta marcadas.
-const SENALES = [
-  ['Remitente raro', 'El dominio no es el de la empresa, aunque el nombre parezca de soporte.'],
-  ['Urgencia y amenaza', 'Te meten prisa para que no te pares a pensar.'],
-  ['Saludo genérico', 'No usa tu nombre: es el mismo mensaje para mucha gente.'],
-  ['Enlace que no es el nuestro', 'Pasa el cursor por encima (o mantén pulsado) y mira a dónde lleva de verdad.'],
-  ['Adjunto inesperado', 'Un .zip de una factura que no esperabas es una señal clásica.'],
-]
-
 function Correo({ marcado }) {
+  const C = useT().comparador, c = C.correo
   // la estructura es idéntica con y sin marcas, para que el texto no cambie de línea al deslizar
   const m = (n, texto) => <mark>{texto}{n ? <b aria-hidden="true">{n}</b> : null}</mark>
   return (
     <div className={`correo${marcado ? ' correo-marcado' : ''}`}>
-      <p><span>De:</span> {m(1, '"Soporte Técnico" <soporte@aster-ayuda.example>')}</p>
-      <p><span>Asunto:</span> {m(2, 'URGENTE: su cuenta será bloqueada hoy')}</p>
+      <p><span>{C.de}</span> {m(1, c.de)}</p>
+      <p><span>{C.asunto}</span> {m(2, c.asunto)}</p>
       <p className="correo-cuerpo">
-        {m(3, 'Estimado usuario,')} hemos detectado actividad inusual. Para evitar el bloqueo, verifique su contraseña
-        {' '}{m(0, 'en las próximas 2 horas')}: {m(4, 'https://aster-verifica.example/acceso')}
+        {m(3, c.saludo)}{c.cuerpo}{m(0, c.plazo)}: {m(4, c.enlace)}
       </p>
-      <p><span>Adjunto:</span> {m(5, 'factura_pendiente.zip')}</p>
+      <p><span>{C.adjunto}</span> {m(5, c.adjuntoNombre)}</p>
     </div>
   )
 }
 
 function Comparador() {
+  const C = useT().comparador
   const caja = useRef(null)
   const poner = (v) => caja.current?.style.setProperty('--pos', `${v}%`)
   return (
     <div className="comparador">
-      <h3>Prueba: ¿qué tiene de raro este correo?</h3>
-      <p>Desliza para ver las señales de alerta. Es un ejemplo inventado.</p>
+      <h3>{C.titulo}</h3>
+      <p>{C.texto}</p>
       <div className="comparador-caja" ref={caja}>
         <div className="comparador-capa"><Correo /></div>
         <div className="comparador-capa comparador-marcada" aria-hidden="true"><Correo marcado /></div>
         <span className="comparador-linea" aria-hidden="true" />
         <input
           type="range" min="0" max="100" defaultValue="50"
-          aria-label="Deslizar para ver las señales de alerta del correo"
+          aria-label={C.aria}
           onInput={(e) => poner(e.target.value)}
           ref={(el) => el && poner(el.value)}
         />
       </div>
       <ol className="senales">
-        {SENALES.map(([t, d], i) => (
+        {C.senales.map(([t, d], i) => (
           <li key={t}><b aria-hidden="true">{i + 1}</b><span><strong>{t}.</strong> {d}</span></li>
         ))}
       </ol>
@@ -253,50 +238,52 @@ function Comparador() {
 }
 
 export function Practicas() {
+  const P = useT().practicas, ej = useT().servicios.ej
   return (
-    <Seccion id="practicas" titulo="Tres buenas prácticas para todos" intro="Tres hábitos sencillos que evitan la mayoría de los problemas y que están al alcance de cualquier persona de la empresa.">
+    <Seccion id="practicas" titulo={P.titulo} intro={P.intro}>
       <div className="tres">
-        {PRACTICAS.map((p) => (
+        {P.lista.map((p) => (
           <article key={p.nombre}>
             <h3>{p.nombre}</h3>
             <p>{p.texto}</p>
-            <p className="ejemplo">Ej.: {p.ejemplo}</p>
+            <p className="ejemplo">{ej} {p.ejemplo}</p>
           </article>
         ))}
       </div>
       <Comparador />
       <p className="aclaracion">
-        Si algo de esto no está disponible en tus sistemas o no sabes cómo activarlo, <a href="#avisar">escríbenos</a> y te ayudamos.
+        {P.aclaracion[0]}<a href="#avisar">{P.aclaracion[1]}</a>{P.aclaracion[2]}
       </p>
     </Seccion>
   )
 }
 
 export function Incidentes({ correo, telefono }) {
+  const I = useT().incidentes
   return (
     <section id="avisar" className="seccion seccion-urgente" aria-labelledby="avisar-t">
       <div className="seccion-cab">
-        <h2 id="avisar-t">Posibles escenarios de incidente</h2>
-        <p className="intro">Situaciones en las que debe comunicarse con el COS, y qué hacer mientras se atiende.</p>
+        <h2 id="avisar-t">{I.titulo}</h2>
+        <p className="intro">{I.intro}</p>
       </div>
       <div className="seccion-cuerpo">
         <div className="dos">
           <div>
-            <h3>Escenarios que deben reportarse</h3>
+            <h3>{I.reportarTitulo}</h3>
             <ul className="lista-alerta">
-              {REPORTAR.map((t) => <li key={t}>{t}</li>)}
+              {I.reportar.map((t) => <li key={t}>{t}</li>)}
             </ul>
           </div>
           <div className="contacto">
-            <h3>Contacto</h3>
-            <p><span className="contacto-tipo">Correo</span> <a href={`mailto:${correo}`}>{correo}</a></p>
-            <p><span className="contacto-tipo">Teléfono</span> {telefono}</p>
-            <p className="nota">Para urgencias, llama. Para dudas, escribe.</p>
+            <h3>{I.contactoTitulo}</h3>
+            <p><span className="contacto-tipo">{I.correo}</span> <a href={`mailto:${correo}`}>{correo}</a></p>
+            <p><span className="contacto-tipo">{I.telefono}</span> {telefono}</p>
+            <p className="nota">{I.nota}</p>
           </div>
         </div>
-        <h3 className="pasos-titulo">Mientras llegamos: la seguridad comienza por ti</h3>
+        <h3 className="pasos-titulo">{I.pasosTitulo}</h3>
         <ol className="pasos">
-          {PASOS.map(([fuerte, resto]) => <li key={fuerte}><strong>{fuerte}</strong> {resto}</li>)}
+          {I.pasos.map(([fuerte, resto]) => <li key={fuerte}><strong>{fuerte}</strong> {resto}</li>)}
         </ol>
       </div>
     </section>

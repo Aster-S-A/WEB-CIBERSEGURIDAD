@@ -1,5 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
-import { AREAS, MENU } from './datos.js'
+import { useT } from './idioma.js'
 
 // **negrita** dentro de un texto plano.
 export function Texto({ children }) {
@@ -8,7 +8,8 @@ export function Texto({ children }) {
 
 // Rótulo de área: cada área tiene siempre el mismo color, como una placa de puerta.
 export function Placa({ area, texto }) {
-  return <span className={`placa placa-${area}`}>{texto ?? AREAS[area]}</span>
+  const T = useT()
+  return <span className={`placa placa-${area}`}>{texto ?? T.areas[area]}</span>
 }
 
 // Todos los títulos (h1, h2, h3 y la frase grande) se "descifran" cada vez que entran en pantalla,
@@ -16,7 +17,7 @@ export function Placa({ area, texto }) {
 // (~0,4 s). El texto real queda en aria-label mientras dura. Se omiten los
 // títulos con elementos dentro, los que ya están a la vista al cargar y todo
 // si el sistema pide reducir movimiento.
-export function useDescifrar() {
+export function useDescifrar(idioma) {
   useEffect(() => {
     if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     const rampa = '.:;-=+*#%&@'
@@ -53,7 +54,7 @@ export function useDescifrar() {
       io.disconnect()
       for (const [t, st] of estado) { clearInterval(st.timer); t.textContent = st.final; t.removeAttribute('aria-label') }
     }
-  }, [])
+  }, [idioma])
 }
 
 // Rótulo de sección: título a la izquierda, contenido a la derecha (en pantallas anchas).
@@ -70,20 +71,30 @@ export function Seccion({ id, titulo, intro, ancha, aparte, children }) {
   )
 }
 
-export function BotonModo({ dia, alternar, clase }) {
+export function Acciones({ dia, alternar, idioma, cambiarIdioma, clase }) {
+  const T = useT()
   return (
-    <button type="button" className={`modo-mundo ${clase}`} onClick={alternar}>
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        {dia
-          ? <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-          : <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}
-      </svg>
-      {dia ? 'Ver de noche' : 'Ver de día'}
-    </button>
+    <div className={`acciones ${clase}`}>
+      <button type="button" className="modo-mundo" onClick={alternar}>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {dia
+            ? <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            : <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}
+        </svg>
+        {dia ? T.modo.noche : T.modo.dia}
+      </button>
+      <button type="button" className="modo-mundo" onClick={cambiarIdioma} lang={idioma === 'es' ? 'en' : 'es'} aria-label={T.idioma.aria}>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+        </svg>
+        {T.idioma.boton}
+      </button>
+    </div>
   )
 }
 
-export function Menu({ dia, alternar }) {
+export function Menu({ dia, alternar, idioma, cambiarIdioma }) {
+  const T = useT()
   const [activa, setActiva] = useState('')
   const lista = useRef(null)
   // en móvil la fila se desplaza: mantiene a la vista el enlace de la sección activa
@@ -99,30 +110,31 @@ export function Menu({ dia, alternar }) {
       (es) => es.forEach((e) => e.isIntersecting && setActiva(e.target.id)),
       { rootMargin: '-35% 0px -60% 0px' },
     )
-    MENU.forEach(([id]) => {
+    T.menu.forEach(([id]) => {
       const el = document.getElementById(id)
       if (el) obs.observe(el)
     })
     return () => obs.disconnect()
-  }, [])
+  }, [T])
   return (
-    <nav className="menu" aria-label="Secciones">
+    <nav className="menu" aria-label={T.menuAria}>
       <div className="menu-enlaces" ref={lista}>
-      {MENU.map(([id, texto]) => (
+      {T.menu.map(([id, texto]) => (
         <a key={id} href={`#${id}`} aria-current={activa === id ? 'true' : undefined} className={id === 'avisar' ? 'menu-contacto' : undefined}>
           {texto}
         </a>
       ))}
       </div>
-      <BotonModo dia={dia} alternar={alternar} clase="modo-menu" />
+      <Acciones dia={dia} alternar={alternar} idioma={idioma} cambiarIdioma={cambiarIdioma} clase="modo-menu" />
     </nav>
   )
 }
 
 export function Pie({ fecha }) {
+  const T = useT()
   return (
     <footer className="pie">
-      <p>COS · Centro de Operaciones y Seguridad · ASTER · Actualizado: {fecha}</p>
+      <p>{T.pie} {fecha}</p>
     </footer>
   )
 }

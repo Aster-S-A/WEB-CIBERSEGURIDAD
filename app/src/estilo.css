@@ -422,6 +422,7 @@ main > .seccion:first-child { border-top: 0; }
 
 /* El botón día/noche vive en el menú en pantallas anchas y en la portada en móvil */
 .portada-interior > .modo-portada { position: absolute; top: .6rem; right: 1.25rem; z-index: 2; }
+.acciones { display: flex; gap: .5rem; }
 .modo-menu { display: none; }
 @media (min-width: 64rem) {
   .modo-portada { display: none !important; }
