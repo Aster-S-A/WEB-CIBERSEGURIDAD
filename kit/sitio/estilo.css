@@ -207,3 +207,8 @@ h3 { font-size: 1.1rem; }
 .subtitulo { font-size: 1.35rem; margin: 2.2rem 0 .4rem; }
 .pie .fuentes { font-size: .85rem; opacity: .8; }
 .tarjeta .ejemplo a { color: inherit; }
+
+.video { margin: 0; justify-self: center; text-align: center; }
+.video video { width: 100%; max-width: 15rem; height: auto; aspect-ratio: 9 / 16; border-radius: 14px; background: #0b1b2b; box-shadow: 0 6px 20px rgba(16,40,60,.25); }
+.video figcaption { margin-top: .5rem; font-size: .85rem; color: var(--suave); }
+@media print { .video { display: none; } }

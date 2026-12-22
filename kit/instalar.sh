@@ -20,11 +20,11 @@ if [ "${1:-}" != "--solo-verificar" ]; then
     echo "== 2. Ficheros en $DEST"
     mkdir -p "$DEST/sitio.nuevo"; chmod 755 "$DEST"
     cp "$KIT/sitio/estilo.css" "$KIT/sitio/buscar.js" "$KIT/sitio/logo-aster.png" "$DEST/sitio.nuevo/"
-    cp -r "$KIT/sitio/fuentes" "$KIT/sitio/img" "$DEST/sitio.nuevo/"
+    cp -r "$KIT/sitio/fuentes" "$KIT/sitio/img" "$KIT/sitio/video" "$DEST/sitio.nuevo/"
     C="$CORREO" T="$TELEFONO" F="$(date +%d/%m/%Y)" awk '{ gsub("@@CORREO@@", ENVIRON["C"]); gsub("@@TELEFONO@@", ENVIRON["T"]); gsub("@@FECHA@@", ENVIRON["F"]); print }' \
         "$KIT/sitio/index.html" > "$DEST/sitio.nuevo/index.html"
     grep -q '@@' "$DEST/sitio.nuevo/index.html" && die "quedan marcas @@ sin rellenar en index.html"
-    chmod 755 "$DEST/sitio.nuevo/fuentes" "$DEST/sitio.nuevo/img"; chmod 644 "$DEST/sitio.nuevo/"*.* "$DEST/sitio.nuevo/fuentes/"* "$DEST/sitio.nuevo/img/"*
+    chmod 755 "$DEST/sitio.nuevo/fuentes" "$DEST/sitio.nuevo/img" "$DEST/sitio.nuevo/video"; chmod 644 "$DEST/sitio.nuevo/"*.* "$DEST/sitio.nuevo/fuentes/"* "$DEST/sitio.nuevo/img/"* "$DEST/sitio.nuevo/video/"*
     rm -rf "$DEST/sitio.anterior"; [ -d "$DEST/sitio" ] && mv "$DEST/sitio" "$DEST/sitio.anterior"
     mv "$DEST/sitio.nuevo" "$DEST/sitio"
     install -m 644 "$KIT/nginx.conf" "$DEST/nginx.conf"
@@ -43,7 +43,7 @@ U="http://127.0.0.1:$PUERTO"
 c=$(curl -s -o /dev/null -w '%{http_code}' "$U/"); [ "$c" = 200 ] && ok "pagina responde (200)" || bad "$U/: $c"
 curl -s "$U/" | grep -q 'Qué hace Ciberseguridad' && ok "contenido correcto" || bad "el contenido no es el esperado"
 curl -s "$U/" | grep -q '@@' && bad "quedan marcas @@ en la pagina" || ok "sin marcas por rellenar"
-for f in estilo.css buscar.js logo-aster.png fuentes/ubuntu-400.woff2 img/portada.webp; do c=$(curl -s -o /dev/null -w '%{http_code}' "$U/$f"); [ "$c" = 200 ] && ok "$f (200)" || bad "$f: $c"; done
+for f in estilo.css buscar.js logo-aster.png fuentes/ubuntu-400.woff2 img/portada.webp video/que-es-la-ciberseguridad.mp4; do c=$(curl -s -o /dev/null -w '%{http_code}' "$U/$f"); [ "$c" = 200 ] && ok "$f (200)" || bad "$f: $c"; done
 curl -sI "$U/" | grep -qi '^content-security-policy:' && ok "cabeceras de seguridad" || bad "falta Content-Security-Policy"
 c=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$U/"); [ "$c" = 403 ] && ok "solo lectura (POST 403)" || bad "POST: $c"
 c=$(curl -s -o /dev/null -w '%{http_code}' "$U/.env"); [ "$c" = 404 ] && ok "no expone ficheros del kit" || bad "/.env: $c"
