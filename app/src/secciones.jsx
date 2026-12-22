@@ -4,7 +4,7 @@ import Globo from './Globo.jsx'
 import {
   AREAS, DIRECTORIO, MITOS, PASOS, PILARES, PRACTICAS, REPORTAR, SERVICIOS,
 } from './datos.js'
-import logo from './assets/logo-aster.webp'
+import logo from './assets/logo-aster.svg'
 
 const normal = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
