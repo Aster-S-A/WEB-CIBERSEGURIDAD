@@ -15,7 +15,7 @@
   --panel: #0c1520;
   --linea: #1b2b3c;
   --texto: #dbe7f0;
-  --suave: #8da2b5;
+  --suave: #a3b6c7;
   --cian: #00c3d7;            /* cian del logo de ASTER */
   --indigo: #6f7bff;
   --alerta: #ff6b57;
@@ -59,7 +59,7 @@ a { color: var(--cian); text-underline-offset: .18em; }
 h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
 h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
 h3 { font-size: 1.15rem; letter-spacing: 0; }
-p { margin: 0 0 1em; max-width: 64ch; text-wrap: pretty; }
+p { margin: 0 0 1em; max-width: 62ch; text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
 ul, ol, dl { margin: 0; padding: 0; }
 ::selection { background: color-mix(in srgb, var(--cian) 35%, transparent); }
@@ -141,11 +141,11 @@ main { max-width: max(74rem, min(92vw, 112rem)); margin: 0 auto; padding: 0 1.25
 .seccion {
   display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem 3rem; padding: 4rem 0;
   border-top: 1px solid var(--linea);
-  background: color-mix(in srgb, var(--vacio) 62%, transparent);
+  background: color-mix(in srgb, var(--vacio) 84%, transparent);
 }
 main > .seccion:first-child { border-top: 0; }
 .seccion-cab h2 { margin-bottom: .4em; }
-.intro { color: var(--suave); font-size: 1.02rem; }
+.intro { color: var(--suave); font-size: 1.08rem; line-height: 1.65; }
 .seccion-cuerpo { min-width: 0; }
 @media (min-width: 64rem) {
   .seccion { grid-template-columns: 17rem minmax(0, 1fr); }
@@ -161,7 +161,7 @@ main > .seccion:first-child { border-top: 0; }
 .que-es-texto h3 { margin-top: 2rem; }
 .video { margin: 0; justify-self: start; padding: .6rem; background: var(--esquinas), var(--panel); border: 1px dashed var(--marco); border-radius: 4px; }
 .video video { display: block; width: 14.5rem; max-width: 100%; height: auto; aspect-ratio: 9 / 16; background: #000; border-radius: 2px; }
-.video figcaption { max-width: 14.5rem; margin-top: .5rem; font-family: var(--mono); font-size: .85rem; color: var(--suave); }
+.video figcaption { max-width: 14.5rem; margin-top: .5rem; font-family: var(--mono); font-size: .95rem; color: var(--suave); }
 @media (min-width: 40rem) {
   .que-es { grid-template-columns: minmax(0, 46rem) auto; grid-template-areas: "texto video" "pilares video"; justify-content: start; column-gap: 4rem; align-items: start; }
   .que-es-texto { grid-area: texto; }
@@ -190,8 +190,8 @@ main > .seccion:first-child { border-top: 0; }
 .lista-filas dt { font-weight: 700; font-size: 1.1rem; }
 .lista-filas dd { margin: 0; }
 .lista-filas p { margin: 0 0 .5em; color: #c2d1dd; }
-.lista-filas p.ejemplo { color: var(--suave); }
-.ejemplo { font-size: .93rem; color: var(--suave); border-left: 2px solid var(--cian); padding-left: .7rem; }
+.lista-filas p.ejemplo { color: #b4c5d3; }
+.ejemplo { font-size: 1rem; color: var(--suave); border-left: 2px solid var(--cian); padding-left: .7rem; }
 @media (min-width: 48rem) { .lista-filas .fila { grid-template-columns: 14rem minmax(0, 1fr); } }
 /* Pantallas anchas: las filas se reparten en dos columnas */
 @media (min-width: 120rem) {
@@ -231,7 +231,7 @@ main > .seccion:first-child { border-top: 0; }
 .matriz .col-hw { background: var(--p-hw); }
 .matriz .col-jefe { background: #3a4d60; }
 .matriz td { white-space: nowrap; }
-.nota { font-size: .85rem; color: var(--suave); }
+.nota { font-size: .95rem; color: var(--suave); }
 
 .leyenda { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 0 0 1.25rem; color: var(--suave); font-size: .95rem; }
 .rol { display: inline-block; padding: .1rem .5rem; border-radius: 3px; font-family: var(--mono); font-size: .9rem; font-weight: 700; margin: .1rem 0; }
@@ -239,7 +239,7 @@ main > .seccion:first-child { border-top: 0; }
 .rol-e { background: #3b4fd8; color: #fff; }
 .rol-v { padding: 0; background: none; font-weight: 400; color: var(--cian); }
 .rol-i { background: var(--linea); color: var(--suave); }
-.aclaracion { margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--cian); color: var(--suave); }
+.aclaracion { margin-top: 1.5rem; padding-left: 1rem; border-left: 2px solid var(--cian); color: #c2d1dd; font-size: 1.08rem; }
 
 /* ---------- Mitos ---------- */
 .mitos details { border-top: 1px dashed var(--linea); }
@@ -251,7 +251,7 @@ main > .seccion:first-child { border-top: 0; }
 .mitos summary::-webkit-details-marker { display: none; }
 .mitos summary::after { content: "+"; position: absolute; right: .3rem; top: .7rem; font-family: var(--mono); font-size: 1.5rem; font-weight: 400; color: var(--cian); line-height: 1; }
 .mitos details[open] summary::after { content: "−"; }
-.mitos details p { margin: 0 0 1.1rem; color: var(--suave); }
+.mitos details p { margin: 0 0 1.1rem; color: #c2d1dd; }
 
 /* ---------- Buenas prácticas ---------- */
 .tres { display: grid; gap: 1.75rem 0; }
@@ -290,7 +290,7 @@ main > .seccion:first-child { border-top: 0; }
 /* ---------- Pie ---------- */
 .pie { text-align: center; color: var(--suave); font-family: var(--mono); font-size: .9rem; padding: 2.5rem 1rem 3rem; background: color-mix(in srgb, var(--vacio) 80%, transparent); border-top: 1px solid var(--linea); }
 .pie p { margin: 0 auto .3rem; max-width: none; }
-.pie .fuentes { font-size: .85rem; }
+.pie .fuentes { font-size: .95rem; }
 
 /* ---------- Móvil ---------- */
 @media (max-width: 45rem) {
