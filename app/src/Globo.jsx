@@ -1,0 +1,240 @@
+import { useEffect, useRef } from 'react'
+
+// Globo de red animado (decoración de la portada): puntos con forma de continentes, conexiones entre
+// nodos, rutas de datos que se encienden y anillos con satélites. Dibujo propio en canvas 2D.
+// Quieto si se pide «reducir movimiento» o el equipo tiene pocos núcleos.
+
+const CIAN = [0, 195, 215]
+const VIOLETA = [150, 110, 255]
+const mezcla = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]
+const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`
+
+// «Continentes» generados con ruido: no es un mapa real, solo la silueta de masas de tierra.
+function tierra(x, y, z) {
+  const n = Math.sin(3 * x + 1.3) * Math.cos(3.2 * y + 0.7) + 0.6 * Math.sin(5 * z + 2 * x) + 0.35 * Math.sin(7 * y - 3 * z + 1)
+  return n > -0.2
+}
+
+function crearEscena(movil) {
+  const total = movil ? 2600 : 5200
+  const tierraPts = [], mar = []
+  const fi = Math.PI * (3 - Math.sqrt(5))
+  for (let i = 0; i < total; i++) {
+    const y = 1 - (2 * (i + 0.5)) / total
+    const r = Math.sqrt(1 - y * y)
+    const x = Math.cos(fi * i) * r, z = Math.sin(fi * i) * r
+    if (tierra(x, y, z)) tierraPts.push([x, y, z])
+    else if (i % 6 === 0) mar.push([x, y, z])
+  }
+  // nodos: un subconjunto de la tierra
+  const nodos = tierraPts.filter((_, i) => i % (movil ? 16 : 24) === 0)
+  const aristas = []
+  for (let i = 0; i < nodos.length; i++) {
+    for (let j = i + 1; j < nodos.length; j++) {
+      const d = Math.hypot(nodos[i][0] - nodos[j][0], nodos[i][1] - nodos[j][1], nodos[i][2] - nodos[j][2])
+      if (d < (movil ? 0.3 : 0.27)) aristas.push([i, j])
+    }
+  }
+  const rutas = []
+  for (let k = 0; k < 7; k++) {
+    const a = nodos[(Math.random() * nodos.length) | 0]
+    let b = nodos[(Math.random() * nodos.length) | 0]
+    if (a === b) b = nodos[0]
+    rutas.push({ a, b, fase: Math.random(), vel: 0.18 + Math.random() * 0.18 })
+  }
+  const anillos = [
+    { r: 1.32, rx: 1.2, rz: 0.3, vel: 0.35, sat: 0.0 },
+    { r: 1.48, rx: 0.6, rz: -0.8, vel: -0.25, sat: 2.1 },
+    { r: 1.2, rx: 1.45, rz: 1.1, vel: 0.5, sat: 4.2 },
+  ]
+  return { tierraPts, mar, nodos, aristas, rutas, anillos }
+}
+
+export default function Globo() {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    const canvas = ref.current
+    const ctx = canvas.getContext('2d')
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.hardwareConcurrency || 4) <= 2
+    const escena = crearEscena(window.innerWidth < 700)
+    const puntero = { y: 0.5 }
+    let lado = 0, raf = 0, ultimo = 0
+    const t0 = performance.now()
+
+    function medir() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      lado = canvas.clientWidth
+      canvas.width = canvas.height = Math.round(lado * dpr)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      dibujar(performance.now())
+    }
+
+    function dibujar(ahora) {
+      const t = quieto ? 1.2 : (ahora - t0) / 1000
+      const R = lado * 0.32, cx = lado / 2, cy = lado / 2
+      const yaw = t * 0.16, tilt = 0.42 + (puntero.y - 0.5) * 0.3
+      const cy_ = Math.cos(yaw), sy_ = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt)
+      // gira un punto del globo y devuelve [pantallaX, pantallaY, profundidad]
+      const girar = (p, escala = 1) => {
+        const x1 = p[0] * cy_ + p[2] * sy_, z1 = -p[0] * sy_ + p[2] * cy_
+        const y2 = p[1] * ct - z1 * st, z2 = p[1] * st + z1 * ct
+        return [cx + R * escala * x1, cy - R * escala * y2, z2 * escala]
+      }
+      // solo inclinación (para los anillos, que giran por su cuenta)
+      const inclinar = (x, y, z) => {
+        const y2 = y * ct - z * st, z2 = y * st + z * ct
+        return [cx + R * x, cy - R * y2, z2]
+      }
+
+      ctx.clearRect(0, 0, lado, lado)
+
+      // resplandor
+      let g = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, lado / 2)
+      g.addColorStop(0, rgba(CIAN, 0.3)); g.addColorStop(0.55, rgba(VIOLETA, 0.16)); g.addColorStop(1, rgba(VIOLETA, 0))
+      ctx.fillStyle = g
+      ctx.fillRect(0, 0, lado, lado)
+
+      // cuerpo del globo
+      g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R)
+      g.addColorStop(0, 'rgba(10,40,60,0.55)'); g.addColorStop(1, 'rgba(6,11,18,0.85)')
+      ctx.fillStyle = g
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.fill()
+
+      // anillos por detrás
+      const anillos = escena.anillos.map((a) => {
+        const pts = []
+        for (let k = 0; k <= 96; k++) {
+          const th = (k / 96) * 6.2832
+          let x = Math.cos(th) * a.r, y = 0, z = Math.sin(th) * a.r
+          const y1 = y * Math.cos(a.rx) - z * Math.sin(a.rx), z1 = y * Math.sin(a.rx) + z * Math.cos(a.rx)
+          y = y1; z = z1
+          const x2 = x * Math.cos(a.rz) - y * Math.sin(a.rz), y2 = x * Math.sin(a.rz) + y * Math.cos(a.rz)
+          x = x2; y = y2
+          const g1 = t * a.vel * 0.3
+          pts.push(inclinar(x * Math.cos(g1) + z * Math.sin(g1), y, -x * Math.sin(g1) + z * Math.cos(g1)))
+        }
+        return pts
+      })
+      const trazarAnillos = (delante) => {
+        anillos.forEach((pts, i) => {
+          for (let k = 0; k < pts.length - 1; k++) {
+            const p = pts[k], q = pts[k + 1]
+            const frente = p[2] >= 0
+            if (frente !== delante) continue
+            if (!frente && Math.hypot(p[0] - cx, p[1] - cy) < R * 0.99) continue
+            ctx.strokeStyle = rgba(mezcla(CIAN, VIOLETA, (i + 1) / 3), 0.12 + 0.3 * ((p[2] / 1.5 + 1) / 2))
+            ctx.lineWidth = 1
+            ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke()
+          }
+        })
+      }
+      trazarAnillos(false)
+
+      // mar (puntos tenues) y tierra
+      for (const p of escena.mar) {
+        const s = girar(p)
+        if (s[2] < -0.05) continue
+        ctx.fillStyle = rgba(VIOLETA, 0.18 + 0.3 * s[2])
+        ctx.fillRect(s[0], s[1], 1.3, 1.3)
+      }
+      for (const p of escena.tierraPts) {
+        const s = girar(p)
+        if (s[2] < -0.05) continue
+        const c = mezcla(VIOLETA, CIAN, Math.max(0, s[2]))
+        ctx.fillStyle = rgba(c, 0.4 + 0.6 * s[2])
+        ctx.fillRect(s[0], s[1], 2, 2)
+      }
+
+      // conexiones entre nodos
+      const nodosPant = escena.nodos.map((p) => girar(p, 1.002))
+      ctx.lineWidth = 0.8
+      for (const [i, j] of escena.aristas) {
+        const a = nodosPant[i], b = nodosPant[j]
+        if (a[2] < 0 || b[2] < 0) continue
+        ctx.strokeStyle = rgba(CIAN, 0.18 + 0.4 * Math.min(a[2], b[2]))
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke()
+      }
+      for (const s of nodosPant) {
+        if (s[2] < 0) continue
+        ctx.fillStyle = rgba(CIAN, 0.5 + 0.5 * s[2])
+        ctx.fillRect(s[0] - 1.3, s[1] - 1.3, 2.6, 2.6)
+      }
+
+      // rutas de datos: arco sobre la superficie con un pulso que viaja
+      for (const r of escena.rutas) {
+        const dot = r.a[0] * r.b[0] + r.a[1] * r.b[1] + r.a[2] * r.b[2]
+        const om = Math.acos(Math.max(-0.999, Math.min(0.999, dot))), so = Math.sin(om)
+        const punto = (u) => {
+          const k1 = Math.sin((1 - u) * om) / so, k2 = Math.sin(u * om) / so
+          const h = 1 + 0.3 * Math.sin(Math.PI * u)
+          return girar([(r.a[0] * k1 + r.b[0] * k2) * h, (r.a[1] * k1 + r.b[1] * k2) * h, (r.a[2] * k1 + r.b[2] * k2) * h])
+        }
+        ctx.lineWidth = 1
+        let prev = punto(0)
+        for (let k = 1; k <= 28; k++) {
+          const cur = punto(k / 28)
+          if (prev[2] > -0.1 && cur[2] > -0.1) {
+            ctx.strokeStyle = rgba(VIOLETA, 0.12 + 0.28 * Math.max(0, cur[2]))
+            ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(cur[0], cur[1]); ctx.stroke()
+          }
+          prev = cur
+        }
+        const u = (r.fase + t * r.vel) % 1
+        const pp = punto(u)
+        if (pp[2] > -0.1) {
+          const halo = ctx.createRadialGradient(pp[0], pp[1], 0, pp[0], pp[1], 9)
+          halo.addColorStop(0, 'rgba(255,255,255,0.9)'); halo.addColorStop(0.3, rgba(CIAN, 0.6)); halo.addColorStop(1, rgba(CIAN, 0))
+          ctx.fillStyle = halo
+          ctx.fillRect(pp[0] - 9, pp[1] - 9, 18, 18)
+        }
+      }
+
+      // borde de la atmósfera
+      ctx.lineWidth = 1.2
+      ctx.strokeStyle = rgba(mezcla(CIAN, VIOLETA, 0.5), 0.35)
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke()
+
+      trazarAnillos(true)
+
+      // satélites
+      escena.anillos.forEach((a, i) => {
+        const pts = anillos[i]
+        const idx = Math.floor((((t * a.vel * 0.6 + a.sat) % 6.2832) + 6.2832) % 6.2832 / 6.2832 * 96)
+        const p = pts[idx]
+        if (p[2] < 0 && Math.hypot(p[0] - cx, p[1] - cy) < R) return
+        ctx.fillStyle = '#fff'
+        ctx.beginPath(); ctx.arc(p[0], p[1], 2.2, 0, 6.2832); ctx.fill()
+        ctx.fillStyle = rgba(CIAN, 0.25)
+        ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, 6.2832); ctx.fill()
+      })
+    }
+
+    function bucle(ahora) {
+      raf = requestAnimationFrame(bucle)
+      if (ahora - ultimo < 33) return // ~30 fotogramas por segundo
+      ultimo = ahora
+      dibujar(ahora)
+    }
+    const arrancar = () => { if (!quieto && !raf) raf = requestAnimationFrame(bucle) }
+    const parar = () => { cancelAnimationFrame(raf); raf = 0 }
+    const alMover = (e) => { puntero.y = e.clientY / window.innerHeight }
+    const alCambiarVista = () => (document.hidden ? parar() : arrancar())
+    // solo anima mientras la portada se ve
+    const obs = new IntersectionObserver(([e]) => (e.isIntersecting ? arrancar() : parar()), { threshold: 0 })
+    const ro = new ResizeObserver(medir)
+
+    medir()
+    obs.observe(canvas)
+    ro.observe(canvas)
+    window.addEventListener('pointermove', alMover, { passive: true })
+    document.addEventListener('visibilitychange', alCambiarVista)
+    return () => {
+      parar(); obs.disconnect(); ro.disconnect()
+      window.removeEventListener('pointermove', alMover)
+      document.removeEventListener('visibilitychange', alCambiarVista)
+    }
+  }, [])
+
+  return <canvas ref={ref} className="globo" aria-hidden="true" />
+}

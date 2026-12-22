@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import { Placa, Seccion, Texto } from './componentes.jsx'
+import Globo from './Globo.jsx'
 import {
   AREAS, COLUMNAS, DIRECTORIO, LEYENDA, MATRIZ, MITOS, PASOS, PILARES, PRACTICAS, REPORTAR, SERVICIOS,
 } from './datos.js'
@@ -27,6 +28,7 @@ export function Portada({ consulta, setConsulta }) {
   return (
     <header className="portada" id="inicio">
       <div className="portada-interior">
+        <Globo />
         <div className="marca">
           <img className="marca-logo" src={logo} width="215" height="76" alt="ASTER S.A. Aplicaciones, soluciones tecnológicas y de redes" />
           <p className="marca-nombre">Equipo de Ciberseguridad<span>de ASTER S.A.</span></p>

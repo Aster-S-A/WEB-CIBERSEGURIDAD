@@ -91,13 +91,14 @@ ul, ol, dl { margin: 0; padding: 0; }
 /* ---------- Portada ---------- */
 .portada {
   color: #fff;
-  background:
-    linear-gradient(90deg, rgba(6, 11, 18, .96) 0%, rgba(6, 11, 18, .82) 50%, rgba(6, 11, 18, .45) 100%),
-    url("./assets/portada.webp") right center / cover no-repeat,
-    var(--vacio);
+  background: linear-gradient(90deg, rgba(6, 11, 18, .9) 0%, rgba(6, 11, 18, .6) 100%);
   border-bottom: 1px solid var(--linea);
+  overflow: hidden;
 }
-.portada-interior { max-width: 72rem; margin: 0 auto; padding: 3rem 1.25rem 3.5rem; }
+.portada-interior { position: relative; max-width: 72rem; margin: 0 auto; padding: 3rem 1.25rem 3.5rem; }
+.portada-interior > :not(.globo) { position: relative; z-index: 1; }
+.globo { position: absolute; z-index: 0; right: -9rem; top: 50%; width: min(60vw, 46rem); aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; opacity: .38; }
+@media (min-width: 64rem) { .globo { right: -3rem; opacity: 1; } }
 .marca { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
 .marca-logo { display: block; height: auto; max-width: 11rem; background: #fff; padding: .45rem .7rem; border-radius: 6px; }
 .marca-nombre { margin: 0; font-weight: 700; line-height: 1.25; }
@@ -272,7 +273,7 @@ main > .seccion:first-child { border-top: 0; }
   .menu { gap: 0; padding: 0 0 0 1rem; }
   .menu-marca { display: none; }
   .menu-enlaces { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-right: 1rem; }
-  .portada { background-position: 72% center; }
+  .globo { width: 120vw; right: -45vw; top: 36%; opacity: .45; }
   .portada-interior { padding-top: 2rem; }
   .seccion { padding: 3rem 0; }
   .tabla-envoltorio { padding: .3rem; }
@@ -294,7 +295,7 @@ main > .seccion:first-child { border-top: 0; }
 }
 
 @media print {
-  .fondo, .menu, .video, .ilustracion, .portada-buscar { display: none; }
+  .fondo, .globo, .menu, .video, .ilustracion, .portada-buscar { display: none; }
   body, .seccion, .portada, .pie { background: #fff; color: #000; }
   .seccion-urgente { background: none; }
 }
