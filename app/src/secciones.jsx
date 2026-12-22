@@ -4,7 +4,7 @@ import Globo from './Globo.jsx'
 import {
   AREAS, COLUMNAS, DIRECTORIO, LEYENDA, MATRIZ, MITOS, PASOS, PILARES, PRACTICAS, REPORTAR, SERVICIOS,
 } from './datos.js'
-import logo from './assets/logo-aster.png'
+import logo from './assets/logo-aster.webp'
 import imgServicios from './assets/que-es.webp'
 import imgPracticas from './assets/buenas-practicas.webp'
 
@@ -30,7 +30,7 @@ export function Portada({ consulta, setConsulta }) {
       <div className="portada-interior">
         <Globo />
         <div className="marca">
-          <img className="marca-logo" src={logo} width="215" height="76" alt="ASTER S.A. Aplicaciones, soluciones tecnológicas y de redes" />
+          <img className="marca-logo" src={logo} width="860" height="304" alt="ASTER S.A. Aplicaciones, soluciones tecnológicas y de redes" />
           <p className="marca-nombre">Equipo de Ciberseguridad<span>de ASTER S.A.</span></p>
         </div>
         <h1>¿Qué hacemos en el equipo de Ciberseguridad?</h1>
