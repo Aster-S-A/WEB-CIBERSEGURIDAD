@@ -87,7 +87,7 @@ ul, ol, dl { margin: 0; padding: 0; }
   background: color-mix(in srgb, var(--vacio) 84%, transparent);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--linea);
-  font-size: .92rem;
+  font-size: 1.1rem;
 }
 .menu-enlaces { display: flex; gap: .2rem 1.3rem; flex-wrap: wrap; justify-content: flex-end; }
 .menu-enlaces a { position: relative; padding: 1.05rem 0; color: var(--suave); text-decoration: none; transition: color .2s var(--ease-out); }
