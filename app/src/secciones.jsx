@@ -61,8 +61,9 @@ export function Portada({ consulta, setConsulta }) {
                   <ul>
                     {resultados.slice(0, 3).map((f) => (
                       <li key={f.quiero}>
-                        <Placa area={f.area} />
-                        <span>{f.quiero}</span>
+                        <strong className="r-pide">{f.quiero}</strong>
+                        <span className="r-flujo"><span>Pídeselo a</span> <Placa area={f.area} /></span>
+                        <span className="r-papel"><span>Nuestro papel:</span> <Texto>{f.papel}</Texto></span>
                       </li>
                     ))}
                   </ul>
@@ -212,6 +213,16 @@ export function Directorio({ consulta, setConsulta }) {
         </p>
       )}
     </Seccion>
+  )
+}
+
+// Una sola frase a gran escala entre dos bloques densos: cambia el ritmo de la página.
+export function GranFrase() {
+  return (
+    <div className="gran-frase">
+      <p className="gran-frase-titulo">La seguridad es de todos.</p>
+      <p className="gran-frase-texto">Nosotros ponemos las reglas y vigilamos.</p>
+    </div>
   )
 }
 

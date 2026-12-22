@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Fondo from './Fondo.jsx'
 import { Menu, Pie } from './componentes.jsx'
-import { Portada, QueEs, Vision, Servicios, Directorio, Matriz, Mitos, Practicas, Incidentes } from './secciones.jsx'
+import { Portada, QueEs, Vision, Servicios, Directorio, Matriz, GranFrase, Mitos, Practicas, Incidentes } from './secciones.jsx'
 
 export default function App({ contacto }) {
   // El buscador de la portada y el de la tabla comparten la misma consulta.
@@ -18,6 +18,7 @@ export default function App({ contacto }) {
         <Servicios />
         <Directorio consulta={consulta} setConsulta={setConsulta} />
         <Matriz />
+        <GranFrase />
         <Mitos />
         <Practicas />
         <Incidentes correo={contacto.correo} telefono={contacto.telefono} />

@@ -137,7 +137,18 @@ ul, ol, dl { margin: 0; padding: 0; }
 .portada-resultados { margin-top: .6rem; padding: .3rem 1.1rem 1rem; background: var(--esquinas), rgba(6, 11, 18, .88); border: 1px dashed var(--marco); border-radius: 4px; }
 .portada-resultados p { margin: .8rem 0 0; }
 .portada-resultados ul { list-style: none; }
-.portada-resultados li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; padding: .7rem 0; border-bottom: 1px dashed var(--linea); }
+.portada-resultados li { display: grid; gap: .35rem; padding: .8rem 0; border-bottom: 1px dashed var(--linea); }
+.r-pide { font-size: 1.1rem; }
+.r-flujo, .r-papel { color: var(--suave); }
+.r-flujo .placa { margin-left: .3rem; }
+.r-papel { max-width: 40rem; }
+.r-papel strong { color: var(--texto); }
+
+/* Frase grande: cambia la escala a mitad de página */
+.gran-frase { padding: 6rem 0 5rem; border-top: 1px solid var(--linea); background: color-mix(in srgb, var(--vacio) 84%, transparent); }
+.gran-frase-titulo { margin: 0; max-width: 14em; font-size: clamp(2.6rem, 7vw, 5.5rem); font-weight: 700; line-height: 1.02; letter-spacing: -.025em; text-wrap: balance; }
+.gran-frase-texto { margin: 1.2rem 0 0; font-size: clamp(1.2rem, 2.2vw, 1.6rem); color: var(--cian); }
+
 .portada-ver { display: inline-block; margin-top: .8rem; font-weight: 700; }
 
 /* ---------- Secciones: rótulo | contenido ---------- */
