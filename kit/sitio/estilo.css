@@ -203,3 +203,7 @@ h3 { font-size: 1.1rem; }
   .intro-img-claro { max-width: 16rem; }
 }
 @media print { .portada-img, .intro-img { display: none; } }
+
+.subtitulo { font-size: 1.35rem; margin: 2.2rem 0 .4rem; }
+.pie .fuentes { font-size: .85rem; opacity: .8; }
+.tarjeta .ejemplo a { color: inherit; }
