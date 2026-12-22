@@ -46,7 +46,7 @@ export function Portada({ consulta, setConsulta }) {
             type="search"
             value={consulta}
             onChange={(e) => setConsulta(e.target.value)}
-            placeholder="Escribe tu problema: impresora, contraseña, internet…"
+            placeholder="Ej.: impresora, contraseña…"
             autoComplete="off"
           />
           {buscando && (
@@ -71,6 +71,7 @@ export function Portada({ consulta, setConsulta }) {
             </div>
           )}
         </div>
+        <p className="portada-aviso"><a href="#avisar"><strong>¿Incidente o algo sospechoso?</strong> Avísanos ahora</a></p>
       </div>
     </header>
   )
@@ -138,8 +139,8 @@ export function Servicios() {
       id="hacemos"
       titulo="Servicios que prestamos"
       intro="Así aplicamos los pilares en el día a día: que la información de la empresa (datos de clientes, operaciones, contraseñas, sistemas) no se pierda, no se filtre y no la manipule quien no debe."
+      aparte={<img className="ilustracion" src={imgServicios} width="1200" height="600" alt="" loading="lazy" />}
     >
-      <img className="ilustracion" src={imgServicios} width="1200" height="600" alt="" loading="lazy" />
       <dl className="lista-filas">
         {SERVICIOS.map((s) => (
           <div key={s.nombre} className="fila">
@@ -263,8 +264,7 @@ export function Mitos() {
 
 export function Practicas() {
   return (
-    <Seccion id="practicas" titulo="Tres buenas prácticas para todos" intro="Tres hábitos sencillos que evitan la mayoría de los problemas y que están al alcance de cualquier persona de la empresa.">
-      <img className="ilustracion ilustracion-clara" src={imgPracticas} width="900" height="662" alt="" loading="lazy" />
+    <Seccion id="practicas" titulo="Tres buenas prácticas para todos" intro="Tres hábitos sencillos que evitan la mayoría de los problemas y que están al alcance de cualquier persona de la empresa." aparte={<img className="ilustracion ilustracion-clara" src={imgPracticas} width="900" height="662" alt="" loading="lazy" />}>
       <div className="tres">
         {PRACTICAS.map((p) => (
           <article key={p.nombre}>

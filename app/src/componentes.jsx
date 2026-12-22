@@ -12,12 +12,13 @@ export function Placa({ area, texto }) {
 }
 
 // Rótulo de sección: título a la izquierda, contenido a la derecha (en pantallas anchas).
-export function Seccion({ id, titulo, intro, ancha, children }) {
+export function Seccion({ id, titulo, intro, ancha, aparte, children }) {
   return (
     <section id={id} className={`seccion${ancha ? ' seccion-ancha' : ''}`} aria-labelledby={`${id}-t`}>
       <div className="seccion-cab">
         <h2 id={`${id}-t`}>{titulo}</h2>
         {intro && <p className="intro">{intro}</p>}
+        {aparte}
       </div>
       <div className="seccion-cuerpo">{children}</div>
     </section>

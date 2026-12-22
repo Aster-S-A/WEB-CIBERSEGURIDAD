@@ -114,19 +114,18 @@ export const COLUMNAS = [
 ]
 
 export const MATRIZ = [
-  { tarea: 'Instalar actualizaciones de seguridad', celdas: [[['d', 'Decide'], ['v', 'Verifica']], [['e', 'Ejecuta']], [['e', 'Ejecuta', '(PCs)']], [['i', 'Informado']]] },
-  { tarea: 'Dar acceso a un sistema', celdas: [[['v', 'Verifica']], [['e', 'Ejecuta']], null, [['d', 'Decide']]] },
-  { tarea: 'Quitar accesos cuando alguien se va', celdas: [[['v', 'Verifica']], [['e', 'Ejecuta']], [['e', 'Ejecuta', '(equipo)']], [['d', 'Avisa']]] },
-  { tarea: 'Reglas del cortafuegos', celdas: [[['d', 'Decide'], ['v', 'Verifica']], null, [['e', 'Ejecuta']], null] },
-  { tarea: 'Copias de seguridad', celdas: [[['v', 'Verifica']], [['d', 'Decide'], ['e', 'Ejecuta']], null, [['i', 'Informado']]] },
-  { tarea: 'Poner en marcha un sistema nuevo', celdas: [[['v', 'Revisa antes']], [['e', 'Ejecuta']], [['e', 'Ejecuta', '(red)']], [['d', 'Decide']]] },
-  { tarea: 'Atender un incidente de seguridad', celdas: [[['d', 'Dirige']], [['e', 'Apoya']], [['e', 'Apoya']], [['i', 'Informado']]] },
+  { tarea: 'Instalar actualizaciones de seguridad', celdas: [[['d', 'Decide'], ['v', 'Comprueba']], [['e', 'Ejecuta']], [['e', 'Ejecuta', '(PCs)']], [['i', 'Informado']]] },
+  { tarea: 'Dar acceso a un sistema', celdas: [[['v', 'Comprueba']], [['e', 'Ejecuta']], null, [['d', 'Decide']]] },
+  { tarea: 'Quitar accesos cuando alguien se va', celdas: [[['v', 'Comprueba']], [['e', 'Ejecuta']], [['e', 'Ejecuta', '(equipo)']], [['d', 'Decide', '(avisa)']]] },
+  { tarea: 'Reglas del cortafuegos', celdas: [[['d', 'Decide'], ['v', 'Comprueba']], null, [['e', 'Ejecuta']], null] },
+  { tarea: 'Copias de seguridad', celdas: [[['v', 'Comprueba']], [['d', 'Decide'], ['e', 'Ejecuta']], null, [['i', 'Informado']]] },
+  { tarea: 'Poner en marcha un sistema nuevo', celdas: [[['v', 'Comprueba antes']], [['e', 'Ejecuta']], [['e', 'Ejecuta', '(red)']], [['d', 'Decide']]] },
+  { tarea: 'Atender un incidente de seguridad', celdas: [[['d', 'Decide']], [['e', 'Ejecuta', '(apoya)']], [['e', 'Ejecuta', '(apoya)']], [['i', 'Informado']]] },
 ]
 
 export const LEYENDA = [
   ['d', 'Decide', 'fija qué hay que hacer'],
   ['e', 'Ejecuta', 'lo lleva a cabo'],
-  ['v', 'Verifica', 'comprueba que se hizo bien'],
   ['i', 'Informado', 'se le avisa'],
 ]
 
