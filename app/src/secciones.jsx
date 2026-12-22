@@ -57,7 +57,7 @@ export function QueEs() {
           <p>Ninguna herramienta basta por sí sola: los pilares se complementan y, si uno falla, los otros reducen el daño.</p>
         </div>
         <figure className="video">
-          <video controls preload="none" playsInline width="540" height="960">
+          <video controls preload="none" playsInline poster="video/que-es-la-ciberseguridad.webp" width="540" height="960">
             <source src="video/que-es-la-ciberseguridad.mp4" type="video/mp4" />
             Tu navegador no puede reproducir el vídeo.
           </video>
