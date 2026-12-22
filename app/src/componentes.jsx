@@ -108,11 +108,6 @@ export function Pie({ fecha }) {
   return (
     <footer className="pie">
       <p>COS · Centro de Operaciones y Seguridad · ASTER · Actualizado: {fecha}</p>
-      <p className="fuentes">
-        Referencias:{' '}
-        <a href="https://www.cisco.com/site/us/en/learn/topics/security/what-is-cybersecurity.html" rel="noopener noreferrer" target="_blank">Cisco</a> y{' '}
-        <a href="https://www.ufinet.com/que-es-ciberseguridad/" rel="noopener noreferrer" target="_blank">Ufinet</a>, ¿Qué es la ciberseguridad?.
-      </p>
     </footer>
   )
 }

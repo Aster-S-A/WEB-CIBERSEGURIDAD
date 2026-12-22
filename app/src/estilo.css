@@ -62,7 +62,7 @@ a { color: var(--cian); text-underline-offset: .18em; }
 :focus-visible { outline: 2px solid var(--cian); outline-offset: 3px; border-radius: 3px; }
 /* texto corrido justificado, con guiones al partir palabras (el idioma es es) */
 p, li, dd { text-align: justify; text-justify: inter-word; hyphens: auto; overflow-wrap: break-word; }
-.pie p, .contacto p, .correo p, figcaption, .gran-frase p, .portada-aviso, .seccion-cab .intro { text-align: left; hyphens: manual; } /* columnas estrechas o sueltas: justificar dejaría huecos */
+.contacto p, .correo p, figcaption, .gran-frase p, .portada-aviso, .seccion-cab .intro { text-align: left; hyphens: manual; } /* columnas estrechas o sueltas: justificar dejaría huecos */
 h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -.01em; }
 h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
 h3 { font-size: 1.15rem; letter-spacing: 0; }
@@ -324,7 +324,6 @@ main > .seccion:first-child { border-top: 0; }
 /* ---------- Pie ---------- */
 .pie { text-align: center; color: var(--suave); font-family: var(--mono); font-size: .9rem; padding: 2.5rem 1rem 3rem; background: color-mix(in srgb, var(--vacio) 80%, transparent); border-top: 1px solid var(--divisor); }
 .pie p { margin: 0 auto .3rem; max-width: none; }
-.pie .fuentes { font-size: .95rem; }
 
 /* ---------- Móvil ---------- */
 @media (max-width: 45rem) {
@@ -417,3 +416,6 @@ main > .seccion:first-child { border-top: 0; }
   body, .seccion, .portada, .pie { background: #fff; color: #000; }
   .seccion-urgente { background: none; }
 }
+
+.pie p { text-align: center; hyphens: manual; margin: 0; }
+.pasos li { text-align: left; hyphens: manual; }
