@@ -74,9 +74,9 @@ function crearEscena(movil) {
     rutas.push({ a, b, fase: Math.random(), vel: 0.5 + Math.random() * 0.4 })
   }
   const anillos = [
-    { r: 1.32, rx: 1.2, rz: 0.3, vel: 0.35, sat: 0.0 },
-    { r: 1.48, rx: 0.6, rz: -0.8, vel: -0.25, sat: 2.1 },
-    { r: 1.2, rx: 1.45, rz: 1.1, vel: 0.5, sat: 4.2 },
+    { r: 1.22, rx: 1.2, rz: 0.3, vel: 0.35, sat: 0.0 },
+    { r: 1.34, rx: 0.6, rz: -0.8, vel: -0.25, sat: 2.1 },
+    { r: 1.12, rx: 1.45, rz: 1.1, vel: 0.5, sat: 4.2 },
   ]
   return { tierraPts, costa, islas, mar, nodos, aristas, rutas, anillos }
 }
@@ -136,7 +136,7 @@ export default function Globo() {
 
     function dibujar(ahora) {
       const t = quieto ? 1.2 : (ahora - t0) / 1000
-      const R = lado * 0.32, cx = lado / 2, cy = lado / 2
+      const R = lado * 0.36, cx = lado / 2, cy = lado / 2
       const yaw = 1.2 + t * 0.4, tilt = 0.42 + (puntero.y - 0.5) * 0.3
       const cy_ = Math.cos(yaw), sy_ = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt)
       // gira un punto del globo y devuelve [pantallaX, pantallaY, profundidad]

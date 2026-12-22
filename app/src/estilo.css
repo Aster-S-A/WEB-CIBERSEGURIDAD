@@ -110,9 +110,12 @@ ul, ol, dl { margin: 0; padding: 0; }
 }
 .portada-interior { position: relative; max-width: max(72rem, min(92vw, 112rem)); margin: 0 auto; padding: 3rem 1.25rem 3.5rem; }
 .portada-interior > :not(.globo) { position: relative; z-index: 1; }
-.globo { position: absolute; z-index: 0; right: -9rem; top: 50%; width: min(64vw, 54rem); aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; opacity: .38; }
-@media (min-width: 64rem) { .globo { right: -11rem; opacity: 1; } }
-@media (min-width: 100rem) { .globo { right: -3rem; } }
+.globo { position: absolute; z-index: 0; right: -9rem; top: 50%; width: min(60vw, 46rem); aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; opacity: .38; }
+/* En pantallas anchas la portada mide lo mismo que el mundo: sus órbitas nunca se recortan */
+@media (min-width: 64rem) {
+  .portada-interior { --alto-mundo: min(calc(100svh - 4rem), 46rem, 50vw); min-height: var(--alto-mundo); display: flex; flex-direction: column; justify-content: center; }
+  .globo { right: 0; top: 0; width: var(--alto-mundo); height: var(--alto-mundo); transform: none; opacity: 1; }
+}
 .marca { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
 .marca-logo { display: block; height: auto; max-width: 11rem; background: #fff; padding: .45rem .7rem; border-radius: 6px; }
 .marca-nombre { margin: 0; font-weight: 700; line-height: 1.25; }
