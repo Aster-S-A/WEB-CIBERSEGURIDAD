@@ -33,7 +33,7 @@ export function Portada({ consulta, setConsulta }) {
           <img className="marca-logo" src={logo} width="215" height="76" alt="ASTER S.A. Aplicaciones, soluciones tecnológicas y de redes" />
           <p className="marca-nombre">Equipo de Ciberseguridad<span>de ASTER S.A.</span></p>
         </div>
-        <h1>¿Qué hace Ciberseguridad?</h1>
+        <h1>¿Qué hacemos en el equipo de Ciberseguridad?</h1>
         <p className="entradilla">
           Protegemos la información de la empresa: <strong>vigilamos</strong>, <strong>prevenimos</strong> y <strong>respondemos</strong> cuando
           algo pasa. No reparamos equipos ni administramos los sistemas, pero nos aseguramos de que se haga de forma segura.
