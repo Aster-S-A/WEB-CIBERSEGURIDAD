@@ -16,7 +16,6 @@ export function Seccion({ id, titulo, intro, ancha, children }) {
   return (
     <section id={id} className={`seccion${ancha ? ' seccion-ancha' : ''}`} aria-labelledby={`${id}-t`}>
       <div className="seccion-cab">
-        <p className="ruta">// {id}</p>
         <h2 id={`${id}-t`}>{titulo}</h2>
         {intro && <p className="intro">{intro}</p>}
       </div>

@@ -290,7 +290,6 @@ export function Incidentes({ correo, telefono }) {
   return (
     <section id="avisar" className="seccion seccion-urgente" aria-labelledby="avisar-t">
       <div className="seccion-cab">
-        <p className="ruta">// avisar</p>
         <h2 id="avisar-t">Posibles escenarios de incidente</h2>
         <p className="intro">Situaciones en las que debe comunicarse con el equipo de Ciberseguridad, y qué hacer mientras se atiende.</p>
       </div>
