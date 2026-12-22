@@ -14,25 +14,40 @@ export function Placa({ area, texto }) {
 // Rótulo de sección: título a la izquierda, contenido a la derecha (en pantallas anchas).
 export function Seccion({ id, titulo, intro, ancha, aparte, children }) {
   const cab = useRef(null)
-  // El título entra con un fundido corto la primera vez que se ve. Sin JS o con
-  // reducir movimiento el texto está siempre visible.
+  // Al verse por primera vez, el título se "descifra": caracteres al azar que se
+  // fijan de izquierda a derecha (unos 0,5 s). El texto real está en el DOM desde
+  // el principio para lectores de pantalla (aria-label). Sin JS o con reducir
+  // movimiento se ve siempre el texto final.
+  const h2 = useRef(null)
   useEffect(() => {
-    const el = cab.current
-    if (!el || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const el = cab.current, t = h2.current
+    if (!el || !t || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (el.getBoundingClientRect().top < window.innerHeight) return
-    el.classList.add('entra')
+    let temporizador
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return
-      el.classList.remove('entra')
       io.disconnect()
+      const final = titulo, rampa = '.:;-=+*#%&@'
+      let fijas = 0
+      t.setAttribute('aria-label', final)
+      temporizador = setInterval(() => {
+        fijas += 2
+        if (fijas >= final.length) {
+          clearInterval(temporizador)
+          t.textContent = final
+          t.removeAttribute('aria-label')
+          return
+        }
+        t.textContent = final.slice(0, fijas) + [...final.slice(fijas)].map((c) => (c === ' ' ? ' ' : rampa[(Math.random() * rampa.length) | 0])).join('')
+      }, 40)
     }, { rootMargin: '0px 0px -12% 0px' })
     io.observe(el)
-    return () => io.disconnect()
-  }, [])
+    return () => { io.disconnect(); clearInterval(temporizador); t.textContent = titulo }
+  }, [titulo])
   return (
     <section id={id} className={`seccion${ancha ? ' seccion-ancha' : ''}`} aria-labelledby={`${id}-t`}>
       <div className="seccion-cab" ref={cab}>
-        <h2 id={`${id}-t`}>{titulo}</h2>
+        <h2 id={`${id}-t`} ref={h2}>{titulo}</h2>
         {intro && <p className="intro">{intro}</p>}
         {aparte}
       </div>
