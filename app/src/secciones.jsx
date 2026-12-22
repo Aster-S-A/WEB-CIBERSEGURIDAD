@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Placa, Seccion, Texto } from './componentes.jsx'
 import Globo from './Globo.jsx'
 import {
@@ -40,15 +40,18 @@ export function Portada({ consulta, setConsulta }) {
         </p>
 
         <div className="portada-buscar" role="search">
-          <label htmlFor="buscar-portada"><span className="prompt" aria-hidden="true">&gt;</span> ¿Qué necesitas? Te decimos a quién pedírselo.</label>
-          <input
-            id="buscar-portada"
-            type="search"
-            value={consulta}
-            onChange={(e) => setConsulta(e.target.value)}
-            placeholder="Ej.: impresora, contraseña…"
-            autoComplete="off"
-          />
+          <div className="frase">
+            <label htmlFor="buscar-portada">Necesito ayuda con</label>
+            <input
+              id="buscar-portada"
+              type="search"
+              value={consulta}
+              onChange={(e) => setConsulta(e.target.value)}
+              placeholder="mi impresora, internet…"
+              autoComplete="off"
+            />
+          </div>
+          <p className="frase-ayuda">Escribe y te decimos a quién pedírselo.</p>
           {buscando && (
             <div className="portada-resultados" aria-live="polite">
               {resultados.length === 0 ? (
@@ -157,7 +160,8 @@ export function Servicios() {
 }
 
 export function Directorio({ consulta, setConsulta }) {
-  const resultados = useResultados(consulta)
+  const [area, setArea] = useState('')
+  const resultados = useResultados(consulta).filter((f) => !area || f.area === area)
   return (
     <Seccion
       id="quien"
@@ -175,6 +179,17 @@ export function Directorio({ consulta, setConsulta }) {
           autoComplete="off"
         />
       </label>
+      <div className="puertas" role="group" aria-label="Filtrar por área">
+        {[['', 'Todas'], ...Object.entries(AREAS)].map(([clave, nombre]) => (
+          <button
+            key={clave || 'todas'}
+            type="button"
+            className={`puerta${clave ? ` placa placa-${clave}` : ' puerta-todas'}`}
+            aria-pressed={area === clave}
+            onClick={() => setArea(clave)}
+          >{nombre}</button>
+        ))}
+      </div>
       <div className="tabla-envoltorio">
         <table className="tabla directorio">
           <thead>
@@ -296,20 +311,17 @@ export function Incidentes({ correo, telefono }) {
               {REPORTAR.map((t) => <li key={t}>{t}</li>)}
             </ul>
           </div>
-          <div>
-            <h3>La seguridad comienza por ti</h3>
-            <p>Antes de que intervenga el equipo, lo que hagas en los primeros minutos reduce el daño. Estas son las cuatro acciones:</p>
-            <ol className="pasos">
-              {PASOS.map(([fuerte, resto]) => <li key={fuerte}><strong>{fuerte}</strong> {resto}</li>)}
-            </ol>
+          <div className="contacto">
+            <h3>Contacto</h3>
+            <p><span className="contacto-tipo">Correo</span> <a href={`mailto:${correo}`}>{correo}</a></p>
+            <p><span className="contacto-tipo">Teléfono</span> {telefono}</p>
+            <p className="nota">Para urgencias, llama. Para dudas, escribe.</p>
           </div>
         </div>
-        <div className="contacto">
-          <h3>Contacto</h3>
-          <p><span className="contacto-tipo">Correo</span> <a href={`mailto:${correo}`}>{correo}</a></p>
-          <p><span className="contacto-tipo">Teléfono</span> {telefono}</p>
-          <p className="nota">Para urgencias, llama. Para dudas, escribe.</p>
-        </div>
+        <h3 className="pasos-titulo">Mientras llegamos: la seguridad comienza por ti</h3>
+        <ol className="pasos">
+          {PASOS.map(([fuerte, resto]) => <li key={fuerte}><strong>{fuerte}</strong> {resto}</li>)}
+        </ol>
       </div>
     </section>
   )
