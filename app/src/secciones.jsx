@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { Placa, Seccion, Texto } from './componentes.jsx'
 import Globo from './Globo.jsx'
 import {
@@ -21,10 +21,11 @@ function useResultados(consulta) {
 }
 
 export function Portada() {
+  const [dia, setDia] = useState(false)
   return (
     <header className="portada" id="inicio" tabIndex={-1}>
       <div className="portada-interior">
-        <Globo />
+        <Globo dia={dia} />
         <div className="marca">
           <img className="marca-logo" src={logo} width="860" height="304" alt="ASTER S.A. Aplicaciones, soluciones tecnológicas y de redes" />
         </div>
@@ -34,6 +35,9 @@ export function Portada() {
           algo pasa. No reparamos equipos ni administramos los sistemas, pero nos aseguramos de que se haga de forma segura.
         </p>
 
+        <button type="button" className="modo-mundo" aria-pressed={dia} onClick={() => setDia(!dia)}>
+          {dia ? 'Ver de noche' : 'Ver de día'}
+        </button>
         <p className="portada-aviso"><a href="#avisar"><strong>¿Incidente o algo sospechoso?</strong> Avísanos ahora</a></p>
       </div>
     </header>
@@ -199,6 +203,58 @@ export function Mitos() {
   )
 }
 
+// Antes y después: el mismo correo falso, sin revisar y con las señales de alerta marcadas.
+const SENALES = [
+  ['Remitente raro', 'El dominio no es el de la empresa, aunque el nombre parezca de soporte.'],
+  ['Urgencia y amenaza', 'Te meten prisa para que no te pares a pensar.'],
+  ['Saludo genérico', 'No usa tu nombre: es el mismo mensaje para mucha gente.'],
+  ['Enlace que no es el nuestro', 'Pasa el cursor por encima (o mantén pulsado) y mira a dónde lleva de verdad.'],
+  ['Adjunto inesperado', 'Un .zip de una factura que no esperabas es una señal clásica.'],
+]
+
+function Correo({ marcado }) {
+  // la estructura es idéntica con y sin marcas, para que el texto no cambie de línea al deslizar
+  const m = (n, texto) => <mark>{texto}{n ? <b aria-hidden="true">{n}</b> : null}</mark>
+  return (
+    <div className={`correo${marcado ? ' correo-marcado' : ''}`}>
+      <p><span>De:</span> {m(1, '"Soporte Técnico" <soporte@aster-ayuda.example>')}</p>
+      <p><span>Asunto:</span> {m(2, 'URGENTE: su cuenta será bloqueada hoy')}</p>
+      <p className="correo-cuerpo">
+        {m(3, 'Estimado usuario,')} hemos detectado actividad inusual. Para evitar el bloqueo, verifique su contraseña
+        {' '}{m(0, 'en las próximas 2 horas')}: {m(4, 'https://aster-verifica.example/acceso')}
+      </p>
+      <p><span>Adjunto:</span> {m(5, 'factura_pendiente.zip')}</p>
+    </div>
+  )
+}
+
+function Comparador() {
+  const caja = useRef(null)
+  const poner = (v) => caja.current?.style.setProperty('--pos', `${v}%`)
+  return (
+    <div className="comparador">
+      <h3>Prueba: ¿qué tiene de raro este correo?</h3>
+      <p>Desliza para ver las señales de alerta. Es un ejemplo inventado.</p>
+      <div className="comparador-caja" ref={caja}>
+        <div className="comparador-capa"><Correo /></div>
+        <div className="comparador-capa comparador-marcada" aria-hidden="true"><Correo marcado /></div>
+        <span className="comparador-linea" aria-hidden="true" />
+        <input
+          type="range" min="0" max="100" defaultValue="50"
+          aria-label="Deslizar para ver las señales de alerta del correo"
+          onInput={(e) => poner(e.target.value)}
+          ref={(el) => el && poner(el.value)}
+        />
+      </div>
+      <ol className="senales">
+        {SENALES.map(([t, d], i) => (
+          <li key={t}><b aria-hidden="true">{i + 1}</b><span><strong>{t}.</strong> {d}</span></li>
+        ))}
+      </ol>
+    </div>
+  )
+}
+
 export function Practicas() {
   return (
     <Seccion id="practicas" titulo="Tres buenas prácticas para todos" intro="Tres hábitos sencillos que evitan la mayoría de los problemas y que están al alcance de cualquier persona de la empresa.">
@@ -211,6 +267,7 @@ export function Practicas() {
           </article>
         ))}
       </div>
+      <Comparador />
       <p className="aclaracion">
         Si algo de esto no está disponible en tus sistemas o no sabes cómo activarlo, <a href="#avisar">escríbenos</a> y te ayudamos.
       </p>

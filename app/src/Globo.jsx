@@ -81,7 +81,8 @@ function crearEscena(movil) {
   return { tierraPts, costa, islas, mar, nodos, aristas, rutas, anillos }
 }
 
-export default function Globo() {
+export default function Globo({ dia = false }) {
+  const poner = useRef(null)
   const ref = useRef(null)
 
   useEffect(() => {
@@ -91,6 +92,9 @@ export default function Globo() {
     let escena = crearEscena(window.innerWidth < 700)
     let reducida = window.innerWidth < 700, media = 0, intervalo = 33
     const puntero = { y: 0.5 }
+    // paleta: de noche (cian sobre oscuro) o de día (mar azul y tierra clara)
+    let PC = CIAN, PV = VIOLETA, CUERPO = ['rgba(10,40,60,0.55)', 'rgba(6,11,18,0.85)']
+    let objetivo = 0, desp = 0 // giro extra según el scroll
     let lado = 0, raf = 0, ultimo = 0
     const t0 = performance.now()
     const NIV = 8
@@ -114,10 +118,10 @@ export default function Globo() {
       const out = { mar: [], tierra: [], costa: [], isla: [] }
       for (let n = 0; n < NIV; n++) {
         const k = n / (NIV - 1)
-        out.mar.push(hacer(0.85, VIOLETA, 0.18 + 0.3 * k))
-        out.tierra.push(hacer(1.25, mezcla(VIOLETA, CIAN, k), 0.3 + 0.6 * k))
-        out.costa.push(hacer(0.95, mezcla(CIAN, [190, 245, 255], k), 0.4 + 0.55 * k))
-        out.isla.push(hacer(1.5, mezcla(CIAN, [210, 250, 255], k), 0.55 + 0.45 * k))
+        out.mar.push(hacer(0.85, PV, 0.18 + 0.3 * k))
+        out.tierra.push(hacer(1.25, mezcla(PV, PC, k), 0.3 + 0.6 * k))
+        out.costa.push(hacer(0.95, mezcla(PC, [190, 245, 255], k), 0.4 + 0.55 * k))
+        out.isla.push(hacer(1.5, mezcla(PC, [210, 250, 255], k), 0.55 + 0.45 * k))
       }
       return out
     }
@@ -137,7 +141,8 @@ export default function Globo() {
     function dibujar(ahora) {
       const t = quieto ? 1.2 : (ahora - t0) / 1000
       const R = lado * 0.36, cx = lado / 2, cy = lado / 2
-      const yaw = 1.2 + t * 0.4, tilt = 0.42 + (puntero.y - 0.5) * 0.3
+      desp += (objetivo - desp) * 0.12
+      const yaw = 1.2 + t * 0.4 + desp, tilt = 0.42 + (puntero.y - 0.5) * 0.3
       const cy_ = Math.cos(yaw), sy_ = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt)
       // gira un punto del globo y devuelve [pantallaX, pantallaY, profundidad]
       const girar = (p, escala = 1) => {
@@ -155,13 +160,13 @@ export default function Globo() {
 
       // resplandor
       let g = ctx.createRadialGradient(cx, cy, R * 0.2, cx, cy, lado / 2)
-      g.addColorStop(0, rgba(CIAN, 0.3)); g.addColorStop(0.55, rgba(VIOLETA, 0.16)); g.addColorStop(1, rgba(VIOLETA, 0))
+      g.addColorStop(0, rgba(PC, 0.3)); g.addColorStop(0.55, rgba(PV, 0.16)); g.addColorStop(1, rgba(PV, 0))
       ctx.fillStyle = g
       ctx.fillRect(0, 0, lado, lado)
 
       // cuerpo del globo
       g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.3, R * 0.1, cx, cy, R)
-      g.addColorStop(0, 'rgba(10,40,60,0.55)'); g.addColorStop(1, 'rgba(6,11,18,0.85)')
+      g.addColorStop(0, CUERPO[0]); g.addColorStop(1, CUERPO[1])
       ctx.fillStyle = g
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.fill()
 
@@ -187,7 +192,7 @@ export default function Globo() {
             const frente = p[2] >= 0
             if (frente !== delante) continue
             if (!frente && Math.hypot(p[0] - cx, p[1] - cy) < R * 0.99) continue
-            ctx.strokeStyle = rgba(mezcla(CIAN, VIOLETA, (i + 1) / 3), 0.12 + 0.3 * ((p[2] / 1.5 + 1) / 2))
+            ctx.strokeStyle = rgba(mezcla(PC, PV, (i + 1) / 3), 0.12 + 0.3 * ((p[2] / 1.5 + 1) / 2))
             ctx.lineWidth = 1
             ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke()
           }
@@ -219,14 +224,14 @@ export default function Globo() {
       for (const [i, j] of escena.aristas) {
         const a = nodosPant[i], b = nodosPant[j]
         if (a[2] < 0 || b[2] < 0) continue
-        ctx.strokeStyle = rgba(CIAN, 0.18 + 0.4 * Math.min(a[2], b[2]))
+        ctx.strokeStyle = rgba(PC, 0.18 + 0.4 * Math.min(a[2], b[2]))
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke()
       }
       for (const s of nodosPant) {
         if (s[2] < 0) continue
-        ctx.fillStyle = rgba(CIAN, 0.12 * s[2])
+        ctx.fillStyle = rgba(PC, 0.12 * s[2])
         ctx.beginPath(); ctx.arc(s[0], s[1], 4.5, 0, 6.2832); ctx.fill()
-        ctx.fillStyle = rgba(CIAN, 0.6 + 0.4 * s[2])
+        ctx.fillStyle = rgba(PC, 0.6 + 0.4 * s[2])
         ctx.beginPath(); ctx.arc(s[0], s[1], 1.7, 0, 6.2832); ctx.fill()
       }
 
@@ -244,7 +249,7 @@ export default function Globo() {
         for (let k = 1; k <= 28; k++) {
           const cur = punto(k / 28)
           if (prev[2] > -0.1 && cur[2] > -0.1) {
-            ctx.strokeStyle = rgba(VIOLETA, 0.12 + 0.28 * Math.max(0, cur[2]))
+            ctx.strokeStyle = rgba(PV, 0.12 + 0.28 * Math.max(0, cur[2]))
             ctx.beginPath(); ctx.moveTo(prev[0], prev[1]); ctx.lineTo(cur[0], cur[1]); ctx.stroke()
           }
           prev = cur
@@ -253,7 +258,7 @@ export default function Globo() {
         const pp = punto(u)
         if (pp[2] > -0.1) {
           const halo = ctx.createRadialGradient(pp[0], pp[1], 0, pp[0], pp[1], 9)
-          halo.addColorStop(0, 'rgba(255,255,255,0.9)'); halo.addColorStop(0.3, rgba(CIAN, 0.6)); halo.addColorStop(1, rgba(CIAN, 0))
+          halo.addColorStop(0, 'rgba(255,255,255,0.9)'); halo.addColorStop(0.3, rgba(PC, 0.6)); halo.addColorStop(1, rgba(PC, 0))
           ctx.fillStyle = halo
           ctx.beginPath(); ctx.arc(pp[0], pp[1], 9, 0, 6.2832); ctx.fill()
         }
@@ -261,7 +266,7 @@ export default function Globo() {
 
       // borde de la atmósfera
       ctx.lineWidth = 1.2
-      ctx.strokeStyle = rgba(mezcla(CIAN, VIOLETA, 0.5), 0.35)
+      ctx.strokeStyle = rgba(mezcla(PC, PV, 0.5), 0.35)
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke()
 
       trazarAnillos(true)
@@ -274,7 +279,7 @@ export default function Globo() {
         if (p[2] < 0 && Math.hypot(p[0] - cx, p[1] - cy) < R) return
         ctx.fillStyle = '#fff'
         ctx.beginPath(); ctx.arc(p[0], p[1], 2.2, 0, 6.2832); ctx.fill()
-        ctx.fillStyle = rgba(CIAN, 0.25)
+        ctx.fillStyle = rgba(PC, 0.25)
         ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, 6.2832); ctx.fill()
       })
     }
@@ -296,6 +301,24 @@ export default function Globo() {
     const arrancar = () => { if (!quieto && !raf) raf = requestAnimationFrame(bucle) }
     const parar = () => { cancelAnimationFrame(raf); raf = 0 }
     const alMover = (e) => { puntero.y = e.clientY / window.innerHeight }
+    const alDesplazar = () => { objetivo = quieto ? 0 : window.scrollY * 0.003 }
+    // cambio día/noche: la imagen se apaga un instante, se cambia la paleta y vuelve
+    let actual = false, pendiente = 0
+    poner.current = (nuevo) => {
+      if (nuevo === actual) return
+      actual = nuevo
+      clearTimeout(pendiente)
+      const aplicar = () => {
+        if (nuevo) { PC = [235, 246, 255]; PV = [80, 150, 255]; CUERPO = ['rgba(60,150,230,0.7)', 'rgba(14,60,120,0.9)'] }
+        else { PC = CIAN; PV = VIOLETA; CUERPO = ['rgba(10,40,60,0.55)', 'rgba(6,11,18,0.85)'] }
+        sprites = crearSprites(dpr_)
+        dibujar(performance.now())
+        canvas.classList.remove('cambia')
+      }
+      if (quieto) return aplicar()
+      canvas.classList.add('cambia')
+      pendiente = setTimeout(aplicar, 260)
+    }
     const alCambiarVista = () => (document.hidden ? parar() : arrancar())
     // solo anima mientras la portada se ve
     const obs = new IntersectionObserver(([e]) => (e.isIntersecting ? arrancar() : parar()), { threshold: 0 })
@@ -305,13 +328,19 @@ export default function Globo() {
     obs.observe(canvas)
     ro.observe(canvas)
     window.addEventListener('pointermove', alMover, { passive: true })
+    window.addEventListener('scroll', alDesplazar, { passive: true })
+    alDesplazar()
     document.addEventListener('visibilitychange', alCambiarVista)
     return () => {
       parar(); obs.disconnect(); ro.disconnect()
       window.removeEventListener('pointermove', alMover)
+      window.removeEventListener('scroll', alDesplazar)
+      clearTimeout(pendiente); poner.current = null
       document.removeEventListener('visibilitychange', alCambiarVista)
     }
   }, [])
+
+  useEffect(() => { poner.current?.(dia) }, [dia])
 
   return <canvas ref={ref} className="globo" aria-hidden="true" />
 }
