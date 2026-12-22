@@ -88,6 +88,8 @@ ul, ol, dl { margin: 0; padding: 0; }
 .menu-enlaces .menu-contacto { color: var(--cian); font-weight: 700; }
 @keyframes parpadeo { 50% { opacity: 0; } }
 
+@media (max-width: 70rem) { .menu-marca { display: none; } .menu-enlaces { flex: 1; justify-content: center; } }
+
 /* ---------- Portada ---------- */
 .portada {
   color: #fff;

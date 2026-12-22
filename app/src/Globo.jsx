@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { ALTO, ANCHO, MASCARA } from './mascara.js'
 
 // Globo de red animado (decoración de la portada): puntos con forma de continentes, conexiones entre
 // nodos, rutas de datos que se encienden y anillos con satélites. Dibujo propio en canvas 2D.
@@ -9,25 +10,39 @@ const VIOLETA = [150, 110, 255]
 const mezcla = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]
 const rgba = (c, a) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`
 
-// «Continentes» generados con ruido: no es un mapa real, solo la silueta de masas de tierra.
-function tierra(x, y, z) {
-  const n = Math.sin(3 * x + 1.3) * Math.cos(3.2 * y + 0.7) + 0.6 * Math.sin(5 * z + 2 * x) + 0.35 * Math.sin(7 * y - 3 * z + 1)
-  return n > -0.2
+// Tierra real: máscara de 0,5° (ver mascara.js). Un punto del globo (x,y,z) → latitud/longitud → ¿tierra?
+const BITS = (() => {
+  const bin = atob(MASCARA)
+  const out = new Uint8Array(ANCHO * ALTO)
+  for (let i = 0; i < out.length; i++) out[i] = (bin.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1
+  return out
+})()
+const RAD = Math.PI / 180
+function esTierra(lat, lon) { // grados
+  const c = Math.min(ANCHO - 1, Math.max(0, Math.floor(((lon + 180) / 360) * ANCHO)))
+  const f = Math.min(ALTO - 1, Math.max(0, Math.floor(((90 - lat) / 180) * ALTO)))
+  return BITS[f * ANCHO + c] === 1
 }
+// lon 0 mira al observador (z), el este queda a la derecha (x)
+const aVector = (lat, lon) => [Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD), Math.cos(lat * RAD) * Math.cos(lon * RAD)]
 
 function crearEscena(movil) {
-  const total = movil ? 2600 : 5200
-  const tierraPts = [], mar = []
+  const total = movil ? 9000 : 22000
+  const tierraPts = [], costa = [], mar = []
   const fi = Math.PI * (3 - Math.sqrt(5))
   for (let i = 0; i < total; i++) {
     const y = 1 - (2 * (i + 0.5)) / total
     const r = Math.sqrt(1 - y * y)
-    const x = Math.cos(fi * i) * r, z = Math.sin(fi * i) * r
-    if (tierra(x, y, z)) tierraPts.push([x, y, z])
-    else if (i % 6 === 0) mar.push([x, y, z])
+    const th = fi * i
+    const x = Math.sin(th) * r, z = Math.cos(th) * r
+    const lat = Math.asin(y) / RAD, lon = Math.atan2(x, z) / RAD
+    if (esTierra(lat, lon)) {
+      const borde = [[1.4, 0], [-1.4, 0], [0, 1.4], [0, -1.4]].some(([dl, dn]) => !esTierra(lat + dl, lon + dn / Math.max(0.2, Math.cos(lat * RAD))))
+      ;(borde ? costa : tierraPts).push([x, y, z])
+    } else if (i % 7 === 0) mar.push([x, y, z])
   }
-  // nodos: un subconjunto de la tierra
-  const nodos = tierraPts.filter((_, i) => i % (movil ? 16 : 24) === 0)
+  // nodos: un subconjunto de la tierra (sin la Antártida)
+  const nodos = tierraPts.filter((p, i) => i % (movil ? 30 : 45) === 0 && p[1] > -0.8)
   const aristas = []
   for (let i = 0; i < nodos.length; i++) {
     for (let j = i + 1; j < nodos.length; j++) {
@@ -47,7 +62,7 @@ function crearEscena(movil) {
     { r: 1.48, rx: 0.6, rz: -0.8, vel: -0.25, sat: 2.1 },
     { r: 1.2, rx: 1.45, rz: 1.1, vel: 0.5, sat: 4.2 },
   ]
-  return { tierraPts, mar, nodos, aristas, rutas, anillos }
+  return { tierraPts, costa, mar, nodos, aristas, rutas, anillos }
 }
 
 export default function Globo() {
@@ -73,7 +88,7 @@ export default function Globo() {
     function dibujar(ahora) {
       const t = quieto ? 1.2 : (ahora - t0) / 1000
       const R = lado * 0.32, cx = lado / 2, cy = lado / 2
-      const yaw = t * 0.16, tilt = 0.42 + (puntero.y - 0.5) * 0.3
+      const yaw = 1.2 + t * 0.16, tilt = 0.42 + (puntero.y - 0.5) * 0.3
       const cy_ = Math.cos(yaw), sy_ = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt)
       // gira un punto del globo y devuelve [pantallaX, pantallaY, profundidad]
       const girar = (p, escala = 1) => {
@@ -141,9 +156,14 @@ export default function Globo() {
       for (const p of escena.tierraPts) {
         const s = girar(p)
         if (s[2] < -0.05) continue
-        const c = mezcla(VIOLETA, CIAN, Math.max(0, s[2]))
-        ctx.fillStyle = rgba(c, 0.4 + 0.6 * s[2])
-        ctx.fillRect(s[0], s[1], 2, 2)
+        ctx.fillStyle = rgba(mezcla(VIOLETA, CIAN, Math.max(0, s[2])), 0.3 + 0.6 * s[2])
+        ctx.fillRect(s[0], s[1], 1.8, 1.8)
+      }
+      for (const p of escena.costa) {
+        const s = girar(p)
+        if (s[2] < -0.05) continue
+        ctx.fillStyle = rgba(mezcla(CIAN, [190, 245, 255], Math.max(0, s[2])), 0.45 + 0.55 * Math.max(0, s[2]))
+        ctx.fillRect(s[0] - 0.2, s[1] - 0.2, 2.3, 2.3)
       }
 
       // conexiones entre nodos
