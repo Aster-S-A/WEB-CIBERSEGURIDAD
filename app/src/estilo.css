@@ -330,7 +330,7 @@ main > .seccion:first-child { border-top: 0; }
   .menu { gap: 0; padding: 0 0 0 1rem; }
   .menu-enlaces { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-right: 2.5rem; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); }
   .globo { width: 120vw; right: -45vw; top: 36%; opacity: .45; }
-  .portada-interior { padding-top: 2rem; }
+  .portada-interior { padding-top: 3.2rem; }
   .seccion { padding: 3rem 1.25rem; }
   .seccion-urgente { padding: 3rem 1.25rem; }
   .tabla-envoltorio { padding: .3rem; }
@@ -379,10 +379,10 @@ main > .seccion:first-child { border-top: 0; }
 /* mundo: botón día/noche y apagado breve al cambiar */
 .globo { transition: opacity .25s var(--ease-out); }
 .globo.cambia { opacity: 0 !important; }
-.modo-mundo { position: relative; align-self: flex-start; margin-top: 1.5rem; font: inherit; font-family: var(--mono); font-size: 1rem; color: var(--cian); background: transparent; border: 1px solid var(--borde-campo); border-radius: 3px; padding: .5rem 1rem; cursor: pointer; transition: background-color .2s var(--ease-out), transform .16s var(--ease-out); }
-.modo-mundo:hover { background: color-mix(in srgb, var(--cian) 10%, transparent); }
-.modo-mundo:active { transform: scale(.97); }
-.portada-aviso { margin-top: 1.25rem; }
+.portada-interior > .modo-mundo { position: absolute; top: .6rem; right: 1.25rem; z-index: 2; display: inline-flex; align-items: center; gap: .45rem; font: inherit; font-size: .95rem; color: var(--cian); background: color-mix(in srgb, var(--vacio) 70%, transparent); border: 1px solid var(--borde-campo); border-radius: 999px; padding: .3rem .85rem .3rem .7rem; cursor: pointer; backdrop-filter: blur(6px); transition: background-color .2s var(--ease-out), transform .16s var(--ease-out); }
+.portada-interior > .modo-mundo:hover { background: color-mix(in srgb, var(--cian) 10%, transparent); }
+.portada-interior > .modo-mundo:active { transform: scale(.97); }
+.portada-aviso { margin-top: 1.5rem; }
 
 /* antes y después: el mismo correo con y sin las señales marcadas */
 .comparador { margin-top: 3rem; }
