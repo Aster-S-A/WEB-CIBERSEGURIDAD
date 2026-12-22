@@ -44,6 +44,7 @@ export function useDescifrar() {
       }
     }, { rootMargin: '0px 0px -12% 0px' })
     for (const t of document.querySelectorAll('h1, h2, h3, .gran-frase p')) {
+      if (t.closest('.que-es')) continue // el texto de «Ciberseguridad en un minuto» y sus cinco pilares no se descifran
       if (![...t.childNodes].every((n) => n.nodeType === 3)) continue
       estado.set(t, { final: t.textContent, primera: t.getBoundingClientRect().top < window.innerHeight })
       io.observe(t)
