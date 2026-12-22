@@ -71,11 +71,6 @@ export function Portada({ consulta, setConsulta }) {
             </div>
           )}
         </div>
-
-        <p className="analogia">
-          Piénsalo como la seguridad de un edificio: el equipo de seguridad <strong>no es el electricista ni el conserje</strong>, pero revisa
-          que las puertas cierren, decide quién tiene llave, vigila las cámaras y actúa si alguien intenta entrar.
-        </p>
       </div>
     </header>
   )

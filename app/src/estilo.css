@@ -132,7 +132,6 @@ ul, ol, dl { margin: 0; padding: 0; }
 .portada-resultados ul { list-style: none; }
 .portada-resultados li { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; padding: .7rem 0; border-bottom: 1px dashed var(--linea); }
 .portada-ver { display: inline-block; margin-top: .8rem; font-weight: 700; }
-.analogia { margin: 2.5rem 0 0; padding-left: 1.1rem; border-left: 2px solid var(--cian); max-width: 40rem; color: #cfdde8; }
 
 /* ---------- Secciones: rótulo | contenido ---------- */
 main { max-width: max(74rem, min(92vw, 112rem)); margin: 0 auto; padding: 0 1.25rem; }
