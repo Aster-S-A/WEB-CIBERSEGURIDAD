@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Placa, Seccion, Texto } from './componentes.jsx'
 import Globo from './Globo.jsx'
 import {
-  AREAS, COLUMNAS, DIRECTORIO, LEYENDA, MATRIZ, MITOS, PASOS, PILARES, PRACTICAS, REPORTAR, SERVICIOS,
+  AREAS, DIRECTORIO, MITOS, PASOS, PILARES, PRACTICAS, REPORTAR, SERVICIOS,
 } from './datos.js'
 import logo from './assets/logo-aster.webp'
 
@@ -181,53 +181,6 @@ export function GranFrase() {
       <p className="gran-frase-titulo">La seguridad es de todos.</p>
       <p className="gran-frase-texto">Nosotros ponemos las reglas y vigilamos.</p>
     </div>
-  )
-}
-
-export function Matriz() {
-  return (
-    <Seccion
-      id="juntos"
-      ancha
-      titulo="Trabajo compartido: quién hace qué"
-      intro={<>Muchas tareas de seguridad se hacen entre varias áreas. Ciberseguridad casi nunca es quien aprieta el botón: normalmente <strong>decide o exige</strong> y después <strong>verifica</strong>.</>}
-    >
-      <ul className="leyenda" aria-label="Leyenda">
-        {LEYENDA.map(([r, nombre, texto]) => (
-          <li key={r}><span className={`rol rol-${r}`}>{nombre}</span> {texto}</li>
-        ))}
-      </ul>
-      <div className="tabla-envoltorio">
-        <table className="tabla matriz">
-          <thead>
-            <tr>
-              <th scope="col">Tarea</th>
-              {COLUMNAS.map((c) => (
-                <th key={c.id} scope="col" className={`col-${c.id}`}>{c.nombre}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {MATRIZ.map((f) => (
-              <tr key={f.tarea}>
-                <th scope="row">{f.tarea}</th>
-                {f.celdas.map((celda, i) => (
-                  <td key={i} data-et={COLUMNAS[i].nombre}>
-                    {celda ? celda.map(([r, t, nota]) => (
-                      <span key={t}><span className={`rol rol-${r}`}>{t}</span>{nota && <span className="nota"> {nota}</span>} </span>
-                    )) : '—'}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <p className="aclaracion">
-        ¿Por qué no lo hacemos todo nosotros? Porque quien vigila no debe ser el mismo que administra: si una sola persona hace y revisa, nadie
-        detecta sus errores. Separar funciones es en sí una medida de seguridad.
-      </p>
-    </Seccion>
   )
 }
 

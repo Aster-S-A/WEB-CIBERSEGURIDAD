@@ -14,7 +14,6 @@ export const MENU = [
   ['vision', 'Visión y alcance'],
   ['hacemos', 'Servicios'],
   ['quien', '¿A quién se lo pido?'],
-  ['juntos', 'Trabajo compartido'],
   ['mitos', 'Mitos'],
   ['practicas', 'Buenas prácticas'],
   ['avisar', 'Contacto'],
@@ -102,31 +101,6 @@ export const DIRECTORIO = [
   { quiero: 'Recibiste un correo, mensaje o llamada sospechosa', area: 'ciber', papel: '**Sí es nuestro.** No abras enlaces ni adjuntos; reenvíanoslo.', claves: 'correo sospechoso phishing enlace raro adjunto estafa engaño' },
   { quiero: 'Crees que alguien entró en tu cuenta o tu equipo', area: 'ciber', papel: '**Sí es nuestro.** Avísanos de inmediato.', claves: 'hackeo hackeado robo cuenta comprometida acceso raro sesion desconocida' },
   { quiero: 'Perdiste un portátil, móvil o memoria USB con datos de la empresa', area: 'ciber', papel: '**Sí es nuestro.** Avísanos aunque creas que no tenía nada importante.', claves: 'perdi robo portatil usb memoria telefono movil extravio' },
-]
-
-// Matriz de responsabilidades. Cada celda: lista de [rol, texto, nota?] o null.
-// roles: d decide · e ejecuta · v verifica · i informado
-export const COLUMNAS = [
-  { id: 'ciber', nombre: 'Ciberseguridad' },
-  { id: 'infra', nombre: 'Gestión Infra' },
-  { id: 'hw', nombre: 'Hardware y Redes' },
-  { id: 'jefe', nombre: 'Jefe del área' },
-]
-
-export const MATRIZ = [
-  { tarea: 'Instalar actualizaciones de seguridad', celdas: [[['d', 'Decide'], ['v', 'Comprueba']], [['e', 'Ejecuta']], [['e', 'Ejecuta', '(PCs)']], [['i', 'Informado']]] },
-  { tarea: 'Dar acceso a un sistema', celdas: [[['v', 'Comprueba']], [['e', 'Ejecuta']], null, [['d', 'Decide']]] },
-  { tarea: 'Quitar accesos cuando alguien se va', celdas: [[['v', 'Comprueba']], [['e', 'Ejecuta']], [['e', 'Ejecuta', '(equipo)']], [['d', 'Decide', '(avisa)']]] },
-  { tarea: 'Reglas del cortafuegos', celdas: [[['d', 'Decide'], ['v', 'Comprueba']], null, [['e', 'Ejecuta']], null] },
-  { tarea: 'Copias de seguridad', celdas: [[['v', 'Comprueba']], [['d', 'Decide'], ['e', 'Ejecuta']], null, [['i', 'Informado']]] },
-  { tarea: 'Poner en marcha un sistema nuevo', celdas: [[['v', 'Comprueba antes']], [['e', 'Ejecuta']], [['e', 'Ejecuta', '(red)']], [['d', 'Decide']]] },
-  { tarea: 'Atender un incidente de seguridad', celdas: [[['d', 'Decide']], [['e', 'Ejecuta', '(apoya)']], [['e', 'Ejecuta', '(apoya)']], [['i', 'Informado']]] },
-]
-
-export const LEYENDA = [
-  ['d', 'Decide', 'fija qué hay que hacer'],
-  ['e', 'Ejecuta', 'lo lleva a cabo'],
-  ['i', 'Informado', 'se le avisa'],
 ]
 
 export const MITOS = [

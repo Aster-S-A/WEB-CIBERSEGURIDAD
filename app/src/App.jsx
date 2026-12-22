@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import Fondo from './Fondo.jsx'
 import { Menu, Pie, useDescifrar } from './componentes.jsx'
-import { Portada, QueEs, Vision, Servicios, Directorio, Matriz, GranFrase, Mitos, Practicas, Incidentes } from './secciones.jsx'
+import { Portada, QueEs, Vision, Servicios, Directorio, GranFrase, Mitos, Practicas, Incidentes } from './secciones.jsx'
 
 export default function App({ contacto }) {
   // Consulta del buscador del directorio.
@@ -18,7 +18,6 @@ export default function App({ contacto }) {
         <Vision />
         <Servicios />
         <Directorio consulta={consulta} setConsulta={setConsulta} />
-        <Matriz />
         <GranFrase />
         <Mitos />
         <Practicas />
