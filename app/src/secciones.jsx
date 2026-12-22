@@ -83,11 +83,11 @@ export function Portada({ consulta, setConsulta }) {
 
 export function QueEs() {
   return (
-    <Seccion id="que-es" titulo="¿Qué es la ciberseguridad?">
+    <Seccion id="que-es" titulo="Ciberseguridad en un minuto" intro="Lo esencial para entender el resto de la página: qué protegemos y en qué se apoya.">
       <div className="que-es">
         <div className="que-es-texto">
           <p className="destacado">
-            Es el conjunto de medidas que protegen los sistemas, las redes y los programas de ataques digitales. Esos ataques suelen buscar{' '}
+            La ciberseguridad es el conjunto de medidas que protegen los sistemas, las redes y los programas de ataques digitales. Esos ataques suelen buscar{' '}
             <strong>acceder a información sensible, alterarla o destruirla</strong>, pedir dinero a cambio de devolverla o paralizar el trabajo de la empresa.
           </p>
           <h3>Se sostiene sobre cinco pilares</h3>
@@ -98,7 +98,7 @@ export function QueEs() {
             <source src="video/que-es-la-ciberseguridad.mp4" type="video/mp4" />
             Tu navegador no puede reproducir el vídeo.
           </video>
-          <figcaption>¿Qué es la ciberseguridad? en 1 minuto</figcaption>
+          <figcaption>Vídeo · 1 minuto</figcaption>
         </figure>
       </div>
       <ul className="pilares">

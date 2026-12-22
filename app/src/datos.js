@@ -10,7 +10,7 @@ export const AREAS = {
 }
 
 export const MENU = [
-  ['que-es', '¿Qué es?'],
+  ['que-es', 'Conceptos'],
   ['vision', 'Visión y alcance'],
   ['hacemos', 'Servicios'],
   ['quien', '¿A quién se lo pido?'],
