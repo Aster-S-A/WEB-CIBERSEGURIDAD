@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import Fondo from './Fondo.jsx'
 import { Menu, Pie } from './componentes.jsx'
 import { Portada, QueEs, Vision, Servicios, Directorio, Matriz, Mitos, Practicas, Incidentes } from './secciones.jsx'
 
@@ -7,6 +8,7 @@ export default function App({ contacto }) {
   const [consulta, setConsulta] = useState('')
   return (
     <>
+      <Fondo />
       <Menu />
       <Portada consulta={consulta} setConsulta={setConsulta} />
       <main>

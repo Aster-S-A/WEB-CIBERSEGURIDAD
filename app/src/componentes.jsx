@@ -16,6 +16,7 @@ export function Seccion({ id, titulo, intro, ancha, children }) {
   return (
     <section id={id} className={`seccion${ancha ? ' seccion-ancha' : ''}`} aria-labelledby={`${id}-t`}>
       <div className="seccion-cab">
+        <p className="ruta">// {id}</p>
         <h2 id={`${id}-t`}>{titulo}</h2>
         {intro && <p className="intro">{intro}</p>}
       </div>
@@ -39,11 +40,14 @@ export function Menu() {
   }, [])
   return (
     <nav className="menu" aria-label="Secciones">
+      <a className="menu-marca" href="#inicio" aria-label="Inicio">ciberseguridad<i aria-hidden="true">_</i></a>
+      <div className="menu-enlaces">
       {MENU.map(([id, texto]) => (
         <a key={id} href={`#${id}`} aria-current={activa === id ? 'true' : undefined} className={id === 'avisar' ? 'menu-contacto' : undefined}>
           {texto}
         </a>
       ))}
+      </div>
     </nav>
   )
 }

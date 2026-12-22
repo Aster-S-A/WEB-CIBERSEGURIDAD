@@ -25,7 +25,7 @@ export function Portada({ consulta, setConsulta }) {
   const resultados = useResultados(consulta)
   const buscando = consulta.trim() !== ''
   return (
-    <header className="portada">
+    <header className="portada" id="inicio">
       <div className="portada-interior">
         <div className="marca">
           <img className="marca-logo" src={logo} width="215" height="76" alt="ASTER S.A. Aplicaciones, soluciones tecnológicas y de redes" />
@@ -38,7 +38,7 @@ export function Portada({ consulta, setConsulta }) {
         </p>
 
         <div className="portada-buscar" role="search">
-          <label htmlFor="buscar-portada">¿Qué necesitas? Te decimos a quién pedírselo.</label>
+          <label htmlFor="buscar-portada"><span className="prompt" aria-hidden="true">&gt;</span> ¿Qué necesitas? Te decimos a quién pedírselo.</label>
           <input
             id="buscar-portada"
             type="search"
@@ -288,6 +288,7 @@ export function Incidentes({ correo, telefono }) {
   return (
     <section id="avisar" className="seccion seccion-urgente" aria-labelledby="avisar-t">
       <div className="seccion-cab">
+        <p className="ruta">// avisar</p>
         <h2 id="avisar-t">Posibles escenarios de incidente</h2>
         <p className="intro">Situaciones en las que debe comunicarse con el equipo de Ciberseguridad, y qué hacer mientras se atiende.</p>
       </div>
