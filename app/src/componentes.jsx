@@ -11,7 +11,7 @@ export function Placa({ area, texto }) {
   return <span className={`placa placa-${area}`}>{texto ?? AREAS[area]}</span>
 }
 
-// Todos los títulos (h1, h2, h3) se "descifran" cada vez que entran en pantalla,
+// Todos los títulos (h1, h2, h3 y la frase grande) se "descifran" cada vez que entran en pantalla,
 // al bajar o al subir: caracteres al azar que se fijan de izquierda a derecha
 // (~0,4 s). El texto real queda en aria-label mientras dura. Se omiten los
 // títulos con elementos dentro, los que ya están a la vista al cargar y todo
@@ -42,7 +42,7 @@ export function useDescifrar() {
         }, 40)
       }
     }, { rootMargin: '0px 0px -12% 0px' })
-    for (const t of document.querySelectorAll('h1, h2, h3')) {
+    for (const t of document.querySelectorAll('h1, h2, h3, .gran-frase p')) {
       if (![...t.childNodes].every((n) => n.nodeType === 3)) continue
       estado.set(t, { final: t.textContent, primera: t.getBoundingClientRect().top < window.innerHeight })
       io.observe(t)
