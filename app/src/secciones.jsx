@@ -31,7 +31,6 @@ export function Portada({ consulta, setConsulta }) {
         <Globo />
         <div className="marca">
           <img className="marca-logo" src={logo} width="860" height="304" alt="ASTER S.A. Aplicaciones, soluciones tecnológicas y de redes" />
-          <p className="marca-nombre">Equipo de Ciberseguridad<span>de ASTER S.A.</span></p>
         </div>
         <h1>Centro de Operaciones y Seguridad (COS)</h1>
         <p className="entradilla">

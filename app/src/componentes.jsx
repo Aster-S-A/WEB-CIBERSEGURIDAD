@@ -94,9 +94,8 @@ export function Menu() {
   }, [])
   return (
     <nav className="menu" aria-label="Secciones">
-      <a className="menu-marca" href="#inicio" aria-label="Inicio: Equipo de Ciberseguridad de ASTER S.A.">
+      <a className="menu-marca" href="#inicio" aria-label="Inicio: ASTER S.A.">
         <img src={logo} width="860" height="304" alt="" />
-        <span>Equipo de Ciberseguridad<span>de ASTER S.A.</span></span>
       </a>
       <div className="menu-enlaces" ref={lista}>
       {MENU.map(([id, texto]) => (
