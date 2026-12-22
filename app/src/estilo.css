@@ -300,6 +300,7 @@ main > .seccion:first-child { border-top: 0; }
   .globo { width: 120vw; right: -45vw; top: 36%; opacity: .45; }
   .portada-interior { padding-top: 2rem; }
   .seccion { padding: 3rem 0; }
+  .seccion-urgente { padding: 3rem 1.25rem; }
   .tabla-envoltorio { padding: .3rem; }
   .tabla thead { position: absolute; left: -9999px; }
   .tabla, .tabla tbody, .tabla tr, .tabla td, .tabla th[scope="row"] { display: block; }

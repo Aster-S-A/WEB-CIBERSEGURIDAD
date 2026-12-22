@@ -171,7 +171,7 @@ export function Directorio({ consulta, setConsulta }) {
           type="search"
           value={consulta}
           onChange={(e) => setConsulta(e.target.value)}
-          placeholder="Ej.: impresora, contraseña, internet, programa…"
+          placeholder="Ej.: impresora, internet…"
           autoComplete="off"
         />
       </label>
