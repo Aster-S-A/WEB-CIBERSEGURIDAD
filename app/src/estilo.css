@@ -1,4 +1,4 @@
-/* COS (Centro de Operaciones y Seguridad) · ASTER
+/* Centro de Operaciones y Seguridad (COS) · ASTER
    Estética de centro de operaciones: fondo oscuro con un campo de caracteres que reacciona al puntero,
    paneles de borde discontinuo con esquinas marcadas, rutas en monoespaciada.
    Cada área conserva siempre su placa de color. */
@@ -101,7 +101,7 @@ ul, ol, dl { margin: 0; padding: 0; }
 .menu-enlaces .menu-contacto { color: var(--cian); font-weight: 700; }
 @keyframes parpadeo { 50% { opacity: 0; } }
 
-@media (min-width: 70.01rem) { .portada .marca { display: none; } }
+@media (min-width: 70.01rem) { .portada .marca-nombre { display: none; } } /* en pantallas anchas el nombre ya está en el menú */
 @media (max-width: 70rem) { .menu-marca { display: none; } .menu-enlaces { flex: 1; justify-content: center; } }
 
 /* ---------- Portada ---------- */
