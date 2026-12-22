@@ -130,11 +130,11 @@ export const LEYENDA = [
 ]
 
 export const MITOS = [
-  ['«La seguridad es cosa de Ciberseguridad»', 'La seguridad es de todos. Nosotros ponemos reglas y vigilamos, pero una contraseña compartida o un enlace abierto sin pensar puede saltarse cualquier protección. Tú eres la primera línea.'],
-  ['«Ciberseguridad lee mi correo y ve lo que hago»', 'No. Vigilamos comportamientos anómalos (conexiones, alertas, patrones de ataque), no el contenido de tu trabajo. Solo se revisa información concreta cuando hay un incidente que lo justifica y con la autorización correspondiente.'],
-  ['«Si me equivoco y aviso, me van a regañar»', 'Al contrario: avisar pronto es lo que más ayuda. Un clic en un enlace malo se arregla en minutos si nos enteramos enseguida; si se oculta, puede afectar a toda la empresa. No buscamos culpables, buscamos contener el daño.'],
-  ['«Ciberseguridad solo pone trabas»', 'Buscamos el equilibrio entre trabajar cómodo y trabajar seguro. Si una regla te impide hacer tu trabajo, cuéntanoslo: casi siempre hay una forma segura de hacerlo.'],
-  ['«Tengo antivirus, así que estoy protegido»', 'El antivirus ayuda, pero no detiene engaños: si entregas tu contraseña en una página falsa, ningún antivirus lo impide. Desconfía de las prisas, de los premios y de quien te pida claves.'],
+  ['La seguridad es cosa de Ciberseguridad', 'La seguridad es de todos. Nosotros ponemos reglas y vigilamos, pero una contraseña compartida o un enlace abierto sin pensar puede saltarse cualquier protección. Tú eres la primera línea.'],
+  ['Ciberseguridad lee mi correo y ve lo que hago', 'No. Vigilamos comportamientos anómalos (conexiones, alertas, patrones de ataque), no el contenido de tu trabajo. Solo se revisa información concreta cuando hay un incidente que lo justifica y con la autorización correspondiente.'],
+  ['Si me equivoco y aviso, me van a regañar', 'Al contrario: avisar pronto es lo que más ayuda. Un clic en un enlace malo se arregla en minutos si nos enteramos enseguida; si se oculta, puede afectar a toda la empresa. No buscamos culpables, buscamos contener el daño.'],
+  ['Ciberseguridad solo pone trabas', 'Buscamos el equilibrio entre trabajar cómodo y trabajar seguro. Si una regla te impide hacer tu trabajo, cuéntanoslo: casi siempre hay una forma segura de hacerlo.'],
+  ['Tengo antivirus, así que estoy protegido', 'El antivirus ayuda, pero no detiene engaños: si entregas tu contraseña en una página falsa, ningún antivirus lo impide. Desconfía de las prisas, de los premios y de quien te pida claves.'],
 ]
 
 export const PRACTICAS = [
