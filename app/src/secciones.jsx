@@ -40,13 +40,13 @@ export function Portada({ consulta, setConsulta }) {
         </p>
 
         <div className="portada-buscar" role="search">
-          <label htmlFor="buscar-portada"><span className="prompt" aria-hidden="true">&gt;</span> ¿Qué necesitas? Te decimos a quién pedírselo.</label>
+          <label htmlFor="buscar-portada"><span className="prompt" aria-hidden="true">&gt;</span> Necesito ayuda con</label>
           <input
             id="buscar-portada"
             type="search"
             value={consulta}
             onChange={(e) => setConsulta(e.target.value)}
-            placeholder="Ej.: impresora, contraseña…"
+            placeholder="mi impresora, la contraseña…"
             autoComplete="off"
           />
           {buscando && (
