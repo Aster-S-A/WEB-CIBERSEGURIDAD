@@ -35,7 +35,7 @@ export function Portada() {
           algo pasa. No reparamos equipos ni administramos los sistemas, pero nos aseguramos de que se haga de forma segura.
         </p>
 
-        <button type="button" className="modo-mundo" aria-pressed={dia} onClick={() => setDia(!dia)}>
+        <button type="button" className="modo-mundo" onClick={() => setDia(!dia)}>
           {dia ? 'Ver de noche' : 'Ver de día'}
         </button>
         <p className="portada-aviso"><a href="#avisar"><strong>¿Incidente o algo sospechoso?</strong> Avísanos ahora</a></p>
