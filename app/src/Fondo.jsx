@@ -1,6 +1,8 @@
 import { useEffect, useRef } from 'react'
 
 // Campo de caracteres de fondo (binario y hexadecimal). Se ilumina de cian cerca del puntero.
+// Como en el virus Cascade (1987): cada tanto una letra se suelta de su sitio, cae acelerando
+// y se amontona abajo; los montones se van deshaciendo solos.
 // Es solo decoración: aria-hidden, sin movimiento si se pide «reducir movimiento»
 // y también en equipos con pocos núcleos.
 const GLIFOS = '0101010101ABCDEF<>/{}#$%'.split('')
@@ -14,7 +16,7 @@ export default function Fondo() {
     const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.hardwareConcurrency || 4) <= 2
     const puntero = { x: -999, y: -999 }
     const NIV = 14
-    let celda, cols, filas, glifo, nivel, iluminadas = [], atlas, raf, ultimo = 0, t0 = performance.now()
+    let celda, cols, filas, glifo, nivel, estado, monton, caidas = [], iluminadas = [], atlas, raf, ultimo = 0, t0 = performance.now()
 
     // Cada carácter se dibuja una sola vez por color y nivel de brillo; luego solo se copia.
     function crearAtlas(dpr) {
@@ -49,6 +51,14 @@ export default function Fondo() {
       ctx.drawImage(atlas[color][n][glifo[k]], i * celda, j * celda, celda, celda)
     }
 
+    // estado de cada celda: 0 normal, 2 montón de letras caídas, 3 hueco (la letra se soltó)
+    function restaurar(k) {
+      const i = k % cols, j = (k / cols) | 0
+      if (estado[k] === 2) pintarCelda(i, j, 1, 6)
+      else if (estado[k] === 3) ctx.clearRect(i * celda, j * celda, celda, celda)
+      else pintarCelda(i, j, 0, nivel[k])
+    }
+
     // Se dibuja entero una sola vez. Después solo se repintan las celdas que cambian
     // (unas pocas parpadean al azar y las que rodean al puntero), no la pantalla completa.
     function medir() {
@@ -64,9 +74,54 @@ export default function Fondo() {
       filas = Math.ceil(alto / celda)
       glifo = Uint8Array.from({ length: cols * filas }, () => (Math.random() * GLIFOS.length) | 0)
       nivel = Uint8Array.from({ length: cols * filas }, () => 1 + ((Math.random() * 5) | 0))
+      estado = new Uint8Array(cols * filas)
+      monton = new Uint8Array(cols)
+      caidas = []
       iluminadas = []
       atlas = crearAtlas(dpr)
       for (let j = 0; j < filas; j++) for (let i = 0; i < cols; i++) pintarCelda(i, j, 0, nivel[j * cols + i])
+    }
+
+    function cascada() {
+      const tope = Math.max(3, Math.min(10, Math.round(filas * 0.16)))
+      // una letra nueva se suelta (en la parte alta, lejos de los montones)
+      if (caidas.length < 30 && Math.random() < 0.5) {
+        const i = (Math.random() * cols) | 0
+        const j = (Math.random() * filas * 0.7) | 0
+        const k = j * cols + i
+        if (estado[k] === 0) caidas.push({ i, j: j + 0, v: 0.05, k0: k, g: glifo[k] })
+      }
+      // las que caen aceleran; al llegar al montón de su columna se quedan
+      for (let q = caidas.length - 1; q >= 0; q--) {
+        const c = caidas[q]
+        const jPrev = Math.floor(c.j)
+        c.v = Math.min(c.v + 0.05, 1.8)
+        c.j += c.v
+        const suelo = filas - 1 - monton[c.i]
+        // la celda que deja: si es la de origen queda hueco; si no, vuelve a verse lo que había
+        const kPrev = jPrev * cols + c.i
+        if (kPrev === c.k0) { estado[kPrev] = 3; ctx.clearRect(c.i * celda, jPrev * celda, celda, celda) } else restaurar(kPrev)
+        if (c.j >= suelo) {
+          caidas.splice(q, 1)
+          if (monton[c.i] >= tope || suelo < 0) continue
+          const k = suelo * cols + c.i
+          glifo[k] = c.g; estado[k] = 2; monton[c.i]++
+          pintarCelda(c.i, suelo, 1, 6)
+        } else {
+          const jn = Math.floor(c.j), k = jn * cols + c.i
+          if (jn !== jPrev) { ctx.clearRect(c.i * celda, jn * celda, celda, celda); ctx.drawImage(atlas[1][9][c.g], c.i * celda, jn * celda, celda, celda) }
+          else { ctx.clearRect(c.i * celda, jPrev * celda, celda, celda); ctx.drawImage(atlas[1][9][c.g], c.i * celda, jPrev * celda, celda, celda) }
+        }
+      }
+      // los montones se deshacen poco a poco (por arriba)
+      if (Math.random() < 0.18) {
+        const i = (Math.random() * cols) | 0
+        if (monton[i] > 0) {
+          const k = (filas - monton[i]) * cols + i
+          monton[i]--; estado[k] = 3
+          ctx.clearRect(i * celda, (filas - 1 - monton[i]) * celda, celda, celda)
+        }
+      }
     }
 
     function actualizar() {
@@ -74,12 +129,15 @@ export default function Fondo() {
       const n = Math.max(12, (cols * filas * 0.01) | 0)
       for (let q = 0; q < n; q++) {
         const k = (Math.random() * cols * filas) | 0
+        if (estado[k] === 2) continue
+        estado[k] = 0
         glifo[k] = (Math.random() * GLIFOS.length) | 0
         nivel[k] = 1 + ((Math.random() * 5) | 0)
         pintarCelda(k % cols, (k / cols) | 0, 0, nivel[k])
       }
+      cascada()
       // 2) resplandor del puntero: apaga el anterior y enciende el nuevo
-      for (const k of iluminadas) pintarCelda(k % cols, (k / cols) | 0, 0, nivel[k])
+      for (const k of iluminadas) restaurar(k)
       iluminadas = []
       if (puntero.x < -100) return
       const r = 150
