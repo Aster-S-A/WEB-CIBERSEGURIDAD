@@ -118,7 +118,7 @@ ul, ol, dl { margin: 0; padding: 0; }
   .globo { right: 0; top: 0; width: var(--alto-mundo); height: var(--alto-mundo); transform: none; opacity: 1; }
 }
 .marca { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
-.marca-logo { display: block; height: auto; width: 13rem; max-width: 100%; background: #fff; padding: .7rem 1.1rem; border-radius: 8px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 8px 24px rgba(0, 0, 0, .35); }
+.marca-logo { display: block; height: auto; width: 14rem; max-width: 100%; }
 .marca-nombre { margin: 0; font-weight: 700; line-height: 1.25; }
 .marca-nombre span { display: block; font-weight: 400; color: var(--suave); }
 .portada h1 { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.04; letter-spacing: -.025em; margin-bottom: .45em; max-width: 14em; }
