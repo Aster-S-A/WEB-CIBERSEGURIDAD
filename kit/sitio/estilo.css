@@ -188,3 +188,18 @@ h3 { font-size: 1.1rem; }
 /* Visión y alcance */
 .dos-columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.1rem; }
 .lema { margin: 0 0 1rem; color: var(--suave); }
+
+/* Imágenes ilustrativas */
+.portada-fila { display: grid; grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: center; margin-bottom: 2rem; }
+.portada-fila .entradilla { margin-bottom: 0; }
+.portada-img { width: 100%; height: auto; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.intro-fila { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: center; margin-bottom: 2rem; }
+.intro-fila .intro { margin: 0; }
+.intro-img { width: 100%; height: auto; border-radius: 14px; box-shadow: 0 6px 20px rgba(16,40,60,.18); }
+.intro-img-claro { background: #fff; max-width: 22rem; justify-self: center; }
+@media (max-width: 48rem) {
+  .portada-fila, .intro-fila { grid-template-columns: 1fr; gap: 1.25rem; }
+  .portada-fila { margin-bottom: 1.5rem; }
+  .intro-img-claro { max-width: 16rem; }
+}
+@media print { .portada-img, .intro-img { display: none; } }
