@@ -76,9 +76,45 @@ export default function Globo() {
     const puntero = { y: 0.5 }
     let lado = 0, raf = 0, ultimo = 0
     const t0 = performance.now()
+    const NIV = 8
+    let sprites = null
+
+    // Puntos redondos de borde suave, dibujados una sola vez por nivel de profundidad.
+    function crearSprites(dpr) {
+      const hacer = (radio, color, alfa) => {
+        const lado_ = Math.ceil(radio * 2 + 2)
+        const c = document.createElement('canvas')
+        c.width = c.height = Math.ceil(lado_ * dpr)
+        const g2 = c.getContext('2d')
+        g2.scale(dpr, dpr)
+        const m = lado_ / 2
+        const gr = g2.createRadialGradient(m, m, 0, m, m, radio + 0.6)
+        gr.addColorStop(0, rgba(color, alfa)); gr.addColorStop(0.7, rgba(color, alfa)); gr.addColorStop(1, rgba(color, 0))
+        g2.fillStyle = gr
+        g2.beginPath(); g2.arc(m, m, radio + 0.6, 0, 6.2832); g2.fill()
+        return { c, m }
+      }
+      const out = { mar: [], tierra: [], costa: [] }
+      for (let n = 0; n < NIV; n++) {
+        const k = n / (NIV - 1)
+        out.mar.push(hacer(0.85, VIOLETA, 0.18 + 0.3 * k))
+        out.tierra.push(hacer(1.25, mezcla(VIOLETA, CIAN, k), 0.3 + 0.6 * k))
+        out.costa.push(hacer(1.55, mezcla(CIAN, [190, 245, 255], k), 0.45 + 0.55 * k))
+      }
+      return out
+    }
+    const nivel = (z) => Math.min(NIV - 1, Math.max(0, Math.floor(((z + 0.05) / 1.05) * NIV)))
+    const punto = (tipo, s) => {
+      const sp = sprites[tipo][nivel(s[2])]
+      const w = sp.c.width / dpr_
+      ctx.drawImage(sp.c, s[0] - sp.m, s[1] - sp.m, w, w)
+    }
+    let dpr_ = 1
 
     function medir() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      dpr_ = dpr
+      sprites = crearSprites(dpr)
       lado = canvas.clientWidth
       canvas.width = canvas.height = Math.round(lado * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -149,21 +185,15 @@ export default function Globo() {
       // mar (puntos tenues) y tierra
       for (const p of escena.mar) {
         const s = girar(p)
-        if (s[2] < -0.05) continue
-        ctx.fillStyle = rgba(VIOLETA, 0.18 + 0.3 * s[2])
-        ctx.fillRect(s[0], s[1], 1.3, 1.3)
+        if (s[2] >= -0.05) punto('mar', s)
       }
       for (const p of escena.tierraPts) {
         const s = girar(p)
-        if (s[2] < -0.05) continue
-        ctx.fillStyle = rgba(mezcla(VIOLETA, CIAN, Math.max(0, s[2])), 0.3 + 0.6 * s[2])
-        ctx.fillRect(s[0], s[1], 1.8, 1.8)
+        if (s[2] >= -0.05) punto('tierra', s)
       }
       for (const p of escena.costa) {
         const s = girar(p)
-        if (s[2] < -0.05) continue
-        ctx.fillStyle = rgba(mezcla(CIAN, [190, 245, 255], Math.max(0, s[2])), 0.45 + 0.55 * Math.max(0, s[2]))
-        ctx.fillRect(s[0] - 0.2, s[1] - 0.2, 2.3, 2.3)
+        if (s[2] >= -0.05) punto('costa', s)
       }
 
       // conexiones entre nodos
@@ -177,8 +207,10 @@ export default function Globo() {
       }
       for (const s of nodosPant) {
         if (s[2] < 0) continue
-        ctx.fillStyle = rgba(CIAN, 0.5 + 0.5 * s[2])
-        ctx.fillRect(s[0] - 1.3, s[1] - 1.3, 2.6, 2.6)
+        ctx.fillStyle = rgba(CIAN, 0.12 * s[2])
+        ctx.beginPath(); ctx.arc(s[0], s[1], 4.5, 0, 6.2832); ctx.fill()
+        ctx.fillStyle = rgba(CIAN, 0.6 + 0.4 * s[2])
+        ctx.beginPath(); ctx.arc(s[0], s[1], 1.7, 0, 6.2832); ctx.fill()
       }
 
       // rutas de datos: arco sobre la superficie con un pulso que viaja
@@ -206,7 +238,7 @@ export default function Globo() {
           const halo = ctx.createRadialGradient(pp[0], pp[1], 0, pp[0], pp[1], 9)
           halo.addColorStop(0, 'rgba(255,255,255,0.9)'); halo.addColorStop(0.3, rgba(CIAN, 0.6)); halo.addColorStop(1, rgba(CIAN, 0))
           ctx.fillStyle = halo
-          ctx.fillRect(pp[0] - 9, pp[1] - 9, 18, 18)
+          ctx.beginPath(); ctx.arc(pp[0], pp[1], 9, 0, 6.2832); ctx.fill()
         }
       }
 
