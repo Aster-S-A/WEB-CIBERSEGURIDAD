@@ -314,16 +314,24 @@ main > .seccion:first-child { border-top: 0; }
   .matriz th[scope="row"] { min-width: 0; font-size: 1.05rem; }
 }
 
-/* ---------- Movimiento con propósito (solo opacidad y desplazamiento) ---------- */
+/* ---------- Movimiento con propósito (opacidad, desplazamiento y la altura de los mitos) ---------- */
 @media (prefers-reduced-motion: no-preference) {
-  .seccion-cab { transition: opacity .3s var(--ease-out), translate .3s var(--ease-out); }
-  .seccion-cab.entra { opacity: 0; translate: 0 .5rem; }
-  .mitos details[open] p { animation: despliega .2s var(--ease-out); }
+  .seccion-cab { transition: opacity .25s var(--ease-out), translate .25s var(--ease-out); }
+  .seccion-cab.entra { opacity: 0; translate: 0 8px; }
   .portada-resultados { animation: despliega .15s var(--ease-out); }
-  .portada-aviso a { animation: aviso 1.6s ease-in-out 1.2s 2; }
+  .portada-aviso a { border-radius: 2px; animation: aviso 1.2s var(--ease-out) 1.2s 1; }
+  /* mitos: la altura se anima donde el navegador lo permite; si no, solo un fundido */
+  @supports selector(details::details-content) {
+    .mitos details { interpolate-size: allow-keywords; }
+    .mitos details::details-content { block-size: 0; overflow: hidden; transition: block-size .2s var(--ease-out), content-visibility .2s allow-discrete; }
+    .mitos details[open]::details-content { block-size: auto; }
+  }
+  @supports not selector(details::details-content) {
+    .mitos details[open] p { animation: despliega .2s var(--ease-out); }
+  }
 }
 @keyframes despliega { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-@keyframes aviso { 50% { background: rgba(255, 107, 87, .22); } }
+@keyframes aviso { from { box-shadow: 0 0 0 0 rgba(255, 107, 87, .55); } to { box-shadow: 0 0 0 9px rgba(255, 107, 87, 0); } }
 
 @media (prefers-reduced-motion: reduce) {
   .menu-marca i { animation: none; }
