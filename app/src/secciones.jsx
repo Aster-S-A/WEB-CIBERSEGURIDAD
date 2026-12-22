@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react'
-import { Placa, Seccion, Texto } from './componentes.jsx'
+import { BotonModo, Placa, Seccion, Texto } from './componentes.jsx'
 import Globo from './Globo.jsx'
 import {
   AREAS, DIRECTORIO, MITOS, PASOS, PILARES, PRACTICAS, REPORTAR, SERVICIOS,
@@ -20,8 +20,7 @@ function useResultados(consulta) {
   }, [consulta, textos])
 }
 
-export function Portada() {
-  const [dia, setDia] = useState(false)
+export function Portada({ dia, alternar }) {
   return (
     <header className="portada" id="inicio" tabIndex={-1}>
       <div className="portada-interior">
@@ -35,14 +34,7 @@ export function Portada() {
           algo pasa. No reparamos equipos ni administramos los sistemas, pero nos aseguramos de que se haga de forma segura.
         </p>
 
-        <button type="button" className="modo-mundo" onClick={() => setDia(!dia)}>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            {dia
-              ? <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-              : <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}
-          </svg>
-          {dia ? 'Ver de noche' : 'Ver de día'}
-        </button>
+        <BotonModo dia={dia} alternar={alternar} clase="modo-portada" />
         <p className="portada-aviso"><a href="#avisar"><strong>¿Incidente o algo sospechoso?</strong> Avísanos ahora</a></p>
       </div>
     </header>

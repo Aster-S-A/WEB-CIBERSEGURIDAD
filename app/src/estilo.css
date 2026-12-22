@@ -379,9 +379,9 @@ main > .seccion:first-child { border-top: 0; }
 /* mundo: botón día/noche y apagado breve al cambiar */
 .globo { transition: opacity .25s var(--ease-out); }
 .globo.cambia { opacity: 0 !important; }
-.portada-interior > .modo-mundo { position: absolute; top: .6rem; right: 1.25rem; z-index: 2; display: inline-flex; align-items: center; gap: .45rem; font: inherit; font-size: .95rem; color: var(--cian); background: color-mix(in srgb, var(--vacio) 70%, transparent); border: 1px solid var(--borde-campo); border-radius: 999px; padding: .3rem .85rem .3rem .7rem; cursor: pointer; backdrop-filter: blur(6px); transition: background-color .2s var(--ease-out), transform .16s var(--ease-out); }
-.portada-interior > .modo-mundo:hover { background: color-mix(in srgb, var(--cian) 10%, transparent); }
-.portada-interior > .modo-mundo:active { transform: scale(.97); }
+.modo-mundo { display: inline-flex; align-items: center; gap: .45rem; font: inherit; font-size: .95rem; color: var(--cian); background: color-mix(in srgb, var(--vacio) 70%, transparent); border: 1px solid var(--borde-campo); border-radius: 999px; padding: .3rem .85rem .3rem .7rem; cursor: pointer; backdrop-filter: blur(6px); transition: background-color .2s var(--ease-out), transform .16s var(--ease-out); }
+.modo-mundo:hover { background: color-mix(in srgb, var(--cian) 10%, transparent); }
+.modo-mundo:active { transform: scale(.97); }
 .portada-aviso { margin-top: 1.5rem; }
 
 /* antes y después: el mismo correo con y sin las señales marcadas */
@@ -419,3 +419,11 @@ main > .seccion:first-child { border-top: 0; }
 
 .pie p { text-align: center; hyphens: manual; margin: 0; }
 .pasos li { text-align: left; hyphens: manual; }
+
+/* El botón día/noche vive en el menú en pantallas anchas y en la portada en móvil */
+.portada-interior > .modo-portada { position: absolute; top: .6rem; right: 1.25rem; z-index: 2; }
+.modo-menu { display: none; }
+@media (min-width: 64rem) {
+  .modo-portada { display: none !important; }
+  .modo-menu { display: inline-flex; margin-left: auto; }
+}

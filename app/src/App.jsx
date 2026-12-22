@@ -6,13 +6,14 @@ import { Portada, QueEs, Vision, Servicios, Directorio, GranFrase, Mitos, Practi
 export default function App({ contacto }) {
   // Consulta del buscador del directorio.
   const [consulta, setConsulta] = useState('')
+  const [dia, setDia] = useState(false)
   useDescifrar()
   return (
     <>
       <a className="saltar" href="#inicio">Saltar al contenido</a>
       <Fondo />
-      <Menu />
-      <Portada />
+      <Menu dia={dia} alternar={() => setDia(!dia)} />
+      <Portada dia={dia} alternar={() => setDia(!dia)} />
       <main>
         <QueEs />
         <Vision />
