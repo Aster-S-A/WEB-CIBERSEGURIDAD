@@ -13,9 +13,25 @@ export function Placa({ area, texto }) {
 
 // Rótulo de sección: título a la izquierda, contenido a la derecha (en pantallas anchas).
 export function Seccion({ id, titulo, intro, ancha, aparte, children }) {
+  const cab = useRef(null)
+  // El título entra con un fundido corto la primera vez que se ve. Sin JS o con
+  // «reducir movimiento» el texto está siempre visible.
+  useEffect(() => {
+    const el = cab.current
+    if (!el || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (el.getBoundingClientRect().top < window.innerHeight) return
+    el.classList.add('entra')
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return
+      el.classList.remove('entra')
+      io.disconnect()
+    }, { rootMargin: '0px 0px -12% 0px' })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   return (
     <section id={id} className={`seccion${ancha ? ' seccion-ancha' : ''}`} aria-labelledby={`${id}-t`}>
-      <div className="seccion-cab">
+      <div className="seccion-cab" ref={cab}>
         <h2 id={`${id}-t`}>{titulo}</h2>
         {intro && <p className="intro">{intro}</p>}
         {aparte}
