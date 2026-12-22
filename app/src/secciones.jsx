@@ -5,8 +5,6 @@ import {
   AREAS, COLUMNAS, DIRECTORIO, LEYENDA, MATRIZ, MITOS, PASOS, PILARES, PRACTICAS, REPORTAR, SERVICIOS,
 } from './datos.js'
 import logo from './assets/logo-aster.webp'
-import imgServicios from './assets/que-es.webp'
-import imgPracticas from './assets/buenas-practicas.webp'
 
 const normal = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
@@ -55,7 +53,7 @@ export function QueEs() {
           <p>Ninguna herramienta basta por sí sola: los pilares se complementan y, si uno falla, los otros reducen el daño.</p>
         </div>
         <figure className="video">
-          <video controls preload="none" playsInline poster="video/que-es-la-ciberseguridad.webp" width="720" height="1280">
+          <video controls preload="none" playsInline width="720" height="1280">
             <source src="video/que-es-la-ciberseguridad.mp4" type="video/mp4" />
             Tu navegador no puede reproducir el vídeo.
           </video>
@@ -104,7 +102,6 @@ export function Servicios() {
       id="hacemos"
       titulo="Servicios que prestamos"
       intro="Así aplicamos los pilares en el día a día: que la información de la empresa (datos de clientes, operaciones, contraseñas, sistemas) no se pierda, no se filtre y no la manipule quien no debe."
-      aparte={<img className="ilustracion" src={imgServicios} width="1200" height="600" alt="" loading="lazy" />}
     >
       <dl className="lista-filas">
         {SERVICIOS.map((s) => (
@@ -251,7 +248,7 @@ export function Mitos() {
 
 export function Practicas() {
   return (
-    <Seccion id="practicas" titulo="Tres buenas prácticas para todos" intro="Tres hábitos sencillos que evitan la mayoría de los problemas y que están al alcance de cualquier persona de la empresa." aparte={<img className="ilustracion ilustracion-clara" src={imgPracticas} width="900" height="662" alt="" loading="lazy" />}>
+    <Seccion id="practicas" titulo="Tres buenas prácticas para todos" intro="Tres hábitos sencillos que evitan la mayoría de los problemas y que están al alcance de cualquier persona de la empresa.">
       <div className="tres">
         {PRACTICAS.map((p) => (
           <article key={p.nombre}>

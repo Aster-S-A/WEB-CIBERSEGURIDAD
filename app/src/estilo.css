@@ -18,8 +18,8 @@
   --texto: #dbe7f0;
   --suave: #a3b6c7;
   --cian: #00c3d7;            /* cian del logo de ASTER */
-  --alerta: #ff6b57;
-  --alerta-fondo: #1a0f12;
+  --alerta: var(--cian); /* sin rojos: lo urgente se marca con el cian */
+  --alerta-fondo: #08161d;
   --marco: color-mix(in srgb, var(--cian) 32%, transparent);
   --borde-campo: color-mix(in srgb, var(--cian) 55%, var(--vacio)); /* campos de texto: ≥3:1 */
   --esquina: color-mix(in srgb, var(--cian) 85%, transparent);
@@ -203,8 +203,6 @@ main > .seccion:first-child { border-top: 0; }
 @media (min-width: 48rem) { .dos > .contacto { padding-left: 1.75rem; border-left: 1px dashed var(--marco); } }
 
 /* ---------- Servicios ---------- */
-.ilustracion { display: block; width: 100%; max-width: 17rem; height: auto; padding: .5rem; background: var(--esquinas), var(--panel); border: 1px dashed var(--marco); border-radius: 4px; margin: 1.5rem 0 0; }
-.ilustracion-clara { max-width: 14rem; }
 .lista-filas .fila { display: grid; gap: .3rem 2rem; padding: 1.1rem 0; border-top: 1px dashed var(--linea); }
 .lista-filas .fila:last-child { border-bottom: 1px dashed var(--linea); }
 .lista-filas dt { font-weight: 700; font-size: 1.1rem; }
@@ -376,7 +374,7 @@ main > .seccion:first-child { border-top: 0; }
   .lista-filas .fila:hover, .directorio tbody tr:hover { background-color: color-mix(in srgb, var(--cian) 6%, transparent); }
 }
 @keyframes despliega { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-@keyframes aviso { from { box-shadow: 0 0 0 0 rgba(255, 107, 87, .55); } to { box-shadow: 0 0 0 9px rgba(255, 107, 87, 0); } }
+@keyframes aviso { from { box-shadow: 0 0 0 0 rgba(0, 195, 215, .55); } to { box-shadow: 0 0 0 9px rgba(0, 195, 215, 0); } }
 
 @media (prefers-reduced-motion: reduce) {
   .menu-enlaces a, .menu-enlaces a::after, .mitos summary { transition: none; }
@@ -384,7 +382,7 @@ main > .seccion:first-child { border-top: 0; }
 }
 
 @media print {
-  .fondo, .globo, .menu, .video, .ilustracion, .portada-buscar { display: none; }
+  .fondo, .globo, .menu, .video, .portada-buscar { display: none; }
   body, .seccion, .portada, .pie { background: #fff; color: #000; }
   .seccion-urgente { background: none; }
 }
