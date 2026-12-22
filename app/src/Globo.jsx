@@ -71,7 +71,7 @@ function crearEscena(movil) {
     const a = nodos[(Math.random() * nodos.length) | 0]
     let b = nodos[(Math.random() * nodos.length) | 0]
     if (a === b) b = nodos[0]
-    rutas.push({ a, b, fase: Math.random(), vel: 0.18 + Math.random() * 0.18 })
+    rutas.push({ a, b, fase: Math.random(), vel: 0.5 + Math.random() * 0.4 })
   }
   const anillos = [
     { r: 1.32, rx: 1.2, rz: 0.3, vel: 0.35, sat: 0.0 },
@@ -141,7 +141,7 @@ export default function Globo() {
     function dibujar(ahora) {
       const t = quieto ? 1.2 : (ahora - t0) / 1000
       const R = lado * 0.32, cx = lado / 2, cy = lado / 2
-      const yaw = 1.2 + t * 0.16, tilt = 0.42 + (puntero.y - 0.5) * 0.3
+      const yaw = 1.2 + t * 0.4, tilt = 0.42 + (puntero.y - 0.5) * 0.3
       const cy_ = Math.cos(yaw), sy_ = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt)
       // gira un punto del globo y devuelve [pantallaX, pantallaY, profundidad]
       const girar = (p, escala = 1) => {
@@ -179,7 +179,7 @@ export default function Globo() {
           y = y1; z = z1
           const x2 = x * Math.cos(a.rz) - y * Math.sin(a.rz), y2 = x * Math.sin(a.rz) + y * Math.cos(a.rz)
           x = x2; y = y2
-          const g1 = t * a.vel * 0.3
+          const g1 = t * a.vel * 0.8
           pts.push(inclinar(x * Math.cos(g1) + z * Math.sin(g1), y, -x * Math.sin(g1) + z * Math.cos(g1)))
         }
         return pts
@@ -273,7 +273,7 @@ export default function Globo() {
       // satélites
       escena.anillos.forEach((a, i) => {
         const pts = anillos[i]
-        const idx = Math.floor((((t * a.vel * 0.6 + a.sat) % 6.2832) + 6.2832) % 6.2832 / 6.2832 * 96)
+        const idx = Math.floor((((t * a.vel * 1.5 + a.sat) % 6.2832) + 6.2832) % 6.2832 / 6.2832 * 96)
         const p = pts[idx]
         if (p[2] < 0 && Math.hypot(p[0] - cx, p[1] - cy) < R) return
         ctx.fillStyle = '#fff'
