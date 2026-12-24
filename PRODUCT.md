@@ -10,7 +10,7 @@ web
 Todo el personal de ASTER S.A., de cualquier área y sucursal, sin perfil técnico. Llegan con un problema concreto (una impresora, una contraseña, un correo raro) y quieren saber a quién pedírselo, o necesitan avisar de un incidente de seguridad. Las áreas técnicas (Hardware y Redes, Gestión Infra, Grupo de Internet, Desarrollo) la consultan como referencia de reparto de responsabilidades, pero no son el público principal.
 
 ## Product Purpose
-Página interna del Equipo de Ciberseguridad de ASTER S.A. que explica qué hace el equipo y qué no hace, orienta a cada persona hacia el área correcta para cada tipo de petición, y dice cómo avisar de un incidente. Funciona si:
+Página interna del SOC (Centro de Operaciones de Ciberseguridad) de ASTER S.A. que explica qué hace el equipo y qué no hace, orienta a cada persona hacia el área correcta para cada tipo de petición, y dice cómo avisar de un incidente. Funciona si:
 - hay menos consultas mal dirigidas (cada cosa se pide al área correcta);
 - los incidentes se avisan antes;
 - el personal entiende qué hace Ciberseguridad;
@@ -32,7 +32,7 @@ No es una web corporativa ni un manual de seguridad. Es una guía de reparto de 
 - Sin decidir: correo y teléfono de contacto (`CORREO` y `TELEFONO` vacíos en `kit/.env`); el reparto exacto de áreas está pendiente de confirmar con el equipo.
 
 ## Brand Commitments
-Identidad de ASTER S.A.: logo oficial y su cian como color de marca. El nombre del equipo es «Equipo de Ciberseguridad de ASTER S.A.».
+Identidad de ASTER S.A.: logo oficial y su cian como color de marca. El nombre del equipo es «SOC (Centro de Operaciones de Ciberseguridad) de ASTER S.A.».
 
 ## Evidence on Hand
 - Logo de ASTER en `app/src/assets/logo-aster.png`.

@@ -3,21 +3,21 @@
 
 const es = {
   lang: 'es',
-  titulo: 'Centro de Operaciones y Seguridad (COS) · ASTER',
-  descripcion: 'Hasta dónde llega el trabajo del COS (Centro de Operaciones y Seguridad) y a quién pedir cada cosa.',
+  titulo: 'Centro de Operaciones de Ciberseguridad (SOC) · ASTER',
+  descripcion: 'Hasta dónde llega el trabajo del SOC (Centro de Operaciones de Ciberseguridad) y a quién pedir cada cosa.',
   saltar: 'Saltar al contenido',
   menuAria: 'Secciones',
   // corta: la que se ve en el botón · larga: aria-label/title, deja claro que solo cambia el globo
   modo: { dia: 'Vista diurna', noche: 'Vista nocturna', diaLarga: 'Vista diurna del globo', nocheLarga: 'Vista nocturna del globo' },
   idioma: { boton: 'English', aria: 'Change language to English' },
-  pie: 'COS · Centro de Operaciones y Seguridad · ASTER · Actualizado:',
+  pie: 'SOC · Centro de Operaciones de Ciberseguridad · ASTER · Actualizado:',
 
   areas: {
     hw: 'Hardware y Redes',
     net: 'Grupo de Internet',
     infra: 'Gestión Infra',
     dev: 'Desarrollo',
-    ciber: 'COS',
+    ciber: 'SOC',
   },
 
   menu: [
@@ -32,7 +32,7 @@ const es = {
 
   portada: {
     logoAlt: 'ASTER S.A. Aplicaciones, soluciones tecnológicas y de redes',
-    h1: 'Centro de Operaciones y Seguridad (COS)',
+    h1: 'Centro de Operaciones de Ciberseguridad (SOC)',
     entradilla: 'Protegemos la información de la empresa: **vigilamos**, **prevenimos** y **respondemos** cuando algo pasa. No reparamos equipos ni administramos los sistemas, pero nos aseguramos de que se haga de forma segura.',
     aviso: ['¿Incidente o algo sospechoso?', 'Avísanos ahora'],
   },
@@ -84,13 +84,13 @@ const es = {
 
   directorio: {
     titulo: '¿A quién se lo pido?',
-    intro: 'Muchas cosas de informática no son del COS. Aquí tienes a quién dirigirte y cuál es nuestro papel en cada caso.',
+    intro: 'Muchas cosas de informática no son del SOC. Aquí tienes a quién dirigirte y cuál es nuestro papel en cada caso.',
     busca: 'Busca tu problema',
     placeholder: 'Ej.: impresora, internet…',
     limpiar: 'Limpiar búsqueda y filtro',
     filtrar: 'Filtrar por área',
     todas: 'Todas',
-    cols: ['Si necesitas…', 'Pídeselo a', 'El papel del COS'],
+    cols: ['Si necesitas…', 'Pídeselo a', 'El papel del SOC'],
     vacio: ['No encontramos nada parecido. Si no sabes a quién pedírselo, ', 'escríbenos', ' y te orientamos.'],
     // area: clave de areas · claves: palabras extra para el buscador (sin tildes)
     filas: [
@@ -116,10 +116,10 @@ const es = {
   mitos: {
     titulo: 'Mitos frecuentes',
     lista: [
-      ['La seguridad es cosa del COS', 'La seguridad es de todos. Nosotros ponemos reglas y vigilamos, pero una contraseña compartida o un enlace abierto sin pensar puede saltarse cualquier protección. Tú eres la primera línea.'],
-      ['El COS lee mi correo y ve lo que hago', 'No. Vigilamos comportamientos anómalos (conexiones, alertas, patrones de ataque), no el contenido de tu trabajo. Solo se revisa información concreta cuando hay un incidente que lo justifica y con la autorización correspondiente.'],
+      ['La seguridad es cosa del SOC', 'La seguridad es de todos. Nosotros ponemos reglas y vigilamos, pero una contraseña compartida o un enlace abierto sin pensar puede saltarse cualquier protección. Tú eres la primera línea.'],
+      ['El SOC lee mi correo y ve lo que hago', 'No. Vigilamos comportamientos anómalos (conexiones, alertas, patrones de ataque), no el contenido de tu trabajo. Solo se revisa información concreta cuando hay un incidente que lo justifica y con la autorización correspondiente.'],
       ['Si me equivoco y aviso, me van a regañar', 'Al contrario: avisar pronto es lo que más ayuda. Un clic en un enlace malo se arregla en minutos si nos enteramos enseguida; si se oculta, puede afectar a toda la empresa. No buscamos culpables, buscamos contener el daño.'],
-      ['El COS solo pone trabas', 'Buscamos el equilibrio entre trabajar cómodo y trabajar seguro. Si una regla te impide hacer tu trabajo, cuéntanoslo: casi siempre hay una forma segura de hacerlo.'],
+      ['El SOC solo pone trabas', 'Buscamos el equilibrio entre trabajar cómodo y trabajar seguro. Si una regla te impide hacer tu trabajo, cuéntanoslo: casi siempre hay una forma segura de hacerlo.'],
       ['Tengo antivirus, así que estoy protegido', 'El antivirus ayuda, pero no detiene engaños: si entregas tu contraseña en una página falsa, ningún antivirus lo impide. Desconfía de las prisas, de los premios y de quien te pida claves.'],
     ],
   },
@@ -160,7 +160,7 @@ const es = {
 
   incidentes: {
     titulo: 'Posibles escenarios de incidente',
-    intro: 'Situaciones en las que debe comunicarse con el COS, y qué hacer mientras se atiende.',
+    intro: 'Situaciones en las que debe comunicarse con el SOC, y qué hacer mientras se atiende.',
     reportarTitulo: 'Escenarios que deben reportarse',
     contactoTitulo: 'Contacto',
     pendiente: 'Pendiente de publicar',
@@ -187,20 +187,20 @@ const es = {
 
 const en = {
   lang: 'en',
-  titulo: 'Security Operations Center (COS) · ASTER',
-  descripcion: 'What the COS (Operations and Security Center) does, where its work ends, and who to ask for each thing.',
+  titulo: 'Security Operations Center (SOC) · ASTER',
+  descripcion: 'What the SOC (Security Operations Center) does, where its work ends, and who to ask for each thing.',
   saltar: 'Skip to content',
   menuAria: 'Sections',
   modo: { dia: 'Day view', noche: 'Night view', diaLarga: 'Day view of the globe', nocheLarga: 'Night view of the globe' },
   idioma: { boton: 'Español', aria: 'Cambiar el idioma a español' },
-  pie: 'COS · Operations and Security Center · ASTER · Updated:',
+  pie: 'SOC · Security Operations Center · ASTER · Updated:',
 
   areas: {
     hw: 'Hardware & Networks',
     net: 'Internet Group',
     infra: 'Infrastructure Mgmt',
     dev: 'Development',
-    ciber: 'COS',
+    ciber: 'SOC',
   },
 
   menu: [
@@ -215,7 +215,7 @@ const en = {
 
   portada: {
     logoAlt: 'ASTER S.A. Applications, technology solutions and networks',
-    h1: 'Operations and Security Center (COS)',
+    h1: 'Security Operations Center (SOC)',
     entradilla: 'We protect the company’s information: we **monitor**, we **prevent** and we **respond** when something happens. We don’t repair equipment or administer the systems, but we make sure it is all done securely.',
     aviso: ['Incident or something suspicious?', 'Tell us now'],
   },
@@ -267,13 +267,13 @@ const en = {
 
   directorio: {
     titulo: 'Who do I ask?',
-    intro: 'Many IT matters are not the COS’s. Here is who to go to and what our role is in each case.',
+    intro: 'Many IT matters are not the SOC’s. Here is who to go to and what our role is in each case.',
     busca: 'Search for your problem',
     placeholder: 'E.g.: printer, internet…',
     limpiar: 'Clear search and filter',
     filtrar: 'Filter by area',
     todas: 'All',
-    cols: ['If you need…', 'Ask', 'The COS’s role'],
+    cols: ['If you need…', 'Ask', 'The SOC’s role'],
     vacio: ['We found nothing similar. If you don’t know who to ask, ', 'write to us', ' and we’ll point you in the right direction.'],
     filas: [
       { quiero: 'Your PC, screen, keyboard or mouse repaired', area: 'hw', papel: 'None, unless you suspect a virus.', claves: 'pc computer laptop does not turn on slow screen keyboard mouse hardware repair fix' },
@@ -298,10 +298,10 @@ const en = {
   mitos: {
     titulo: 'Common myths',
     lista: [
-      ['Security is the COS’s job', 'Security is everyone’s job. We set rules and keep watch, but a shared password or a link opened without thinking can bypass any protection. You are the first line.'],
-      ['The COS reads my email and sees what I do', 'No. We watch for anomalous behavior (connections, alerts, attack patterns), not the content of your work. Specific information is reviewed only when an incident justifies it and with the proper authorization.'],
+      ['Security is the SOC’s job', 'Security is everyone’s job. We set rules and keep watch, but a shared password or a link opened without thinking can bypass any protection. You are the first line.'],
+      ['The SOC reads my email and sees what I do', 'No. We watch for anomalous behavior (connections, alerts, attack patterns), not the content of your work. Specific information is reviewed only when an incident justifies it and with the proper authorization.'],
       ['If I make a mistake and report it, I’ll get scolded', 'Quite the opposite: reporting early helps the most. A click on a bad link is fixed in minutes if we find out right away; if it is hidden, it can affect the whole company. We are not looking for culprits, we are looking to contain the damage.'],
-      ['The COS only creates obstacles', 'We look for a balance between working comfortably and working securely. If a rule keeps you from doing your job, tell us: there is almost always a secure way to do it.'],
+      ['The SOC only creates obstacles', 'We look for a balance between working comfortably and working securely. If a rule keeps you from doing your job, tell us: there is almost always a secure way to do it.'],
       ['I have antivirus, so I’m protected', 'Antivirus helps, but it doesn’t stop scams: if you hand over your password on a fake page, no antivirus can prevent it. Be wary of rushes, prizes and anyone who asks for your passwords.'],
     ],
   },
@@ -342,7 +342,7 @@ const en = {
 
   incidentes: {
     titulo: 'Possible incident scenarios',
-    intro: 'Situations in which you should contact the COS, and what to do while it is being handled.',
+    intro: 'Situations in which you should contact the SOC, and what to do while it is being handled.',
     reportarTitulo: 'Scenarios that must be reported',
     contactoTitulo: 'Contact',
     pendiente: 'Not published yet',

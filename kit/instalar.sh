@@ -1,5 +1,5 @@
 #!/bin/bash
-# Instala o actualiza la web del COS (Centro de Operaciones y Seguridad) en atlas (como root).
+# Instala o actualiza la web del SOC (Centro de Operaciones de Ciberseguridad) en atlas (como root).
 #   ./instalar.sh                 instala/actualiza con los datos de .env
 #   ./instalar.sh --solo-verificar
 set -uo pipefail
@@ -40,7 +40,7 @@ echo "== Verificacion"
 [ "$(docker inspect -f '{{.State.Status}}' web-ciber 2>/dev/null)" = running ] && ok "web-ciber en marcha" || bad "web-ciber no esta en marcha"
 U="http://127.0.0.1:$PUERTO"
 c=$(curl -s -o /dev/null -w '%{http_code}' "$U/"); [ "$c" = 200 ] && ok "pagina responde (200)" || bad "$U/: $c"
-curl -s "$U/" | grep -q '<title>Centro de Operaciones y Seguridad (COS)' && ok "contenido correcto" || bad "el contenido no es el esperado"
+curl -s "$U/" | grep -q '<title>Centro de Operaciones de Ciberseguridad (SOC)' && ok "contenido correcto" || bad "el contenido no es el esperado"
 curl -s "$U/" | grep -q '@@' && bad "quedan marcas @@ en la pagina" || ok "sin marcas por rellenar"
 for f in $(curl -s "$U/" | grep -oE '(assets/[^"]+\.(js|css))' | sort -u) video/que-es-la-ciberseguridad.mp4; do c=$(curl -s -o /dev/null -w '%{http_code}' "$U/$f"); [ "$c" = 200 ] && ok "$f (200)" || bad "$f: $c"; done
 curl -sI "$U/" | grep -qi '^content-security-policy:' && ok "cabeceras de seguridad" || bad "falta Content-Security-Policy"
