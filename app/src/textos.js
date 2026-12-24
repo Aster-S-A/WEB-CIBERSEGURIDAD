@@ -7,7 +7,8 @@ const es = {
   descripcion: 'Hasta dónde llega el trabajo del COS (Centro de Operaciones y Seguridad) y a quién pedir cada cosa.',
   saltar: 'Saltar al contenido',
   menuAria: 'Secciones',
-  modo: { dia: 'Ver de día', noche: 'Ver de noche' },
+  // corta: la que se ve en el botón · larga: aria-label/title, deja claro que solo cambia el globo
+  modo: { dia: 'Vista diurna', noche: 'Vista nocturna', diaLarga: 'Vista diurna del globo', nocheLarga: 'Vista nocturna del globo' },
   idioma: { boton: 'English', aria: 'Change language to English' },
   pie: 'COS · Centro de Operaciones y Seguridad · ASTER · Actualizado:',
 
@@ -161,6 +162,7 @@ const es = {
     intro: 'Situaciones en las que debe comunicarse con el COS, y qué hacer mientras se atiende.',
     reportarTitulo: 'Escenarios que deben reportarse',
     contactoTitulo: 'Contacto',
+    pendiente: 'Pendiente de publicar',
     correo: 'Correo',
     telefono: 'Teléfono',
     nota: 'Para urgencias, llama. Para dudas, escribe.',
@@ -188,7 +190,7 @@ const en = {
   descripcion: 'What the COS (Operations and Security Center) does, where its work ends, and who to ask for each thing.',
   saltar: 'Skip to content',
   menuAria: 'Sections',
-  modo: { dia: 'Day view', noche: 'Night view' },
+  modo: { dia: 'Day view', noche: 'Night view', diaLarga: 'Day view of the globe', nocheLarga: 'Night view of the globe' },
   idioma: { boton: 'Español', aria: 'Cambiar el idioma a español' },
   pie: 'COS · Operations and Security Center · ASTER · Updated:',
 
@@ -341,6 +343,7 @@ const en = {
     intro: 'Situations in which you should contact the COS, and what to do while it is being handled.',
     reportarTitulo: 'Scenarios that must be reported',
     contactoTitulo: 'Contact',
+    pendiente: 'Not published yet',
     correo: 'Email',
     telefono: 'Phone',
     nota: 'For emergencies, call. For questions, write.',

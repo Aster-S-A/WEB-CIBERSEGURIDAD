@@ -46,6 +46,7 @@ export function useDescifrar(idioma) {
     for (const t of document.querySelectorAll('h1, h2, h3, .gran-frase p')) {
       if (t.closest('.que-es')) continue // el texto de «Ciberseguridad en un minuto» y sus cinco pilares no se descifran
       if (t.tagName === 'H3' && t.closest('#practicas, #avisar')) continue // subtítulos de buenas prácticas y de incidentes
+      if (t.id === 'avisar-t') continue // título de Incidentes: debe leerse al instante, sin parpadeo
       if (![...t.childNodes].every((n) => n.nodeType === 3)) continue
       estado.set(t, { final: t.textContent, primera: t.getBoundingClientRect().top < window.innerHeight })
       io.observe(t)
@@ -75,13 +76,13 @@ export function Acciones({ dia, alternar, idioma, cambiarIdioma, clase }) {
   const T = useT()
   return (
     <div className={`acciones ${clase}`}>
-      <button type="button" className="modo-mundo" onClick={alternar}>
+      <button type="button" className="modo-mundo" onClick={alternar} title={dia ? T.modo.nocheLarga : T.modo.diaLarga} aria-label={dia ? T.modo.nocheLarga : T.modo.diaLarga}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           {dia
             ? <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
             : <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}
         </svg>
-        {dia ? T.modo.noche : T.modo.dia}
+        <span aria-hidden="true">{dia ? T.modo.noche : T.modo.dia}</span>
       </button>
       <button type="button" className="modo-mundo" onClick={cambiarIdioma} lang={idioma === 'es' ? 'en' : 'es'} aria-label={T.idioma.aria}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -120,12 +121,15 @@ export function Menu({ dia, alternar, idioma, cambiarIdioma }) {
   const resto = T.menu.filter(([id]) => id !== 'avisar')
   return (
     <nav className="menu" aria-label={T.menuAria}>
-      <div className="menu-enlaces" ref={lista}>
-      {resto.map(([id, texto]) => (
-        <a key={id} href={`#${id}`} aria-current={activa === id ? 'true' : undefined}>
-          {texto}
-        </a>
-      ))}
+      {/* el envoltorio no lleva la máscara: así el aviso de «hay más» no se desvanece con el degradado */}
+      <div className="menu-enlaces-envoltorio">
+        <div className="menu-enlaces" ref={lista}>
+        {resto.map(([id, texto]) => (
+          <a key={id} href={`#${id}`} aria-current={activa === id ? 'true' : undefined}>
+            {texto}
+          </a>
+        ))}
+        </div>
       </div>
       {/* fuera de la fila que se desplaza en móvil: siempre visible, nunca tapado por el degradado */}
       {contacto && <a href={`#${contacto[0]}`} className="menu-contacto">{contacto[1]}</a>}

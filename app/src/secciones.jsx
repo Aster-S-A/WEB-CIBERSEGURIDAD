@@ -218,6 +218,14 @@ function Comparador() {
       <h3>{C.titulo}</h3>
       <p>{C.texto}</p>
       <div className="comparador-caja" ref={caja}>
+        {/* franja propia para el tirador: así no se superpone al texto del correo */}
+        <div className="comparador-manija" aria-hidden="true">
+          <span className="comparador-manija-punto">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M8 7 4 12l4 5M16 7l4 5-4 5" />
+            </svg>
+          </span>
+        </div>
         <div className="comparador-capa"><Correo /></div>
         <div className="comparador-capa comparador-marcada" aria-hidden="true"><Correo marcado /></div>
         <span className="comparador-linea" aria-hidden="true" />
@@ -260,6 +268,10 @@ export function Practicas() {
 
 export function Incidentes({ correo, telefono }) {
   const I = useT().incidentes
+  // Mientras no se rellenen los datos reales (kit/.env), no se publica un enlace que parezca
+  // funcionar y no lo hace: se muestra como pendiente, sin <a>, en vez de un mailto roto.
+  const correoListo = !!correo && correo.includes('@')
+  const telefonoListo = !!telefono && telefono.trim() !== ''
   return (
     <section id="avisar" className="seccion seccion-urgente" aria-labelledby="avisar-t">
       <div className="seccion-cab">
@@ -276,8 +288,8 @@ export function Incidentes({ correo, telefono }) {
           </div>
           <div className="contacto">
             <h3>{I.contactoTitulo}</h3>
-            <p><span className="contacto-tipo">{I.correo}</span> <a href={`mailto:${correo}`}>{correo}</a></p>
-            <p><span className="contacto-tipo">{I.telefono}</span> {telefono}</p>
+            <p><span className="contacto-tipo">{I.correo}</span> {correoListo ? <a href={`mailto:${correo}`}>{correo}</a> : <span className="contacto-pendiente">{I.pendiente}</span>}</p>
+            <p><span className="contacto-tipo">{I.telefono}</span> {telefonoListo ? telefono : <span className="contacto-pendiente">{I.pendiente}</span>}</p>
             <p className="nota">{I.nota}</p>
           </div>
         </div>

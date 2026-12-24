@@ -9,7 +9,8 @@ if [ "${1:-}" = "--parar" ]; then docker rm -f "$N" >/dev/null 2>&1 && echo "par
 [ "${1:-}" = "--sin-construir" ] || ./construir.sh
 rm -rf "$B"; mkdir -p "$B"
 cp -r kit/sitio/. "$B/"
-C="(correo por definir)" T="(teléfono por definir)" U="http://localhost:$P" F="$(date +%d/%m/%Y)" awk '
+# vacíos a propósito: así el borrador muestra el contacto como «pendiente», nunca con datos de mentira
+C="" T="" U="http://localhost:$P" F="$(date +%d/%m/%Y)" awk '
   { gsub("@@CORREO@@", ENVIRON["C"]); gsub("@@TELEFONO@@", ENVIRON["T"]); gsub("@@URL@@", ENVIRON["U"]); gsub("@@FECHA@@", ENVIRON["F"]); print }
 ' kit/sitio/index.html > "$B/index.html"
 chmod -R a+rX "$B"

@@ -103,7 +103,7 @@ ul, ol, dl { margin: 0; padding: 0; }
 .menu-contacto:hover { background: color-mix(in srgb, var(--cian) 10%, transparent); }
 @keyframes parpadeo { 50% { opacity: 0; } }
 
-@media (max-width: 70rem) { .menu-enlaces { flex: 1; justify-content: center; } }
+@media (max-width: 70rem) { .menu-enlaces-envoltorio { flex: 1; } .menu-enlaces { justify-content: center; } }
 @media (max-width: 26rem) { .menu-contacto { padding: .3rem .55rem; font-size: .92rem; } }
 
 /* ---------- Portada ---------- */
@@ -322,6 +322,7 @@ main > .seccion:first-child { border-top: 0; }
 .contacto p { margin: 0 0 .5em; }
 .contacto a { font-weight: 700; }
 .contacto-tipo { display: inline-block; min-width: 5.5rem; font-family: var(--mono); color: var(--suave); }
+.contacto-pendiente { color: var(--suave); font-style: italic; }
 .contacto .nota { margin-top: .8rem; }
 
 /* ---------- Pie ---------- */
@@ -331,7 +332,10 @@ main > .seccion:first-child { border-top: 0; }
 /* ---------- Móvil ---------- */
 @media (max-width: 45rem) {
   .menu { gap: 0; padding: 0 0 0 1rem; }
-  .menu-enlaces { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-right: 2.5rem; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); }
+  .menu-enlaces-envoltorio { position: relative; min-width: 0; }
+  .menu-enlaces { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-right: 1.4rem; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 1.4rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 1.4rem), transparent); }
+  /* avisa de que hay más enlaces a la derecha; vive fuera del degradado (en el envoltorio) para no desvanecerse con él */
+  .menu-enlaces-envoltorio::after { content: "›"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--cian); font-size: 1.15rem; font-weight: 700; pointer-events: none; }
   .globo { width: 120vw; right: -45vw; top: 36%; opacity: .45; }
   .portada-interior { padding-top: 3.2rem; }
   .seccion { padding: 3rem 1.25rem; }
@@ -391,16 +395,21 @@ main > .seccion:first-child { border-top: 0; }
 .comparador { margin-top: 3rem; }
 .comparador > p { max-width: 40rem; }
 .comparador-caja { --pos: 50%; position: relative; max-width: 44rem; margin: 1.25rem 0 1.5rem; border: 1px dashed var(--marco); border-radius: 4px; background: var(--panel); overflow: hidden; }
+/* franja propia para el tirador, separada del texto: el círculo nunca cae sobre una palabra */
+.comparador-manija { position: relative; height: 1.9rem; border-bottom: 1px dashed var(--marco); background: color-mix(in srgb, var(--vacio) 40%, transparent); }
+.comparador-manija-punto { position: absolute; left: var(--pos); top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--cian); color: var(--p-ciber-texto); }
 .comparador-capa { padding: 1.5rem 1.75rem; }
-.comparador-marcada { position: absolute; inset: 0; background: var(--panel); clip-path: inset(0 0 0 var(--pos)); }
+.comparador-marcada { position: absolute; left: 0; right: 0; bottom: 0; top: 1.9rem; background: var(--panel); clip-path: inset(0 0 0 var(--pos)); }
 .correo p { margin: 0 0 .7rem; font-size: 1.05rem; overflow-wrap: anywhere; }
 .correo p > span { font-family: var(--mono); color: var(--suave); }
 .correo mark { position: relative; color: inherit; background: none; }
 .correo-marcado mark { background: color-mix(in srgb, var(--cian) 16%, transparent); box-shadow: 0 0 0 1px var(--cian); border-radius: 2px; }
-.correo mark b { visibility: hidden; position: absolute; top: -.85em; right: -.4em; display: grid; place-items: center; min-width: 1.35em; height: 1.35em; border-radius: 50%; background: var(--cian); color: var(--p-ciber-texto); font-family: var(--mono); font-size: .75rem; line-height: 1; }
+/* hueco a la derecha solo cuando la burbuja numerada es visible: deja sitio para que no tape la palabra siguiente */
+.correo-marcado mark:has(b) { margin-right: .9em; }
+.correo mark b { visibility: hidden; position: absolute; top: -.8em; right: -.3em; display: grid; place-items: center; min-width: 1.3em; height: 1.3em; border-radius: 50%; background: var(--cian); color: var(--p-ciber-texto); font-family: var(--mono); font-size: .7rem; line-height: 1; box-shadow: 0 0 0 2px var(--panel); }
 .correo-marcado mark b { visibility: visible; }
-.comparador-linea { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--cian); pointer-events: none; }
-.comparador-linea::after { content: "\2194"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--cian); color: var(--p-ciber-texto); font-weight: 700; }
+/* la línea ya no lleva el círculo encima: el tirador vive en su propia franja arriba, lejos del texto */
+.comparador-linea { position: absolute; top: 1.9rem; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--cian); opacity: .6; pointer-events: none; }
 .comparador-caja input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .comparador-caja:has(input:focus-visible) { outline: 2px solid var(--texto); outline-offset: 3px; }
 .senales { list-style: none; padding: 0; margin: 0; max-width: 44rem; display: grid; gap: .6rem; }
