@@ -1,0 +1,61 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Instalar dependencias y construir (React -> kit/sitio)
+        run: |
+          cd app
+          npm ci
+          npm run build --silent
+          rm -rf ../kit/sitio && mkdir -p ../kit/sitio
+          cp -r dist/. ../kit/sitio/
+
+      - name: Rellenar datos de la vista previa
+        # Vista previa del equipo: sin datos de contacto reales (igual que probar-local.sh),
+        # para no mostrar correo/telefono de mentira ni filtrar los reales fuera de atlas.
+        run: |
+          REPO="${GITHUB_REPOSITORY#*/}"
+          OWNER_MIN=$(echo "${GITHUB_REPOSITORY_OWNER}" | tr '[:upper:]' '[:lower:]')
+          URL="https://${OWNER_MIN}.github.io/${REPO}"
+          C="" T="" U="$URL" F="$(date +%d/%m/%Y)" awk '
+            { gsub("@@CORREO@@", ENVIRON["C"]); gsub("@@TELEFONO@@", ENVIRON["T"]); gsub("@@URL@@", ENVIRON["U"]); gsub("@@FECHA@@", ENVIRON["F"]); print }
+          ' kit/sitio/index.html > kit/sitio/index.html.nuevo
+          mv kit/sitio/index.html.nuevo kit/sitio/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: kit/sitio
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
