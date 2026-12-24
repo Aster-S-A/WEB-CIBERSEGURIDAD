@@ -98,10 +98,13 @@ ul, ol, dl { margin: 0; padding: 0; }
 @media (hover: hover) and (pointer: fine) { .menu-enlaces a:hover { color: var(--texto); } }
 .menu-enlaces a[aria-current="true"] { color: var(--texto); }
 .menu-enlaces a[aria-current="true"]::after { transform: scaleX(1); }
-.menu-enlaces .menu-contacto { color: var(--cian); font-weight: 700; }
+/* Contacto vive fuera de la fila de enlaces: así nunca queda tapado por el degradado al desplazarse en móvil */
+.menu-contacto { flex: none; color: var(--cian); font-weight: 700; text-decoration: none; white-space: nowrap; padding: .3rem .75rem; border: 1px solid var(--borde-campo); border-radius: 999px; transition: background-color .2s var(--ease-out); }
+.menu-contacto:hover { background: color-mix(in srgb, var(--cian) 10%, transparent); }
 @keyframes parpadeo { 50% { opacity: 0; } }
 
 @media (max-width: 70rem) { .menu-enlaces { flex: 1; justify-content: center; } }
+@media (max-width: 26rem) { .menu-contacto { padding: .3rem .55rem; font-size: .92rem; } }
 
 /* ---------- Portada ---------- */
 .portada {

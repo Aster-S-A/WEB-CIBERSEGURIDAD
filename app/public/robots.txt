@@ -1,0 +1,5 @@
+# Página interna de la empresa, no pensada para aparecer en buscadores públicos
+# (la página ya lleva <meta name="robots" content="noindex, nofollow">; esto refuerza lo mismo
+# para los rastreadores que no respetan esa etiqueta).
+User-agent: *
+Disallow: /

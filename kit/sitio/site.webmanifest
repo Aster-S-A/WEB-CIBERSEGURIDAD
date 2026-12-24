@@ -1,0 +1,14 @@
+{
+  "name": "Centro de Operaciones y Seguridad (COS) · ASTER",
+  "short_name": "COS",
+  "description": "Hasta dónde llega el trabajo del COS y a quién pedir cada cosa.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060b12",
+  "theme_color": "#060b12",
+  "lang": "es",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

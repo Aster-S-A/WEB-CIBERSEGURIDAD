@@ -116,15 +116,19 @@ export function Menu({ dia, alternar, idioma, cambiarIdioma }) {
     })
     return () => obs.disconnect()
   }, [T])
+  const contacto = T.menu.find(([id]) => id === 'avisar')
+  const resto = T.menu.filter(([id]) => id !== 'avisar')
   return (
     <nav className="menu" aria-label={T.menuAria}>
       <div className="menu-enlaces" ref={lista}>
-      {T.menu.map(([id, texto]) => (
-        <a key={id} href={`#${id}`} aria-current={activa === id ? 'true' : undefined} className={id === 'avisar' ? 'menu-contacto' : undefined}>
+      {resto.map(([id, texto]) => (
+        <a key={id} href={`#${id}`} aria-current={activa === id ? 'true' : undefined}>
           {texto}
         </a>
       ))}
       </div>
+      {/* fuera de la fila que se desplaza en móvil: siempre visible, nunca tapado por el degradado */}
+      {contacto && <a href={`#${contacto[0]}`} className="menu-contacto">{contacto[1]}</a>}
       <Acciones dia={dia} alternar={alternar} idioma={idioma} cambiarIdioma={cambiarIdioma} clase="modo-menu" />
     </nav>
   )

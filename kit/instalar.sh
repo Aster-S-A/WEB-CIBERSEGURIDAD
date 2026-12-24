@@ -10,7 +10,7 @@ set -a; . "$KIT/.env"; set +a
 [ -n "${PUERTO:-}" ] || die ".env sin PUERTO"
 
 if [ "${1:-}" != "--solo-verificar" ]; then
-    [ -n "${CORREO:-}" ] && [ -n "${TELEFONO:-}" ] || die "rellena CORREO y TELEFONO en $KIT/.env"
+    [ -n "${CORREO:-}" ] && [ -n "${TELEFONO:-}" ] && [ -n "${URL:-}" ] || die "rellena CORREO, TELEFONO y URL en $KIT/.env"
     docker image inspect nginx:1.30-alpine >/dev/null 2>&1 || die "falta la imagen nginx:1.30-alpine (la carga el kit de Vaultwarden)"
     echo "== 1. Puerto"
     if ! docker inspect web-ciber >/dev/null 2>&1; then
@@ -20,7 +20,7 @@ if [ "${1:-}" != "--solo-verificar" ]; then
     echo "== 2. Ficheros en $DEST"
     mkdir -p "$DEST/sitio.nuevo"; chmod 755 "$DEST"
     cp -r "$KIT/sitio/." "$DEST/sitio.nuevo/"
-    C="$CORREO" T="$TELEFONO" F="$(date +%d/%m/%Y)" awk '{ gsub("@@CORREO@@", ENVIRON["C"]); gsub("@@TELEFONO@@", ENVIRON["T"]); gsub("@@FECHA@@", ENVIRON["F"]); print }' \
+    C="$CORREO" T="$TELEFONO" U="$URL" F="$(date +%d/%m/%Y)" awk '{ gsub("@@CORREO@@", ENVIRON["C"]); gsub("@@TELEFONO@@", ENVIRON["T"]); gsub("@@URL@@", ENVIRON["U"]); gsub("@@FECHA@@", ENVIRON["F"]); print }' \
         "$KIT/sitio/index.html" > "$DEST/sitio.nuevo/index.html"
     grep -q '@@' "$DEST/sitio.nuevo/index.html" && die "quedan marcas @@ sin rellenar en index.html"
     find "$DEST/sitio.nuevo" -type d -exec chmod 755 {} +; find "$DEST/sitio.nuevo" -type f -exec chmod 644 {} +
