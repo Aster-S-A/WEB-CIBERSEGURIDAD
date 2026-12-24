@@ -6,7 +6,24 @@ import logo from './assets/logo-aster.svg'
 
 const normal = (t) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 
+// Distancia de edición (Levenshtein); solo nos interesa saber si vale 0 o 1.
+function distancia1(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false
+  let i = 0, j = 0, saltos = 0
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue }
+    if (++saltos > 1) return false
+    if (a.length === b.length) { i++; j++ } // sustituir una letra
+    else if (a.length > b.length) i++ // sobra una letra en a
+    else j++ // falta una letra en a
+  }
+  return true
+}
+
 // Filas del directorio que contienen todas las palabras escritas (sin tildes ni mayúsculas).
+// Si la búsqueda exacta no encuentra nada, se repite tolerando una errata (una letra de más,
+// de menos o cambiada) por palabra de 4 letras o más, para no dejar a alguien sin resultado
+// por un fallo de tecleo en el móvil.
 function useResultados(consulta) {
   const T = useT()
   const filas = T.directorio.filas
@@ -14,10 +31,16 @@ function useResultados(consulta) {
     () => filas.map((f) => normal(`${f.quiero} ${T.areas[f.area]} ${f.papel} ${f.claves}`)),
     [filas, T],
   )
+  const tokens = useMemo(() => textos.map((t) => t.split(/[^a-z0-9]+/).filter(Boolean)), [textos])
   return useMemo(() => {
     const palabras = normal(consulta).split(/\s+/).filter(Boolean)
-    return filas.filter((_, i) => palabras.every((p) => textos[i].includes(p)))
-  }, [consulta, textos, filas])
+    if (palabras.length === 0) return filas
+    const exactas = filas.filter((_, i) => palabras.every((p) => textos[i].includes(p)))
+    if (exactas.length > 0) return exactas
+    return filas.filter((_, i) => palabras.every((p) => (
+      textos[i].includes(p) || (p.length >= 4 && tokens[i].some((tok) => distancia1(p, tok)))
+    )))
+  }, [consulta, textos, tokens, filas])
 }
 
 export function Portada({ dia, alternar, idioma, cambiarIdioma }) {
@@ -119,16 +142,26 @@ export function Directorio({ consulta, setConsulta }) {
   const resultados = useResultados(consulta).filter((f) => !area || f.area === area)
   return (
     <Seccion id="quien" ancha titulo={D.titulo} intro={D.intro}>
-      <label className="buscador">
-        <span>{D.busca}</span>
-        <input
-          type="search"
-          value={consulta}
-          onChange={(e) => setConsulta(e.target.value)}
-          placeholder={D.placeholder}
-          autoComplete="off"
-        />
-      </label>
+      <div className="buscador-fila">
+        <label className="buscador">
+          <span>{D.busca}</span>
+          <input
+            type="search"
+            value={consulta}
+            onChange={(e) => setConsulta(e.target.value)}
+            placeholder={D.placeholder}
+            autoComplete="off"
+          />
+        </label>
+        {(consulta !== '' || area !== '') && (
+          <button type="button" className="buscador-limpiar" onClick={() => { setConsulta(''); setArea('') }}>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+            {D.limpiar}
+          </button>
+        )}
+      </div>
       <div className="puertas" role="group" aria-label={D.filtrar}>
         {[['', D.todas], ...Object.entries(T.areas)].map(([clave, nombre]) => (
           <button
