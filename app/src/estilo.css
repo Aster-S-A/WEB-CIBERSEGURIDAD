@@ -117,12 +117,22 @@ ul, ol, dl { margin: 0; padding: 0; }
   overflow: hidden;
 }
 .portada-interior { position: relative; max-width: max(72rem, min(92vw, 112rem)); margin: 0 auto; padding: 3rem 1.25rem 3.5rem; }
-.portada-interior > :not(.globo) { position: relative; z-index: 1; }
-.globo { position: absolute; z-index: 0; right: -9rem; top: 50%; width: min(60vw, 46rem); aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; opacity: .38; }
+.portada-interior > :not(.globo-envoltorio) { position: relative; z-index: 1; }
+.globo-envoltorio { position: absolute; z-index: 0; right: -9rem; top: 50%; width: min(60vw, 46rem); aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; opacity: .38; }
+.globo { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* estación del año: etiqueta de catálogo en una esquina del globo, con el mismo aire de instrumento
+   científico que el Sputnik (dorado, versalitas, ligeramente ladeada) */
+.estacion-sello {
+  position: absolute; right: 1rem; bottom: 1.5rem; pointer-events: auto;
+  padding: .3rem .7rem; border: 1px solid rgba(255, 205, 110, .5); border-radius: 2px;
+  background: rgba(6, 11, 18, .55); backdrop-filter: blur(3px);
+  color: rgba(255, 225, 165, .9); font-family: var(--mono); font-size: .72rem;
+  letter-spacing: .14em; text-transform: uppercase; transform: rotate(-3deg); cursor: default;
+}
 /* En pantallas anchas la portada mide lo mismo que el mundo: sus órbitas nunca se recortan */
 @media (min-width: 64rem) {
   .portada-interior { --alto-mundo: min(calc(100svh - 4rem), 46rem, 50vw); min-height: var(--alto-mundo); display: flex; flex-direction: column; justify-content: center; }
-  .globo { right: 0; top: 0; width: var(--alto-mundo); height: var(--alto-mundo); transform: none; opacity: 1; }
+  .globo-envoltorio { right: 0; top: 0; width: var(--alto-mundo); height: var(--alto-mundo); transform: none; opacity: 1; }
 }
 .marca { display: flex; align-items: center; gap: 1rem; margin-bottom: 2.5rem; flex-wrap: wrap; }
 .marca-logo { display: block; height: auto; width: 20rem; max-width: 100%; }
@@ -144,7 +154,6 @@ ul, ol, dl { margin: 0; padding: 0; }
 .portada-aviso a { color: var(--alerta); text-decoration: none; border-bottom: 1px dashed currentColor; }
 .portada-aviso a:hover { border-bottom-style: solid; }
 .portada-sputnik { margin: .6rem 0 0; font-size: .85rem; color: var(--suave); max-width: 32rem; }
-.portada-estacion { display: flex; align-items: center; gap: .4rem; margin: .5rem 0 0; font-size: .85rem; color: var(--suave); }
 .portada-resultados { margin-top: .6rem; padding: .3rem 1.1rem 1rem; background: var(--esquinas), rgba(6, 11, 18, .88); border: 1px dashed var(--marco); border-radius: 4px; }
 .portada-resultados p { margin: .8rem 0 0; }
 .portada-resultados ul { list-style: none; }
@@ -345,7 +354,9 @@ main > .seccion:first-child { border-top: 0; }
   .menu-enlaces { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; white-space: nowrap; scrollbar-width: none; padding-right: 1.4rem; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 1.4rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 1.4rem), transparent); }
   /* avisa de que hay más enlaces a la derecha; vive fuera del degradado (en el envoltorio) para no desvanecerse con él */
   .menu-enlaces-envoltorio::after { content: "›"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--cian); font-size: 1.15rem; font-weight: 700; pointer-events: none; }
-  .globo { width: 120vw; right: -45vw; top: 36%; opacity: .45; }
+  .globo-envoltorio { width: 120vw; right: -45vw; top: 36%; opacity: .45; }
+  /* en móvil el globo es solo fondo decorativo (muy desplazado): el sello chocaría con el texto */
+  .estacion-sello { display: none; }
   .portada-interior { padding-top: 3.2rem; }
   .seccion { padding: 3rem 1.25rem; }
   .seccion-urgente { padding: 3rem 1.25rem; }
@@ -433,7 +444,7 @@ main > .seccion:first-child { border-top: 0; }
 }
 
 @media print {
-  .fondo, .globo, .menu, .video, .portada-buscar { display: none; }
+  .fondo, .globo-envoltorio, .menu, .video, .portada-buscar { display: none; }
   body, .seccion, .portada, .pie { background: #fff; color: #000; }
   .seccion-urgente { background: none; }
 }

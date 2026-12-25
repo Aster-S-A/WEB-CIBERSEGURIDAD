@@ -52,20 +52,16 @@ function estacionActual() {
   return 'otono'
 }
 
-const ICONOS_ESTACION = {
-  invierno: <><path d="M12 2v20M4.2 7l15.6 10M4.2 17 19.8 7" /></>,
-  primavera: <><path d="M12 22c0-6 2-9 2-13a2 2 0 1 0-4 0c0 4 2 7 2 13Z" /><path d="M12 9c-3-1-5-3-5-6 3 0 5 2 6 5M12 9c3-1 5-3 5-6-3 0-5 2-6 5" /></>,
-  verano: <><circle cx="12" cy="12" r="4" /><path d="M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M2 12h2M20 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4" /></>,
-  otono: <><path d="M12 3c3 3 3 6 1.5 8.5C15 14 18 14 19 11c1 4-2 8-7 8s-8-4-7-8c1 3 4 3 5.5.5C9 9 9 6 12 3Z" /><path d="M12 19v2" /></>,
-}
-
 export function Portada({ dia, idioma, cambiarIdioma }) {
   const T = useT(), P = T.portada
   const estacion = estacionActual()
   return (
     <header className="portada" id="inicio" tabIndex={-1}>
       <div className="portada-interior">
-        <Globo dia={dia} />
+        <div className="globo-envoltorio">
+          <Globo dia={dia} />
+          <span className="estacion-sello" title={P.estaciones[estacion]}>{P.estacionCorta[estacion]}</span>
+        </div>
         <div className="marca">
           <img className="marca-logo" src={logo} width="860" height="304" alt={P.logoAlt} />
         </div>
@@ -75,12 +71,6 @@ export function Portada({ dia, idioma, cambiarIdioma }) {
         <Acciones idioma={idioma} cambiarIdioma={cambiarIdioma} clase="modo-portada" />
         <p className="portada-aviso"><a href="#avisar"><strong>{P.aviso[0]}</strong> {P.aviso[1]}</a></p>
         <p className="portada-sputnik">{P.sputnik}</p>
-        <p className="portada-estacion">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            {ICONOS_ESTACION[estacion]}
-          </svg>
-          {P.estaciones[estacion]}
-        </p>
       </div>
     </header>
   )

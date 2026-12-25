@@ -40,6 +40,7 @@ const es = {
       verano: 'Verano en el hemisferio norte',
       otono: 'Otoño en el hemisferio norte',
     },
+    estacionCorta: { invierno: 'Invierno', primavera: 'Primavera', verano: 'Verano', otono: 'Otoño' },
   },
 
   queEs: {
@@ -229,6 +230,7 @@ const en = {
       verano: 'Summer in the northern hemisphere',
       otono: 'Autumn in the northern hemisphere',
     },
+    estacionCorta: { invierno: 'Winter', primavera: 'Spring', verano: 'Summer', otono: 'Autumn' },
   },
 
   queEs: {

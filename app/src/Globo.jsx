@@ -145,8 +145,7 @@ export default function Globo({ dia = false }) {
       const t = quieto ? 1.2 : (ahora - t0) / 1000
       const R = lado * 0.36, cx = lado / 2, cy = lado / 2
       desp += (objetivo - desp) * 0.12
-      // la Tierra gira a su velocidad real: una vuelta completa cada 24 h, según la hora del sistema
-      const yaw = 1.2 + (Date.now() / 86400000) * 6.2832 + desp, tilt = 0.42 + (puntero.y - 0.5) * 0.3
+      const yaw = 1.2 + t * 0.15 + desp, tilt = 0.42 + (puntero.y - 0.5) * 0.3
       const cy_ = Math.cos(yaw), sy_ = Math.sin(yaw), ct = Math.cos(tilt), st = Math.sin(tilt)
       // gira un punto del globo y devuelve [pantallaX, pantallaY, profundidad]
       const girar = (p, escala = 1) => {
