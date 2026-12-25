@@ -72,18 +72,10 @@ export function Seccion({ id, titulo, intro, ancha, aparte, children }) {
   )
 }
 
-export function Acciones({ dia, alternar, idioma, cambiarIdioma, clase }) {
+export function Acciones({ idioma, cambiarIdioma, clase }) {
   const T = useT()
   return (
     <div className={`acciones ${clase}`}>
-      <button type="button" className="modo-mundo" onClick={alternar} title={dia ? T.modo.nocheLarga : T.modo.diaLarga} aria-label={dia ? T.modo.nocheLarga : T.modo.diaLarga}>
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          {dia
-            ? <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
-            : <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></>}
-        </svg>
-        <span aria-hidden="true">{dia ? T.modo.noche : T.modo.dia}</span>
-      </button>
       <button type="button" className="modo-mundo" onClick={cambiarIdioma} lang={idioma === 'es' ? 'en' : 'es'} aria-label={T.idioma.aria}>
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
@@ -94,7 +86,7 @@ export function Acciones({ dia, alternar, idioma, cambiarIdioma, clase }) {
   )
 }
 
-export function Menu({ dia, alternar, idioma, cambiarIdioma }) {
+export function Menu({ idioma, cambiarIdioma }) {
   const T = useT()
   const [activa, setActiva] = useState('')
   const lista = useRef(null)
@@ -133,7 +125,7 @@ export function Menu({ dia, alternar, idioma, cambiarIdioma }) {
       </div>
       {/* fuera de la fila que se desplaza en móvil: siempre visible, nunca tapado por el degradado */}
       {contacto && <a href={`#${contacto[0]}`} className="menu-contacto">{contacto[1]}</a>}
-      <Acciones dia={dia} alternar={alternar} idioma={idioma} cambiarIdioma={cambiarIdioma} clase="modo-menu" />
+      <Acciones idioma={idioma} cambiarIdioma={cambiarIdioma} clase="modo-menu" />
     </nav>
   )
 }

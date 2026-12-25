@@ -7,8 +7,6 @@ const es = {
   descripcion: 'Hasta dónde llega el trabajo del SOC (Centro de Operaciones de Ciberseguridad) y a quién pedir cada cosa.',
   saltar: 'Saltar al contenido',
   menuAria: 'Secciones',
-  // corta: la que se ve en el botón · larga: aria-label/title, deja claro que solo cambia el globo
-  modo: { dia: 'Vista diurna', noche: 'Vista nocturna', diaLarga: 'Vista diurna del globo', nocheLarga: 'Vista nocturna del globo' },
   idioma: { boton: 'English', aria: 'Change language to English' },
   pie: 'SOC · Centro de Operaciones de Ciberseguridad · ASTER · Actualizado:',
 
@@ -36,6 +34,12 @@ const es = {
     entradilla: 'Protegemos la información de la empresa: **vigilamos**, **prevenimos** y **respondemos** cuando algo pasa. No reparamos equipos ni administramos los sistemas, pero nos aseguramos de que se haga de forma segura.',
     aviso: ['¿Incidente o algo sospechoso?', 'Avísanos ahora'],
     sputnik: 'El punto dorado recrea en vivo la órbita del Sputnik 1, el primer satélite artificial (1957): una vuelta a la Tierra cada 96 minutos, igual que la real.',
+    estaciones: {
+      invierno: 'Invierno en el hemisferio norte',
+      primavera: 'Primavera en el hemisferio norte',
+      verano: 'Verano en el hemisferio norte',
+      otono: 'Otoño en el hemisferio norte',
+    },
   },
 
   queEs: {
@@ -192,7 +196,6 @@ const en = {
   descripcion: 'What the SOC (Security Operations Center) does, where its work ends, and who to ask for each thing.',
   saltar: 'Skip to content',
   menuAria: 'Sections',
-  modo: { dia: 'Day view', noche: 'Night view', diaLarga: 'Day view of the globe', nocheLarga: 'Night view of the globe' },
   idioma: { boton: 'Español', aria: 'Cambiar el idioma a español' },
   pie: 'SOC · Security Operations Center · ASTER · Updated:',
 
@@ -220,6 +223,12 @@ const en = {
     entradilla: 'We protect the company’s information: we **monitor**, we **prevent** and we **respond** when something happens. We don’t repair equipment or administer the systems, but we make sure it is all done securely.',
     aviso: ['Incident or something suspicious?', 'Tell us now'],
     sputnik: 'The gold dot recreates the orbit of Sputnik 1, the first artificial satellite (1957), live: one trip around Earth every 96 minutes, same as the real one.',
+    estaciones: {
+      invierno: 'Winter in the northern hemisphere',
+      primavera: 'Spring in the northern hemisphere',
+      verano: 'Summer in the northern hemisphere',
+      otono: 'Autumn in the northern hemisphere',
+    },
   },
 
   queEs: {

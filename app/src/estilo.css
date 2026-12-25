@@ -144,6 +144,7 @@ ul, ol, dl { margin: 0; padding: 0; }
 .portada-aviso a { color: var(--alerta); text-decoration: none; border-bottom: 1px dashed currentColor; }
 .portada-aviso a:hover { border-bottom-style: solid; }
 .portada-sputnik { margin: .6rem 0 0; font-size: .85rem; color: var(--suave); max-width: 32rem; }
+.portada-estacion { display: flex; align-items: center; gap: .4rem; margin: .5rem 0 0; font-size: .85rem; color: var(--suave); }
 .portada-resultados { margin-top: .6rem; padding: .3rem 1.1rem 1rem; background: var(--esquinas), rgba(6, 11, 18, .88); border: 1px dashed var(--marco); border-radius: 4px; }
 .portada-resultados p { margin: .8rem 0 0; }
 .portada-resultados ul { list-style: none; }
