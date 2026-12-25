@@ -145,6 +145,7 @@ const es = {
     titulo: 'Prueba: ¿qué tiene de raro este correo?',
     texto: 'Desliza para ver las señales de alerta. Es un ejemplo inventado.',
     aria: 'Deslizar para ver las señales de alerta del correo',
+    bandeja: 'Bandeja de entrada',
     de: 'De:', asunto: 'Asunto:', adjunto: 'Adjunto:',
     correo: {
       de: '"Soporte Técnico" <soporte@aster-ayuda.example>',
@@ -334,6 +335,7 @@ const en = {
     titulo: 'Try it: what is odd about this email?',
     texto: 'Slide to see the warning signs. It is a made-up example.',
     aria: 'Slide to see the warning signs of the email',
+    bandeja: 'Inbox',
     de: 'From:', asunto: 'Subject:', adjunto: 'Attachment:',
     correo: {
       de: '"Technical Support" <support@aster-help.example>',

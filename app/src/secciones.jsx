@@ -52,6 +52,22 @@ function estacionActual() {
   return 'otono'
 }
 
+// Posición de la Tierra en su órbita (vista desde arriba) para cada estación, como en los
+// calendarios astronómicos: primavera y otoño son los equinoccios (a los lados), verano e
+// invierno los solsticios (arriba y abajo). El Sol queda fijo en el centro.
+const ORBITA = { primavera: [4, 11], verano: [16, 3.5], otono: [28, 11], invierno: [16, 18.5] }
+
+function DiagramaOrbita({ estacion }) {
+  const [ex, ey] = ORBITA[estacion]
+  return (
+    <svg viewBox="0 0 32 22" width="40" height="27.5" aria-hidden="true">
+      <ellipse cx="16" cy="11" rx="12" ry="7.5" fill="none" stroke="rgba(130,170,200,.45)" strokeDasharray="1.6 2" />
+      <circle cx="16" cy="11" r="2.1" fill="rgba(255,205,110,.9)" />
+      <circle cx={ex} cy={ey} r="1.7" fill="var(--cian)" />
+    </svg>
+  )
+}
+
 export function Portada({ dia, idioma, cambiarIdioma }) {
   const T = useT(), P = T.portada
   const estacion = estacionActual()
@@ -60,7 +76,6 @@ export function Portada({ dia, idioma, cambiarIdioma }) {
       <div className="portada-interior">
         <div className="globo-envoltorio">
           <Globo dia={dia} />
-          <span className="estacion-sello" title={P.estaciones[estacion]}>{P.estacionCorta[estacion]}</span>
         </div>
         <div className="marca">
           <img className="marca-logo" src={logo} width="860" height="304" alt={P.logoAlt} />
@@ -71,6 +86,13 @@ export function Portada({ dia, idioma, cambiarIdioma }) {
         <Acciones idioma={idioma} cambiarIdioma={cambiarIdioma} clase="modo-portada" />
         <p className="portada-aviso"><a href="#avisar"><strong>{P.aviso[0]}</strong> {P.aviso[1]}</a></p>
         <p className="portada-sputnik">{P.sputnik}</p>
+        <p className="portada-orbita">
+          <DiagramaOrbita estacion={estacion} />
+          <span>
+            <span className="portada-orbita-nombre">{P.estacionCorta[estacion]}</span>
+            <span className="portada-orbita-texto">{P.estaciones[estacion]}</span>
+          </span>
+        </p>
       </div>
     </header>
   )
@@ -267,6 +289,8 @@ function Comparador() {
       <div className="comparador-caja" ref={caja}>
         {/* franja propia para el tirador: así no se superpone al texto del correo */}
         <div className="comparador-manija" aria-hidden="true">
+          <span className="comparador-manija-luces"><span /><span /><span /></span>
+          <span className="comparador-manija-titulo">{C.bandeja}</span>
           <span className="comparador-manija-punto">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <path d="M8 7 4 12l4 5M16 7l4 5-4 5" />

@@ -120,15 +120,6 @@ ul, ol, dl { margin: 0; padding: 0; }
 .portada-interior > :not(.globo-envoltorio) { position: relative; z-index: 1; }
 .globo-envoltorio { position: absolute; z-index: 0; right: -9rem; top: 50%; width: min(60vw, 46rem); aspect-ratio: 1; transform: translateY(-50%); pointer-events: none; opacity: .38; }
 .globo { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* estación del año: etiqueta de catálogo en una esquina del globo, con el mismo aire de instrumento
-   científico que el Sputnik (dorado, versalitas, ligeramente ladeada) */
-.estacion-sello {
-  position: absolute; right: 1rem; bottom: 1.5rem; pointer-events: auto;
-  padding: .3rem .7rem; border: 1px solid rgba(255, 205, 110, .5); border-radius: 2px;
-  background: rgba(6, 11, 18, .55); backdrop-filter: blur(3px);
-  color: rgba(255, 225, 165, .9); font-family: var(--mono); font-size: .72rem;
-  letter-spacing: .14em; text-transform: uppercase; transform: rotate(-3deg); cursor: default;
-}
 /* En pantallas anchas la portada mide lo mismo que el mundo: sus órbitas nunca se recortan */
 @media (min-width: 64rem) {
   .portada-interior { --alto-mundo: min(calc(100svh - 4rem), 46rem, 50vw); min-height: var(--alto-mundo); display: flex; flex-direction: column; justify-content: center; }
@@ -154,6 +145,13 @@ ul, ol, dl { margin: 0; padding: 0; }
 .portada-aviso a { color: var(--alerta); text-decoration: none; border-bottom: 1px dashed currentColor; }
 .portada-aviso a:hover { border-bottom-style: solid; }
 .portada-sputnik { margin: .6rem 0 0; font-size: .85rem; color: var(--suave); max-width: 32rem; }
+/* Estación del año como lectura orbital: la Tierra en su punto actual de la vuelta al Sol,
+   igual que lo muestran los calendarios astronómicos (solsticios y equinoccios). */
+.portada-orbita { display: flex; align-items: center; gap: .7rem; margin: 1.1rem 0 0; max-width: 32rem; }
+.portada-orbita svg { flex: none; }
+.portada-orbita > span { display: flex; flex-direction: column; gap: .15rem; }
+.portada-orbita-nombre { font-family: var(--mono); font-size: .78rem; letter-spacing: .08em; color: rgba(255, 225, 165, .95); }
+.portada-orbita-texto { font-size: .85rem; color: var(--suave); }
 .portada-resultados { margin-top: .6rem; padding: .3rem 1.1rem 1rem; background: var(--esquinas), rgba(6, 11, 18, .88); border: 1px dashed var(--marco); border-radius: 4px; }
 .portada-resultados p { margin: .8rem 0 0; }
 .portada-resultados ul { list-style: none; }
@@ -208,9 +206,15 @@ main > .seccion:first-child { border-top: 0; }
   .que-es .pilares { grid-area: pilares; order: 0; }
 }
 
-.pilares { list-style: none; }
-.pilares li { display: grid; gap: .2rem 2rem; padding: 1.1rem 0; border-top: 1px dashed var(--linea); }
+/* cinco capas de defensa en orden: se numeran como la secuencia real que son */
+.pilares { list-style: none; counter-reset: pilar; }
+.pilares li { position: relative; display: grid; gap: .2rem 2rem; padding: 1.1rem 0 1.1rem 2.75rem; border-top: 1px dashed var(--linea); }
 .pilares li:last-child { border-bottom: 1px dashed var(--linea); }
+.pilares li::before {
+  counter-increment: pilar; content: counter(pilar);
+  position: absolute; left: 0; top: 1.15rem;
+  font-family: var(--mono); font-weight: 700; font-size: 1.1rem; color: var(--cian);
+}
 .pilares h3, .pilares p { margin: 0; }
 .pilares p:not(.enaster) { color: #c2d1dd; }
 .enaster { font-family: var(--mono); font-size: .95rem; color: var(--suave); }
@@ -244,6 +248,15 @@ main > .seccion:first-child { border-top: 0; }
 .placa-infra { background: var(--p-infra); color: var(--p-infra-texto); }
 .placa-dev { background: var(--p-dev); }
 .placa-ciber { background: var(--p-ciber); color: var(--p-ciber-texto); }
+
+/* En la tabla del directorio la misma placa se repite en cada fila (hasta 15 veces): como
+   relleno sólido se vuelve ruido de color, así que ahí queda solo como borde + texto. */
+.tabla .placa { background: none; padding: .15rem .6rem; border: 1px solid currentColor; }
+.tabla .placa-hw { color: #7d9bf2; }
+.tabla .placa-net { color: var(--p-net); }
+.tabla .placa-infra { color: var(--p-infra); }
+.tabla .placa-dev { color: #4caf79; }
+.tabla .placa-ciber { color: var(--p-ciber); }
 
 /* Placas como puertas: filtran el directorio por área */
 .puertas { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.25rem; }
@@ -355,8 +368,6 @@ main > .seccion:first-child { border-top: 0; }
   /* avisa de que hay más enlaces a la derecha; vive fuera del degradado (en el envoltorio) para no desvanecerse con él */
   .menu-enlaces-envoltorio::after { content: "›"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); color: var(--cian); font-size: 1.15rem; font-weight: 700; pointer-events: none; }
   .globo-envoltorio { width: 120vw; right: -45vw; top: 36%; opacity: .45; }
-  /* en móvil el globo es solo fondo decorativo (muy desplazado): el sello chocaría con el texto */
-  .estacion-sello { display: none; }
   .portada-interior { padding-top: 3.2rem; }
   .seccion { padding: 3rem 1.25rem; }
   .seccion-urgente { padding: 3rem 1.25rem; }
@@ -414,12 +425,16 @@ main > .seccion:first-child { border-top: 0; }
 /* antes y después: el mismo correo con y sin las señales marcadas */
 .comparador { margin-top: 3rem; }
 .comparador > p { max-width: 40rem; }
-.comparador-caja { --pos: 50%; position: relative; max-width: 44rem; margin: 1.25rem 0 1.5rem; border: 1px dashed var(--marco); border-radius: 4px; background: var(--panel); overflow: hidden; }
-/* franja propia para el tirador, separada del texto: el círculo nunca cae sobre una palabra */
-.comparador-manija { position: relative; height: 1.9rem; border-bottom: 1px dashed var(--marco); background: color-mix(in srgb, var(--vacio) 40%, transparent); }
+.comparador-caja { --pos: 50%; position: relative; max-width: 52rem; margin: 1.25rem 0 1.5rem; border: 1px dashed var(--marco); border-radius: 4px; background: var(--panel); overflow: hidden; }
+/* barra de título como la de un cliente de correo real: el caso se lee como algo que pudo
+   llegar de verdad, no como un bloque de texto más entre el resto de la página */
+.comparador-manija { position: relative; display: flex; align-items: center; height: 2.3rem; padding: 0 1rem; border-bottom: 1px dashed var(--marco); background: color-mix(in srgb, var(--vacio) 55%, transparent); }
+.comparador-manija-luces { display: flex; gap: .4rem; flex: none; }
+.comparador-manija-luces span { width: .55rem; height: .55rem; border-radius: 50%; background: var(--linea); }
+.comparador-manija-titulo { margin-left: .9rem; font-family: var(--mono); font-size: .78rem; color: var(--suave); }
 .comparador-manija-punto { position: absolute; left: var(--pos); top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--cian); color: var(--p-ciber-texto); }
 .comparador-capa { padding: 1.5rem 1.75rem; }
-.comparador-marcada { position: absolute; left: 0; right: 0; bottom: 0; top: 1.9rem; background: var(--panel); clip-path: inset(0 0 0 var(--pos)); }
+.comparador-marcada { position: absolute; left: 0; right: 0; bottom: 0; top: 2.3rem; background: var(--panel); clip-path: inset(0 0 0 var(--pos)); }
 .correo p { margin: 0 0 .7rem; font-size: 1.05rem; overflow-wrap: anywhere; }
 .correo p > span { font-family: var(--mono); color: var(--suave); }
 .correo mark { position: relative; color: inherit; background: none; }
@@ -429,7 +444,7 @@ main > .seccion:first-child { border-top: 0; }
 .correo mark b { visibility: hidden; position: absolute; top: -.8em; right: -.3em; display: grid; place-items: center; min-width: 1.3em; height: 1.3em; border-radius: 50%; background: var(--cian); color: var(--p-ciber-texto); font-family: var(--mono); font-size: .7rem; line-height: 1; box-shadow: 0 0 0 2px var(--panel); }
 .correo-marcado mark b { visibility: visible; }
 /* la línea ya no lleva el círculo encima: el tirador vive en su propia franja arriba, lejos del texto */
-.comparador-linea { position: absolute; top: 1.9rem; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--cian); opacity: .6; pointer-events: none; }
+.comparador-linea { position: absolute; top: 2.3rem; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: var(--cian); opacity: .6; pointer-events: none; }
 .comparador-caja input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
 .comparador-caja:has(input:focus-visible) { outline: 2px solid var(--texto); outline-offset: 3px; }
 .senales { list-style: none; padding: 0; margin: 0; max-width: 44rem; display: grid; gap: .6rem; }
