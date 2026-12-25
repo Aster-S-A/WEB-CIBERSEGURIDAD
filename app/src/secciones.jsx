@@ -157,17 +157,15 @@ export function Servicios() {
   const S = useT().servicios
   return (
     <Seccion id="hacemos" titulo={S.titulo} intro={S.intro}>
-      <dl className="lista-filas">
+      <div className="servicios-masonry">
         {S.lista.map((s) => (
-          <div key={s.nombre} className="fila">
-            <dt>{s.nombre}</dt>
-            <dd>
-              <p>{s.texto}</p>
-              <p className="ejemplo">{S.ej} {s.ejemplo}</p>
-            </dd>
-          </div>
+          <article key={s.nombre} className="servicio-tarjeta">
+            <h3>{s.nombre}</h3>
+            <p>{s.texto}</p>
+            <p className="ejemplo">{S.ej} {s.ejemplo}</p>
+          </article>
         ))}
-      </dl>
+      </div>
     </Seccion>
   )
 }

@@ -6,7 +6,6 @@
       <stop offset="100%" stop-color="#00e3ee"/>
     </linearGradient>
   </defs>
-  <rect width="512" height="512" fill="#060b12"/>
   <path fill="url(#g)" d="M256 66
     L412 130
     L412 292

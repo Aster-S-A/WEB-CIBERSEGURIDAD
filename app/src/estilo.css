@@ -226,20 +226,19 @@ main > .seccion:first-child { border-top: 0; }
 @media (min-width: 48rem) { .dos > div + div { padding-left: 3rem; border-left: 1px dashed var(--linea); } }
 @media (min-width: 48rem) { .dos > .contacto { padding-left: 1.75rem; border-left: 1px dashed var(--marco); } }
 
-/* ---------- Servicios ---------- */
-.lista-filas .fila { display: grid; gap: .3rem 2rem; padding: 1.1rem 0; border-top: 1px dashed var(--linea); }
-.lista-filas .fila:last-child { border-bottom: 1px dashed var(--linea); }
-.lista-filas dt { font-weight: 700; font-size: 1.1rem; }
-.lista-filas dd { margin: 0; }
-.lista-filas p { margin: 0 0 .5em; color: #c2d1dd; }
-.lista-filas p.ejemplo { color: #b4c5d3; }
-.ejemplo { font-size: 1rem; color: var(--suave); border-left: 2px solid var(--cian); padding-left: .7rem; }
-@media (min-width: 48rem) { .lista-filas .fila { grid-template-columns: 14rem minmax(0, 1fr); } }
-/* Pantallas anchas: las filas se reparten en dos columnas */
-@media (min-width: 120rem) {
-  .lista-filas { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5rem; border-bottom: 1px dashed var(--linea); }
-  .lista-filas .fila:last-child { border-bottom: 0; }
+/* ---------- Servicios: masonry por columnas CSS, sin JS. Cada tarjeta se reparte en la
+   columna que toque y conserva su alto real, en vez de forzar una fila con la más alta. */
+.servicios-masonry { column-count: 1; column-gap: 1.5rem; }
+.servicio-tarjeta {
+  break-inside: avoid; margin-bottom: 1.5rem; padding: 1.25rem 1.5rem;
+  background: var(--esquinas), var(--panel); border: 1px dashed var(--marco); border-radius: 4px;
 }
+.servicio-tarjeta h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.servicio-tarjeta p { margin: 0 0 .7rem; color: #c2d1dd; }
+.servicio-tarjeta p.ejemplo { margin-bottom: 0; color: #b4c5d3; }
+.ejemplo { font-size: 1rem; color: var(--suave); border-left: 2px solid var(--cian); padding-left: .7rem; }
+@media (min-width: 48rem) { .servicios-masonry { column-count: 2; } }
+@media (min-width: 80rem) { .servicios-masonry { column-count: 3; } }
 
 /* ---------- Placas de área ---------- */
 .placa { display: inline-block; padding: .2rem .65rem; border-radius: 3px; font-weight: 700; font-size: .9rem; line-height: 1.35; color: #fff; white-space: nowrap; }
@@ -411,8 +410,9 @@ main > .seccion:first-child { border-top: 0; }
   .pasos li, .contacto { transition: border-color .2s var(--ease-out), transform .2s var(--ease-out); }
   .pasos li:hover { border-color: var(--alerta); transform: translateY(-2px); }
   .contacto:hover { border-color: var(--cian); }
-  .lista-filas .fila, .directorio tbody tr { transition: background-color .2s var(--ease-out); }
-  .lista-filas .fila:hover, .directorio tbody tr:hover { background-color: color-mix(in srgb, var(--cian) 6%, transparent); }
+  .servicio-tarjeta, .directorio tbody tr { transition: border-color .2s var(--ease-out), transform .2s var(--ease-out); }
+  .servicio-tarjeta:hover { border-color: var(--cian); transform: translateY(-2px); }
+  .directorio tbody tr:hover { background-color: color-mix(in srgb, var(--cian) 6%, transparent); }
 }
 /* mundo: botón día/noche y apagado breve al cambiar */
 .globo { transition: opacity .25s var(--ease-out); }
