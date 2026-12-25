@@ -57,6 +57,7 @@ export function Portada({ dia, alternar, idioma, cambiarIdioma }) {
 
         <Acciones dia={dia} alternar={alternar} idioma={idioma} cambiarIdioma={cambiarIdioma} clase="modo-portada" />
         <p className="portada-aviso"><a href="#avisar"><strong>{P.aviso[0]}</strong> {P.aviso[1]}</a></p>
+        <p className="portada-sputnik">{P.sputnik}</p>
       </div>
     </header>
   )

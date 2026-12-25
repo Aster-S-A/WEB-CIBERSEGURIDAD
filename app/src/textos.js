@@ -35,6 +35,7 @@ const es = {
     h1: 'Centro de Operaciones de Ciberseguridad (SOC)',
     entradilla: 'Protegemos la información de la empresa: **vigilamos**, **prevenimos** y **respondemos** cuando algo pasa. No reparamos equipos ni administramos los sistemas, pero nos aseguramos de que se haga de forma segura.',
     aviso: ['¿Incidente o algo sospechoso?', 'Avísanos ahora'],
+    sputnik: 'El punto dorado recrea en vivo la órbita del Sputnik 1, el primer satélite artificial (1957): una vuelta a la Tierra cada 96 minutos, igual que la real.',
   },
 
   queEs: {
@@ -218,6 +219,7 @@ const en = {
     h1: 'Security Operations Center (SOC)',
     entradilla: 'We protect the company’s information: we **monitor**, we **prevent** and we **respond** when something happens. We don’t repair equipment or administer the systems, but we make sure it is all done securely.',
     aviso: ['Incident or something suspicious?', 'Tell us now'],
+    sputnik: 'The gold dot recreates the orbit of Sputnik 1, the first artificial satellite (1957), live: one trip around Earth every 96 minutes, same as the real one.',
   },
 
   queEs: {

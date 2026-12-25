@@ -78,7 +78,10 @@ function crearEscena(movil) {
     { r: 1.34, rx: 0.6, rz: -0.8, vel: -0.25, sat: 2.1 },
     { r: 1.12, rx: 1.45, rz: 1.1, vel: 0.5, sat: 4.2 },
   ]
-  return { tierraPts, costa, islas, mar, nodos, aristas, rutas, anillos }
+  // Sputnik 1 (4 oct. 1957): órbita real de 96,2 min e inclinación de 65,1°, calculada con la
+  // hora real del navegador (no una animación acelerada): una vuelta completa cada 96,2 minutos.
+  const SPUTNIK = { r: 1.09, inclinacion: 65.1 * RAD, periodoMs: 96.2 * 60 * 1000, epoca: Date.UTC(1957, 9, 4, 19, 28, 34) }
+  return { tierraPts, costa, islas, mar, nodos, aristas, rutas, anillos, SPUTNIK }
 }
 
 export default function Globo({ dia = false }) {
@@ -200,6 +203,29 @@ export default function Globo({ dia = false }) {
       }
       trazarAnillos(false)
 
+      // anillo del Sputnik: solo la inclinación real (65,1°), sin la precesión decorativa de los de arriba
+      const spPts = []
+      {
+        const inc = escena.SPUTNIK.inclinacion
+        for (let k = 0; k <= 96; k++) {
+          const th = (k / 96) * 6.2832
+          const x = Math.cos(th) * escena.SPUTNIK.r, z0 = Math.sin(th) * escena.SPUTNIK.r
+          spPts.push(inclinar(x, -z0 * Math.sin(inc), z0 * Math.cos(inc)))
+        }
+      }
+      const trazarSputnik = (delante) => {
+        for (let k = 0; k < spPts.length - 1; k++) {
+          const p = spPts[k], q = spPts[k + 1]
+          const frente = p[2] >= 0
+          if (frente !== delante) continue
+          if (!frente && Math.hypot(p[0] - cx, p[1] - cy) < R * 0.99) continue
+          ctx.strokeStyle = `rgba(255,205,110,${0.1 + 0.3 * ((p[2] / 1.5 + 1) / 2)})`
+          ctx.lineWidth = 1
+          ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke()
+        }
+      }
+      trazarSputnik(false)
+
       // mar (puntos tenues) y tierra
       // puntos: rotación en línea, sin crear arrays, descartando antes lo que queda detrás
       const pintar = (lista, tipo) => {
@@ -270,6 +296,7 @@ export default function Globo({ dia = false }) {
       ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.2832); ctx.stroke()
 
       trazarAnillos(true)
+      trazarSputnik(true)
 
       // satélites
       escena.anillos.forEach((a, i) => {
@@ -282,6 +309,28 @@ export default function Globo({ dia = false }) {
         ctx.fillStyle = rgba(PC, 0.25)
         ctx.beginPath(); ctx.arc(p[0], p[1], 6, 0, 6.2832); ctx.fill()
       })
+
+      // Sputnik 1: posición real según la hora del sistema (no la velocidad decorativa de arriba)
+      {
+        const { epoca, periodoMs } = escena.SPUTNIK
+        const fase = (((Date.now() - epoca) % periodoMs) + periodoMs) % periodoMs / periodoMs
+        const p = spPts[Math.floor(fase * 96)]
+        if (!(p[2] < 0 && Math.hypot(p[0] - cx, p[1] - cy) < R)) {
+          const halo = ctx.createRadialGradient(p[0], p[1], 0, p[0], p[1], 8)
+          halo.addColorStop(0, 'rgba(255,225,140,0.9)'); halo.addColorStop(0.4, 'rgba(255,190,80,0.5)'); halo.addColorStop(1, 'rgba(255,190,80,0)')
+          ctx.fillStyle = halo
+          ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, 6.2832); ctx.fill()
+          // 4 antenas, como el Sputnik 1 real
+          ctx.strokeStyle = 'rgba(255,230,165,0.85)'
+          ctx.lineWidth = 0.9
+          for (let a = 0; a < 4; a++) {
+            const ang = (a / 4) * 6.2832 + 0.4
+            ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] + Math.cos(ang) * 5, p[1] + Math.sin(ang) * 5); ctx.stroke()
+          }
+          ctx.fillStyle = '#fff6df'
+          ctx.beginPath(); ctx.arc(p[0], p[1], 2.6, 0, 6.2832); ctx.fill()
+        }
+      }
     }
 
     function bucle(ahora) {
